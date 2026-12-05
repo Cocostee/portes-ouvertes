@@ -31,6 +31,7 @@ nav a.m.on{background:var(--cesi);color:#1d2330}
   <a class="m" href="#architectures">🏗️ Architectures</a>
   <a class="m" href="#simulateur">🍷 Simulateur de commande</a>
   <a class="m" href="#plan">📍 Plan du campus</a>
+  <a class="m" href="#mobile">📱 Mobile & Docker</a>
 </nav>
 
 <style>
@@ -38,7 +39,7 @@ nav a.m.on{background:var(--cesi);color:#1d2330}
 #home .in{max-width:1100px;margin:0 auto}
 #home h1{font-size:34px;margin:0 0 6px}
 #home p.lead{color:var(--mut);font-size:16px;margin:0 0 30px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 @media (max-width:860px){.cards{grid-template-columns:1fr}}
 .cards a{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
 .cards a:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
@@ -54,6 +55,7 @@ nav a.m.on{background:var(--cesi);color:#1d2330}
     <a href="#architectures" style="--c:var(--purple)"><span class="em">🏗️</span><b>Architectures logicielles</b><span>Bac+2 (front + API), Bac+5 (microservices) et application lourde, en schémas animés.</span><span class="go">Ouvrir →</span></a>
     <a href="#simulateur" style="--c:var(--wine)"><span class="em">🍷</span><b>Simulateur de commande</b><span>Passez une commande de vin et suivez-la : interface client, API, portail fournisseur.</span><span class="go">Ouvrir →</span></a>
     <a href="#plan" style="--c:var(--green)"><span class="em">📍</span><b>Plan du campus</b><span>Le CESI vu du dessus : cafétéria, food truck, resto U, Leclerc… et le parking.</span><span class="go">Ouvrir →</span></a>
+    <a href="#mobile" style="--c:var(--purple)"><span class="em">📱</span><b>Mobile & Docker</b><span>React Native/Expo côté mobile et conteneurs Docker pour les API et les bases de données.</span><span class="go">Ouvrir →</span></a>
   </div>
 </div></section>
 
@@ -63,7 +65,7 @@ nav a.m.on{background:var(--cesi);color:#1d2330}
 <iframe id="frame" title="Démo"></iframe>
 
 <script>
-const PAGES = {architectures:'architectures_logicielles.html', simulateur:'simulateur_commande_vin.html', plan:'plan_campus.html'};
+const PAGES = {architectures:'architectures_logicielles.html', simulateur:'simulateur_commande_vin.html', plan:'plan_campus.html', mobile:'mobile_docker.html'};
 const frame = document.getElementById('frame'), home = document.getElementById('home');
 function route(){
   const h = location.hash.slice(1), page = PAGES[h];

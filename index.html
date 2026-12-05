@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porte ouverte CESI Rouen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+/* Plan : barre de menu fixe · accueil en 3 cartes · chaque page s'ouvre dans le cadre sous le menu. */
+:root{--bg:#f5f3ef;--card:#fff;--ink:#1d2330;--mut:#687083;--line:#e2ddd6;--cesi:#f2b705;--wine:#7a1c34;--purple:#6b4bc4;--green:#1f8a54}
+@media (prefers-color-scheme:dark){:root{--bg:#14161b;--card:#1e2128;--ink:#eceef3;--mut:#9aa1af;--line:#343842}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{flex:none;display:flex;align-items:center;gap:6px;padding:10px 18px;background:#1d2330;color:#fff;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-right:14px;text-decoration:none;color:#fff}
+nav .logo i{font-style:normal;background:var(--cesi);color:#1d2330;border-radius:8px;padding:3px 8px;font-size:13px}
+nav a.m{color:#cfd4de;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:9px;transition:background .15s,color .15s}
+nav a.m:hover{background:#2e3546;color:#fff}
+nav a.m.on{background:var(--cesi);color:#1d2330}
+</style>
+<nav>
+  <a class="logo" href="#accueil"><i>CESI</i>Porte ouverte · Rouen</a>
+  <a class="m" href="#accueil">🏠 Accueil</a>
+  <a class="m" href="#architectures">🏗️ Architectures</a>
+  <a class="m" href="#simulateur">🍷 Simulateur de commande</a>
+  <a class="m" href="#plan">📍 Plan du campus</a>
+</nav>
+
+<style>
+#home{flex:1;overflow:auto;padding:40px 20px}
+#home .in{max-width:1100px;margin:0 auto}
+#home h1{font-size:34px;margin:0 0 6px}
+#home p.lead{color:var(--mut);font-size:16px;margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.cards a{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.cards a:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.cards .em{font-size:44px}
+.cards b{font-size:20px}
+.cards span{color:var(--mut)}
+.cards .go{margin-top:auto;font-weight:700;color:var(--c)}
+</style>
+<section id="home"><div class="in">
+  <h1>Bienvenue à la porte ouverte 👋</h1>
+  <p class="lead">Choisissez une démo :</p>
+  <div class="cards">
+    <a href="#architectures" style="--c:var(--purple)"><span class="em">🏗️</span><b>Architectures logicielles</b><span>Bac+2 (front + API), Bac+5 (microservices) et application lourde, en schémas animés.</span><span class="go">Ouvrir →</span></a>
+    <a href="#simulateur" style="--c:var(--wine)"><span class="em">🍷</span><b>Simulateur de commande</b><span>Passez une commande de vin et suivez-la : interface client, API, portail fournisseur.</span><span class="go">Ouvrir →</span></a>
+    <a href="#plan" style="--c:var(--green)"><span class="em">📍</span><b>Plan du campus</b><span>Le CESI vu du dessus : cafétéria, food truck, resto U, Leclerc… et le parking.</span><span class="go">Ouvrir →</span></a>
+  </div>
+</div></section>
+
+<style>
+#frame{flex:1;width:100%;border:0;display:none;background:var(--bg)}
+</style>
+<iframe id="frame" title="Démo"></iframe>
+
+<script>
+const PAGES = {architectures:'architectures_logicielles.html', simulateur:'simulateur_commande_vin.html', plan:'plan_campus.html'};
+const frame = document.getElementById('frame'), home = document.getElementById('home');
+function route(){
+  const h = location.hash.slice(1), page = PAGES[h];
+  document.querySelectorAll('nav a.m').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (page ? h : 'accueil')));
+  home.style.display = page ? 'none' : 'block'; frame.style.display = page ? 'block' : 'none';
+  if (page && frame.dataset.p !== page){ frame.src = page; frame.dataset.p = page; }
+}
+addEventListener('hashchange', route); route();
+</script>
+<style>
+/* ===== Thème inspiré du site cesi.fr : jaune #FBE216, noir, lavande #AFA5D1, titres condensés sur bandeau jaune ===== */
+:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#55595f;--line:#e4e4e4;--soft:#f5f5f5;--cesi:#FBE216;--lav:#AFA5D1;--pink:#F0869D;--slate:#526E7A;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#55595f;--line:#e4e4e4;--soft:#f5f5f5;--cesi:#FBE216;--lav:#AFA5D1;--pink:#F0869D;--slate:#526E7A;color-scheme:light}}
+body{font-family:Outfit,Arial,Helvetica,sans-serif!important;background:#fff!important;color:#000}
+h1{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em;display:inline;background:var(--cesi);padding:.05em .3em;line-height:1.5;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h3{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;letter-spacing:.03em!important}
+button{border-radius:50px!important;text-transform:uppercase;letter-spacing:.02em;font-size:13px;font-family:Outfit,Arial,sans-serif}
+.btn-cesi{background:var(--cesi)!important;color:#000!important;box-shadow:0 5px 0 var(--lav)!important;border:1px solid var(--cesi)!important}
+.btn-cesi:active:not(:disabled){box-shadow:0 2px 0 var(--lav)!important;transform:translateY(3px)!important}
+.card,.panel,.pl{border-radius:0!important}
+.sub{color:var(--mut)!important;margin-top:8px!important}
+.pulse{animation:pulseC 1.3s infinite!important}
+@keyframes pulseC{0%{box-shadow:0 0 0 0 rgba(251,226,22,.9)}70%{box-shadow:0 0 0 12px rgba(251,226,22,0)}100%{box-shadow:0 0 0 0 rgba(251,226,22,0)}}
+
+nav{background:#fff!important;color:#000!important;border-bottom:1px solid var(--line);padding:12px 22px!important}
+nav .logo{color:#000!important;font-family:Outfit,sans-serif;font-weight:700!important;text-transform:uppercase;font-size:14px!important;letter-spacing:.03em}
+nav .logo i{background:var(--cesi)!important;color:#000!important;border-radius:0!important;font-family:Anton,Impact,sans-serif;font-size:22px!important;padding:6px 12px!important;letter-spacing:.02em}
+nav a.m{color:#000!important;text-transform:uppercase;font-weight:700!important;font-size:13.5px;border-radius:0!important;border-bottom:3px solid transparent;padding:8px 12px!important}
+nav a.m:hover{background:var(--soft)!important}
+nav a.m.on{background:transparent!important;border-bottom-color:var(--cesi)}
+#home{background:#fff!important}
+#home h1{font-size:46px!important}
+#home p.lead{margin-top:18px!important;font-size:17px}
+.cards a{border-radius:0!important;border:1px solid var(--line)!important;border-top:8px solid var(--cesi)!important;transition:transform .2s,box-shadow .2s!important}
+.cards a:hover{transform:translateY(-4px)!important;box-shadow:0 8px 0 var(--lav)!important}
+.cards b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px!important;letter-spacing:.02em}
+.cards .go{color:#000!important;align-self:flex-start;background:var(--cesi);border-radius:50px;padding:6px 16px;text-transform:uppercase;font-size:13px;box-shadow:0 5px 0 var(--lav)}
+.hero{background:var(--lav);padding:26px 28px;margin:26px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px}
+</style>
+</body>
+</html>

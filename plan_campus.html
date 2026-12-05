@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan du campus CESI Rouen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* Plan : bandeau parking · carte (satellite / plan / schéma) · liste des lieux à droite. */
+:root{--bg:#f5f3ef;--card:#fff;--ink:#1d2330;--mut:#687083;--line:#e2ddd6;--soft:#f0ece6;--cesi:#f2b705;--red:#c23b3b;--green:#1f8a54;--blue:#2962c4;--orange:#d9801e;--wine:#7a1c34}
+@media (prefers-color-scheme:dark){:root{--bg:#14161b;--card:#1e2128;--ink:#eceef3;--mut:#9aa1af;--line:#343842;--soft:#272a33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:7px 12px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 10px}
+h1{margin:0;font-size:24px}
+.sub{color:var(--mut);font-size:13px}
+.park{display:flex;gap:14px;align-items:center;background:var(--red);color:#fff;border-radius:14px;padding:12px 16px;margin-top:12px}
+.park .p{flex:none;width:42px;height:42px;border-radius:9px;background:#fff;color:var(--blue);font:800 26px/42px system-ui;text-align:center}
+.park b{font-size:16px}
+</style>
+<header class="wrap">
+  <h1>📍 Autour du CESI Rouen : où manger ?</h1>
+  <div class="sub">Campus CESI · 80 avenue Edmund Halley, Technopôle du Madrillet, Saint-Étienne-du-Rouvray</div>
+  <div class="park"><div class="p">P</div><div><b>⚠ Le parking du CESI est limité !</b><br>Les places partent vite le matin : venez tôt, faites du covoiturage ou prenez les transports en commun.</div></div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin:14px auto 30px}
+@media (max-width:950px){.main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.mapbar{display:flex;gap:6px;padding:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.mapbar button{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.mapbar button.on{background:var(--ink);color:var(--bg)}
+.mapbar .note{margin-left:auto;font-size:11px;color:var(--mut)}
+#map,#schema{height:620px;width:100%}
+#schema{display:none;background:var(--soft)}
+.pin{position:relative;width:0;height:0}
+.pin i{position:absolute;left:-20px;top:-20px;font-style:normal;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--c);display:grid;place-items:center;font-size:20px;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .2s}
+.pin span{position:absolute;top:24px;left:0;transform:translateX(-50%);background:var(--c);color:#fff;font:700 11.5px system-ui;padding:2px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.3);white-space:nowrap}
+.pin.sel i{transform:scale(1.3)}
+.pin.big i{width:52px;height:52px;font-size:26px;left:-26px;top:-26px}.pin.big span{top:31px;font-size:13px}.pin.small i{width:32px;height:32px;font-size:16px;left:-16px;top:-16px}.pin.lr span{left:22px;top:-11px;transform:none}.pin.ll span{left:auto;right:22px;top:-11px;transform:none}.edit .pin i{cursor:grab;outline:3px dashed #fff;outline-offset:2px}#editbar{display:none;gap:8px;align-items:center;padding:8px 10px;background:#fff8c2;border-bottom:1px solid var(--line);font-size:12.5px}#editbar.on{display:flex;flex-wrap:wrap}#map.z16 .pin.small,#map.z17 .pin.small{display:none}#map.z16 .pin.minor span{display:none}#map.z16 .pin.minor i{width:30px;height:30px;font-size:15px;left:-15px;top:-15px}
+.leaflet-popup-content{font:13px/1.45 system-ui;margin:10px 14px}
+.leaflet-popup-content b{font-size:14px}
+</style>
+<main class="wrap main">
+  <section class="card">
+    <div class="mapbar">
+      <button data-v="sat" class="on">🛰️ Vue du dessus</button>
+      <button data-v="plan">🗺️ Plan</button>
+      <button data-v="schema">📐 Schéma</button>
+      <button data-edit="1">✏️ Ajuster les repères</button>
+      <span class="note" id="note">Distances à vol d'oiseau depuis le CESI</span>
+    </div>
+    <div id="editbar"><b>Mode réglage :</b> glissez les repères à la bonne place. C'est enregistré dans ce navigateur. <span style="flex:1"></span><button id="copyPos">📋 Copier les positions</button><button id="resetPos">↺ Positions d'origine</button><button id="doneEdit" class="btn-cesi">✓ Terminé</button></div>
+    <div id="map"></div>
+    <svg id="schema" viewBox="0 0 900 620" role="img" aria-label="Schéma des lieux autour du CESI"></svg>
+  </section>
+
+<style>
+aside{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pl{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:11px 13px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pl:hover,.pl.sel{transform:translateX(-3px);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.pl .top{display:flex;gap:10px;align-items:center}
+.pl .em{font-size:24px}
+.pl b{display:block;font-size:14.5px}
+.pl .d{font-size:12px;color:var(--mut)}
+.pl .km{margin-left:auto;text-align:right;font-weight:700;font-size:13px;white-space:nowrap}
+.pl .km small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.pl .info{font-size:12px;color:var(--mut);margin-top:6px}
+.pl a{font-size:12px;font-weight:600;color:var(--blue);text-decoration:none;margin-right:12px}
+.src{font-size:11px;color:var(--mut);padding:4px 2px}
+</style>
+  <aside id="list"></aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// Emplacements récupérés sur Google Maps (déc. 2026). Horaires indicatifs, à vérifier.
+let CESI = [49.38264, 1.07486];
+const PLACES = [
+  {id:'cesi', em:'🎓', nom:'CESI Rouen', c:'#e0a800', pos:CESI, desc:'Le campus · 80 av. Edmund Halley', info:'Ouvert lun–ven 7h45–19h30', pid:'ChIJIa5a4aXd4EcR23r3xKsRWHQ', big:true},
+  {id:'cafet', em:'☕', nom:'Cafétéria', c:'#7a1c34', pos:[49.38227, 1.07456], desc:'À l\'intérieur du bâtiment CESI', small:true, lab:'ll', info:'Pas besoin de sortir : pause café et snack sur place.', inside:true},
+  {id:'park', em:'🅿️', nom:'Parking CESI (limité)', c:'#c23b3b', pos:[49.38240, 1.07359], minor:true, desc:'Le parking à côté du bâtiment · places limitées', info:'Complet tôt le matin : venez tôt, covoiturez ou prenez les transports en commun.', noroute:true},
+  {id:'truck', em:'🚚', nom:'Food truck', c:'#d9801e', pos:[49.38283, 1.07394], minor:true, desc:'Sur le parking du CESI', info:'Jours et horaires de passage à vérifier sur place.', lab:'lr'},
+  {id:'ru', em:'🍽️', nom:'Resto universitaire (CROUS)', c:'#1f8a54', pos:[49.3864883, 1.0697274], desc:'Avenue de l\'Université', info:'Lun–ven 11h30–13h30 · repas étudiant à petit prix', pid:'ChIJh-lIc9vf4EcRCOzBDeLNAZA'},
+  {id:'leclerc', em:'🛒', nom:'E.Leclerc', c:'#2962c4', pos:[49.386644, 1.0751095], desc:'Av. de la Mare aux Daims, ZAC du Madrillet', info:'Lun–sam 8h45–20h · sandwichs, boulangerie, resto le midi', pid:'ChIJQ-pFR8Tf4EcRB-wNMkDuucI'},
+];
+const $ = s => document.querySelector(s);
+function dist(a, b){ const R = 6371000, r = x => x*Math.PI/180, dl = r(b[0]-a[0]), dn = r(b[1]-a[1]);
+  const h = Math.sin(dl/2)**2 + Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+const fmt = m => m < 1000 ? Math.round(m/10)*10 + ' m' : (m/1000).toFixed(1).replace('.', ',') + ' km';
+const gmaps = p => p.pid ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.nom)}&query_place_id=${p.pid}` : `https://www.google.com/maps/search/?api=1&query=${p.pos[0]},${p.pos[1]}`;
+const route = p => `https://www.google.com/maps/dir/?api=1&origin=${CESI[0]},${CESI[1]}&destination=${p.pos[0]},${p.pos[1]}&travelmode=walking`;
+
+// ---------- liste ----------
+const ORIG = JSON.parse(JSON.stringify(PLACES.map(p => [p.id, p.pos])));
+try { const sv = JSON.parse(localStorage.getItem('cesiPlanPos') || 'null'); if (sv) PLACES.forEach(p => { if (sv[p.id]) p.pos = sv[p.id]; }); } catch(e){}
+CESI = PLACES[0].pos;
+function renderList(){ $('#list').innerHTML = PLACES.map(p => {
+  const d = dist(CESI, p.pos), walk = Math.max(1, Math.round(d * 1.3 / 80));
+  const km = p.id === 'cesi' ? '<span class="km">Départ</span>' : p.inside ? '<span class="km">Sur place</span>' : p.noroute ? '<span class="km" style="color:var(--red)">Limité</span>' : `<span class="km">${fmt(d)}<small>≈ ${walk} min à pied</small></span>`;
+  const links = `<a href="${gmaps(p)}" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>` + (!p.inside && !p.noroute && p.id !== 'cesi' ? `<a href="${route(p)}" target="_blank" rel="noopener">Itinéraire ↗</a>` : '');
+  return `<div class="pl" data-id="${p.id}" style="--c:${p.c}"><div class="top"><span class="em">${p.em}</span><div><b>${p.nom}</b><span class="d">${p.desc}</span></div>${km}</div><div class="info">${p.info}</div><div style="margin-top:6px">${links}</div></div>`;
+}).join('') + '<div class="src">Emplacements : Google Maps · Fonds de carte : Esri, OpenStreetMap. Temps à pied estimés (≈ 30 % de plus que la distance à vol d\'oiseau).</div>'; }
+renderList();
+
+// ---------- carte Leaflet ----------
+let parkZone, editing = false;
+const popup = p => `<b>${p.em} ${p.nom}</b><br>${p.desc}<br><span style="color:#687083">${p.info}</span>${p.id!=='cesi'&&!p.inside&&!p.noroute?`<br><b>${fmt(dist(CESI,p.pos))}</b> du CESI`:''}<br><a href="${gmaps(p)}" target="_blank" rel="noopener">Google Maps ↗</a>`;
+let map, markers = {}, line, tilesOk = false, current = 'sat';
+const layers = {};
+function pinIcon(p, sel){
+  return L.divIcon({className:'', iconSize:[0,0], html:`<div class="pin ${p.big?'big':''} ${p.small?'small':''} ${p.lab||''} ${p.minor?'minor':''} ${sel?'sel':''}" style="--c:${p.c}"><i>${p.em}</i><span>${p.nom}</span></div>`});
+}
+function initMap(){
+  if (!window.L) return false;
+  map = L.map('map', {zoomControl:true, scrollWheelZoom:false}).setView([49.3838, 1.0725], 16);
+  layers.sat = L.layerGroup([
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Imagerie © Esri'}),
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19})]);
+  layers.plan = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'});
+  [layers.plan, ...layers.sat.getLayers()].forEach(l => { l.on('tileload', () => tilesOk = true); });
+  layers.sat.addTo(map);
+  const zc = () => { const z = map.getZoom(); $('#map').classList.toggle('z16', z <= 16); $('#map').classList.toggle('z17', z === 17); };
+  map.on('zoomend', zc); zc();
+  PLACES.forEach(p => {
+    markers[p.id] = L.marker(p.pos, {icon:pinIcon(p), zIndexOffset: p.big ? 0 : 500}).addTo(map)
+      .bindPopup(popup(p)).on('click', () => select(p.id, false))
+      .on('dragend', e => moved(p, e.target.getLatLng()));
+  });
+  // cercle parking
+  parkZone = L.circle(PLACES.find(p => p.id === 'park').pos, {radius:45, color:'#c23b3b', weight:2, dashArray:'5 5', fillOpacity:.15}).addTo(map);
+  map.on('click', () => map.scrollWheelZoom.enable());
+  // si aucune tuile n'arrive (réseau bloqué), on bascule sur le schéma
+  setTimeout(() => { if (!tilesOk){ show('schema'); $('#note').textContent = 'Fond de carte indisponible ici : schéma affiché.'; } }, 4500);
+  return true;
+}
+
+function select(id, fly = true){
+  document.querySelectorAll('.pl').forEach(e => e.classList.toggle('sel', e.dataset.id === id));
+  const p = PLACES.find(x => x.id === id);
+  if (map){
+    PLACES.forEach(q => markers[q.id].setIcon(pinIcon(q, q.id === id)));
+    if (line) line.remove();
+    if (id !== 'cesi' && !p.inside) line = L.polyline([CESI, p.pos], {color:p.c, weight:4, dashArray:'8 8'}).addTo(map);
+    if (fly && current !== 'schema'){ map.flyTo(p.pos, p.inside || id === 'park' ? 19 : 17, {duration:.8}); setTimeout(() => markers[id].openPopup(), 850); }
+  }
+  drawSchema(id);
+}
+$('#list').addEventListener('click', e => { const c = e.target.closest('.pl'); if (c && !e.target.closest('a')) select(c.dataset.id); });
+
+// ---------- schéma (fonctionne sans fond de carte) ----------
+function drawSchema(sel){
+  const S = $('#schema'), lat = PLACES.map(p => p.pos[0]), lng = PLACES.map(p => p.pos[1]);
+  const [la0, la1, ln0, ln1] = [Math.min(...lat), Math.max(...lat), Math.min(...lng), Math.max(...lng)];
+  const k = Math.cos(49.38*Math.PI/180), sx = 700/((ln1-ln0)*k), sy = 400/(la1-la0), s = Math.min(sx, sy);
+  const xy = p => [450 + (p[1]-(ln0+ln1)/2)*k*s, 285 - (p[0]-(la0+la1)/2)*s];
+  const [cx, cy] = xy(CESI);
+  let h = `<rect x="0" y="0" width="900" height="620" fill="none"/>`;
+  [200, 400, 600].forEach(r => { const R = r*s/111320; h += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#9aa1af" stroke-dasharray="4 6" opacity=".6"/><text x="${cx+R*.71+4}" y="${cy-R*.71}" font-size="11" fill="#9aa1af">${r} m</text>`; });
+  PLACES.forEach(p => {
+    if (p.id === 'cesi' || p.inside) return; const [x, y] = xy(p.pos);
+    h += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${p.c}" stroke-width="${p.id===sel?4:2}" stroke-dasharray="7 6" opacity="${p.id===sel?1:.5}"/>`;
+  });
+  PLACES.forEach(p => {
+    let [x, y] = xy(p.pos); if (p.inside){ x += 46; y -= 30; } if (p.id === 'park'){ x -= 40; y += 34; }
+    const r = p.big ? 30 : 23, on = p.id === sel;
+    if (p.inside) h += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${p.c}" stroke-width="2"/>`;
+    h += `<g style="cursor:pointer" data-id="${p.id}"><circle cx="${x}" cy="${y}" r="${on?r+5:r}" fill="#fff" stroke="${p.c}" stroke-width="4"/><text x="${x}" y="${y+8}" font-size="${p.big?28:21}" text-anchor="middle">${p.em}</text>
+      <text x="${x}" y="${y+r+20}" text-anchor="middle" font-weight="700" font-size="13" fill="currentColor">${p.nom}</text>
+      ${p.id!=='cesi'&&!p.inside&&!p.noroute?`<text x="${x}" y="${y+r+36}" text-anchor="middle" font-size="12" fill="#9aa1af">${fmt(dist(CESI,p.pos))}</text>`:''}</g>`;
+  });
+  h += `<text x="870" y="40" text-anchor="end" font-size="20" fill="#9aa1af">N ↑</text>`;
+  S.innerHTML = h; S.style.color = getComputedStyle(document.body).color;
+}
+$('#schema').addEventListener('click', e => { const g = e.target.closest('g[data-id]'); if (g) select(g.dataset.id, false); });
+
+function show(v){
+  current = v;
+  document.querySelectorAll('.mapbar button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  const sch = v === 'schema';
+  $('#map').style.display = sch ? 'none' : 'block'; $('#schema').style.display = sch ? 'block' : 'none';
+  if (!sch && map){ Object.values(layers).forEach(l => map.removeLayer(l)); layers[v].addTo(map); map.invalidateSize(); }
+}
+document.querySelector('.mapbar').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v); });
+
+function save(){ try { localStorage.setItem('cesiPlanPos', JSON.stringify(Object.fromEntries(PLACES.map(p => [p.id, p.pos])))); } catch(e){} }
+function refresh(){
+  CESI = PLACES[0].pos; renderList(); drawSchema();
+  if (map){ PLACES.forEach(p => { markers[p.id].setLatLng(p.pos).setPopupContent(popup(p)); }); parkZone.setLatLng(PLACES.find(p => p.id === 'park').pos); if (line){ line.remove(); line = null; } }
+}
+function moved(p, ll){ p.pos = [+ll.lat.toFixed(6), +ll.lng.toFixed(6)]; save(); refresh(); }
+function setEdit(on){
+  editing = on; $('#editbar').classList.toggle('on', on); $('#map').classList.toggle('edit', on);
+  if (on && current === 'schema') show('sat');
+  if (map) PLACES.forEach(p => on ? markers[p.id].dragging.enable() : markers[p.id].dragging.disable());
+  if (on && map) map.setView(CESI, 18);
+}
+document.querySelector('.mapbar').addEventListener('click', e => { if (e.target.closest('[data-edit]')) setEdit(!editing); }, true);
+$('#doneEdit').addEventListener('click', () => setEdit(false));
+$('#resetPos').addEventListener('click', () => { ORIG.forEach(([id, pos]) => PLACES.find(p => p.id === id).pos = pos); try { localStorage.removeItem('cesiPlanPos'); } catch(e){} refresh(); });
+$('#copyPos').addEventListener('click', async e => {
+  const txt = PLACES.map(p => `${p.nom} : ${p.pos[0]}, ${p.pos[1]}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); e.target.textContent = '✓ Copié !'; } catch(err){ e.target.textContent = 'Copie impossible ici'; }
+  setTimeout(() => e.target.textContent = '📋 Copier les positions', 1800);
+});
+drawSchema();
+if (!initMap()){ show('schema'); $('#note').textContent = 'Carte indisponible ici : schéma affiché.'; }
+</script>
+<style>
+/* ===== Thème inspiré du site cesi.fr : jaune #FBE216, noir, lavande #AFA5D1, titres condensés sur bandeau jaune ===== */
+:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#55595f;--line:#e4e4e4;--soft:#f5f5f5;--cesi:#FBE216;--lav:#AFA5D1;--pink:#F0869D;--slate:#526E7A;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#55595f;--line:#e4e4e4;--soft:#f5f5f5;--cesi:#FBE216;--lav:#AFA5D1;--pink:#F0869D;--slate:#526E7A;color-scheme:light}}
+body{font-family:Outfit,Arial,Helvetica,sans-serif!important;background:#fff!important;color:#000}
+h1{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em;display:inline;background:var(--cesi);padding:.05em .3em;line-height:1.5;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h3{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;letter-spacing:.03em!important}
+button{border-radius:50px!important;text-transform:uppercase;letter-spacing:.02em;font-size:13px;font-family:Outfit,Arial,sans-serif}
+.btn-cesi{background:var(--cesi)!important;color:#000!important;box-shadow:0 5px 0 var(--lav)!important;border:1px solid var(--cesi)!important}
+.btn-cesi:active:not(:disabled){box-shadow:0 2px 0 var(--lav)!important;transform:translateY(3px)!important}
+.card,.panel,.pl{border-radius:0!important}
+.sub{color:var(--mut)!important;margin-top:8px!important}
+.pulse{animation:pulseC 1.3s infinite!important}
+@keyframes pulseC{0%{box-shadow:0 0 0 0 rgba(251,226,22,.9)}70%{box-shadow:0 0 0 12px rgba(251,226,22,0)}100%{box-shadow:0 0 0 0 rgba(251,226,22,0)}}
+
+.park{border-radius:0!important;background:#000!important}
+.park .p{background:var(--cesi)!important;color:#000!important;border-radius:0!important;font-family:Anton,Impact,sans-serif;font-weight:400!important}
+.park b{color:var(--cesi)}
+.mapbar button{background:#fff!important;color:#000!important;border:1px solid var(--line)!important}
+.mapbar button.on{background:var(--cesi)!important;border-color:var(--cesi)!important;box-shadow:0 4px 0 var(--lav)!important}
+.pl{border-left-width:6px!important}
+.pl b{font-weight:700}
+.pl a{color:#000!important;text-decoration:underline!important;text-decoration-color:var(--cesi)!important;text-decoration-thickness:3px!important;text-underline-offset:3px}
+.leaflet-container{font-family:Outfit,Arial,sans-serif!important}
+</style>
+</body>
+</html>

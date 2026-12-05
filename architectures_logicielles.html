@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architectures logicielles : Bac+2, Bac+5 et application lourde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+/* Plan : onglets (3 architectures) · schéma SVG animé + étapes à droite · points clés · comparatif. */
+:root{--bg:#f5f3ef;--card:#fff;--ink:#1d2330;--mut:#687083;--line:#e2ddd6;--soft:#f0ece6;--wine:#7a1c34;--blue:#2962c4;--green:#1f8a54;--orange:#d9801e;--purple:#6b4bc4;--teal:#13858f;--red:#c23b3b;--grey:#8a8f9c}
+@media (prefers-color-scheme:dark){:root{--bg:#14161b;--card:#1e2128;--ink:#eceef3;--mut:#9aa1af;--line:#343842;--soft:#272a33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:8px 14px;font-weight:600;color:#fff;transition:filter .15s,transform .1s,opacity .2s}
+button:hover:not(:disabled){filter:brightness(1.1)}button:active:not(:disabled){transform:scale(.96)}button:disabled{opacity:.4;cursor:not-allowed}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 6px}
+h1{margin:0;font-size:24px}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media (max-width:760px){.tabs{grid-template-columns:1fr}}
+.tab{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:left;padding:12px 16px;border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.tab small{color:var(--mut);font-weight:500}
+.tab .lv{align-self:flex-start;color:#fff;font-size:11px;border-radius:999px;padding:1px 9px;margin-bottom:4px}
+.tab.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+</style>
+<header class="wrap">
+  <h1>Comprendre les architectures logicielles</h1>
+  <div class="sub">Un même exemple, une commande de vin, avec trois architectures. Cliquez sur ▶ pour voir les échanges circuler. (Exemple pédagogique, données fictives.)</div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+@media (max-width:1000px){.main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bar .sp{flex:1}
+.bar select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#caption{min-height:46px;background:var(--soft);border-radius:10px;padding:10px 14px;font-weight:600;margin-top:10px;display:flex;align-items:center;gap:10px}
+#caption b{color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;flex:none}
+svg#dia{width:100%;height:auto;display:block}
+.zone rect{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:7 6}
+.zone text{fill:var(--mut);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.edge{stroke:var(--line);stroke-width:2.5;fill:none}
+.node rect.box{fill:var(--card);stroke-width:2.2}
+.node text.t{fill:var(--ink);font-size:14.5px;font-weight:700}
+.node text.s{fill:var(--mut);font-size:11.5px}
+.node text.i{font-size:22px}
+.node.hit rect.box{animation:hit .7s}
+@keyframes hit{0%{stroke-width:7;filter:drop-shadow(0 0 10px var(--c))}100%{stroke-width:2.2}}
+.node.down rect.box{stroke:var(--red)!important;stroke-dasharray:6 4;fill:color-mix(in srgb,var(--red) 10%,var(--card))}
+.node.down text.t{fill:var(--red)}
+.pkt text{fill:#fff;font:700 11.5px ui-monospace,Menlo,Consolas,monospace}
+</style>
+<main class="wrap main" style="margin-bottom:40px">
+  <section class="card">
+    <div class="bar" id="bar"></div>
+    <svg id="dia" viewBox="0 0 1000 560" role="img" aria-label="Schéma d'architecture animé"></svg>
+    <div id="caption"><b id="capN" style="background:var(--grey)">Prêt</b><span id="capT">Choisissez un scénario et cliquez sur ▶.</span></div>
+  </section>
+
+<style>
+aside{display:flex;flex-direction:column;gap:16px;min-width:0}
+aside h3{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+#steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+#steps li{counter-increment:s;display:flex;gap:9px;font-size:13px;padding:6px 8px;border-radius:8px;transition:background .2s}
+#steps li::before{content:counter(s);flex:none;width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--ink);font-size:11px;font-weight:700;display:grid;place-items:center}
+#steps li.cur{background:var(--soft);font-weight:600}#steps li.cur::before{background:var(--orange);color:#fff}
+#steps li.done{color:var(--mut)}#steps li.done::before{content:"✓";background:var(--green);color:#fff}
+.kp{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.kp ul{margin:4px 0 0;padding-left:18px}.kp li{margin:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px}
+</style>
+  <aside>
+    <div class="card"><h3>Étapes</h3><ol id="steps"></ol></div>
+  </aside>
+</main>
+
+
+<script>
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const COL = {wine:'#7a1c34', blue:'#2962c4', green:'#1f8a54', orange:'#d9801e', purple:'#6b4bc4', teal:'#13858f', red:'#c23b3b', grey:'#8a8f9c'};
+const sleep = ms => new Promise(r => setTimeout(r, ms / speed));
+const H = (f,t,l,c) => ({f,t,l,c});
+
+// ================== DONNÉES DES 3 ARCHITECTURES ==================
+const TABS = [
+{ id:'bac2', lv:'Bac+2', ac:COL.blue, name:'Front + API', desc:'Architecture client / serveur simple',
+  zones:[{x:30,y:140,w:440,h:270,l:'Client · navigateur'},{x:510,y:140,w:470,h:270,l:'Serveur'}],
+  nodes:{
+    user:{x:45,y:235,w:145,h:80,i:'👤',t:'Utilisateur',s:'clique',c:COL.grey},
+    front:{x:240,y:200,w:205,h:150,i:'🖥️',t:'Front-end',s:['HTML · CSS · JS','React / Vue / Angular'],c:COL.blue},
+    api:{x:540,y:200,w:205,h:150,i:'⚙️',t:'API REST',s:['monolithe','Node · Symfony · .NET'],c:COL.wine},
+    db:{x:795,y:210,w:160,h:130,i:'🗄️',t:'Base de données',s:['MySQL','PostgreSQL'],c:COL.green}},
+  edges:[['user','front'],['front','api'],['api','db']],
+  scen:{ main:{label:'▶ Passer une commande', steps:[
+    {say:"L'utilisateur clique sur « Commander » dans la page.", hops:[H('user','front','clic',COL.grey)]},
+    {say:"Le front envoie une requête HTTP à l'API, avec les données en JSON.", hops:[H('front','api','POST /commandes {JSON}',COL.blue)]},
+    {say:"L'API exécute la logique métier : contrôleur → service → validation.", self:['api','contrôle + règles métier',COL.wine]},
+    {say:"L'API enregistre la commande en base avec une requête SQL.", hops:[H('api','db','INSERT INTO commandes',COL.wine)]},
+    {say:"La base confirme et renvoie l'identifiant.", hops:[H('db','api','OK · id = 1042',COL.green)]},
+    {say:"L'API répond au front : statut 201 + JSON.", hops:[H('api','front','201 Created {id:1042}',COL.green)]},
+    {say:"Le front met à jour l'écran : « Commande confirmée ! »", hops:[H('front','user','✓ confirmée',COL.green)]},
+  ]}},
+  kp:{plus:['Simple à comprendre et à développer','Un seul projet back, un seul déploiement','Parfait pour un projet d\'école ou une PME'],
+      moins:['Tout le code back dans un seul bloc','Si l\'API tombe, toute l\'appli tombe','On ne peut pas faire grandir une seule partie'],
+      tech:['HTML/CSS/JS','React','Vue','PHP/Symfony','Node/Express','ASP.NET','MySQL','REST/JSON']}},
+
+{ id:'bac5', lv:'Bac+5', ac:COL.purple, name:'Microservices', desc:'Services indépendants + événements',
+  zones:[{x:395,y:12,w:590,h:536,l:'Cluster Kubernetes · 1 service = 1 conteneur Docker'}],
+  nodes:{
+    web:{x:15,y:110,w:150,h:70,i:'🖥️',t:'App web',s:'React',c:COL.blue},
+    mob:{x:15,y:380,w:150,h:70,i:'📱',t:'App mobile',s:'Flutter',c:COL.blue},
+    gw:{x:210,y:215,w:160,h:130,i:'🚪',t:'API Gateway',s:['routage · auth','limite de débit'],c:COL.purple},
+    auth:{x:415,y:45,w:160,h:80,i:'🔐',t:'Auth',s:'JWT · Redis',c:COL.teal},
+    cata:{x:415,y:150,w:160,h:80,i:'📚',t:'Catalogue',s:'🗄 MongoDB',c:COL.teal},
+    ord:{x:415,y:255,w:150,h:90,i:'🧾',t:'Commandes',s:['🗄 PostgreSQL','(sa propre base)'],c:COL.wine},
+    bus:{x:588,y:255,w:190,h:90,i:'📨',t:'Bus d\'événements',s:'Kafka · RabbitMQ',c:COL.orange},
+    pay:{x:805,y:120,w:160,h:80,i:'💳',t:'Paiement',s:'🗄 PostgreSQL',c:COL.teal},
+    stock:{x:805,y:260,w:160,h:80,i:'📦',t:'Stock',s:'🗄 MySQL',c:COL.teal},
+    notif:{x:805,y:400,w:160,h:80,i:'🔔',t:'Notifications',s:'push · e-mail',c:COL.teal}},
+  edges:[['web','gw'],['mob','gw'],['gw','auth'],['gw','cata'],['gw','ord'],['ord','bus'],['bus','pay'],['bus','stock'],['bus','notif']],
+  scen:{ main:{label:'▶ Passer une commande', steps:[
+    {say:"L'app web envoie la commande à la passerelle (API Gateway), avec un jeton JWT.", hops:[H('web','gw','POST /commandes + JWT',COL.blue)]},
+    {say:"La passerelle demande au service Auth si le jeton est valide.", hops:[H('gw','auth','vérifier jeton',COL.purple)]},
+    {say:"Auth répond : utilisateur authentifié.", hops:[H('auth','gw','✓ valide',COL.teal)]},
+    {say:"La passerelle route la requête vers le service Commandes.", hops:[H('gw','ord','→ service Commandes',COL.purple)]},
+    {say:"Le service Commandes enregistre dans SA base. Personne d'autre n'y touche.", self:['ord','INSERT (base dédiée)',COL.wine]},
+    {say:"Il publie un événement « CommandeCréée » sur le bus et répond tout de suite au client (202).", hops:[H('ord','bus','CommandeCréée',COL.orange), H('ord','gw','202 Accepted',COL.green)]},
+    {say:"La passerelle renvoie la réponse à l'app web : commande en cours de traitement.", hops:[H('gw','web','202 · #1042',COL.green)]},
+    {say: () => stockDown ? "Le bus distribue l'événement. Stock est en panne : son message reste en file d'attente, rien n'est perdu." : "Le bus distribue l'événement à tous les services abonnés, en parallèle.",
+     hops: () => [H('bus','pay','CommandeCréée',COL.orange), H('bus','notif','CommandeCréée',COL.orange)].concat(stockDown ? [] : [H('bus','stock','CommandeCréée',COL.orange)]),
+     self: () => stockDown ? ['bus','📥 message en file pour Stock',COL.orange] : null},
+    {say: () => stockDown ? "Paiement valide. Stock attendra son redémarrage : le reste continue de fonctionner." : "Chaque service fait son travail et publie à son tour un événement.",
+     hops: () => [H('pay','bus','PaiementValidé',COL.teal)].concat(stockDown ? [] : [H('stock','bus','StockRéservé',COL.teal)])},
+    {say:"Le service Notifications envoie une notification push sur le mobile du client.", hops:[H('notif','mob','🔔 Commande confirmée',COL.teal)]},
+  ]}},
+  extra:true,
+  kp:{plus:['Chaque service se déploie et grandit seul','Une panne reste isolée (résilience)','Équipes indépendantes, technos au choix'],
+      moins:['Beaucoup plus complexe (réseau, sécurité, suivi)','Données réparties : cohérence « à terme »','DevOps indispensable (CI/CD, monitoring)'],
+      tech:['Docker','Kubernetes','API Gateway','Kafka','RabbitMQ','gRPC','JWT/OAuth2','Prometheus','Grafana']}},
+
+{ id:'lourd', lv:'Client lourd', ac:COL.green, name:'Application lourde', desc:'Logiciel installé sur le poste',
+  zones:[{x:20,y:120,w:340,h:330,l:'Poste client · logiciel installé (.exe)'},{x:440,y:40,w:540,h:300,l:'Serveur de l\'entreprise'}],
+  nodes:{
+    ui:{x:45,y:160,w:290,h:70,i:'🪟',t:'Interface graphique',s:'WPF · WinForms · JavaFX',c:COL.blue},
+    logic:{x:45,y:255,w:290,h:70,i:'🧠',t:'Logique métier locale',s:'C# / Java · calculs sur le PC',c:COL.wine},
+    cache:{x:45,y:350,w:290,h:70,i:'💾',t:'Cache local',s:'SQLite · fonctionne hors-ligne',c:COL.grey},
+    api:{x:470,y:150,w:190,h:110,i:'⚙️',t:'Serveur d\'appli / API',s:['(architecture 3-tiers)','.NET · Java EE'],c:COL.purple},
+    db:{x:780,y:140,w:175,h:130,i:'🗄️',t:'BD centrale',s:['SQL Server','Oracle'],c:COL.green},
+    upd:{x:455,y:430,w:225,h:90,i:'⬆️',t:'Serveur de mises à jour',s:'MSI · ClickOnce',c:COL.orange},
+    pc2:{x:780,y:395,w:175,h:55,i:'💻',t:'Poste 2',s:'',c:COL.grey},
+    pc3:{x:780,y:470,w:175,h:55,i:'💻',t:'Poste 3',s:'',c:COL.grey}},
+  edges:[['ui','logic'],['logic','cache'],['logic','api'],['api','db'],['upd','logic'],['upd','pc2'],['upd','pc3']],
+  scen:{
+   tiers3:{label:'▶ 3-tiers (via API)', steps:[
+    {say:"L'employé saisit la commande dans le formulaire du logiciel.", self:['ui','saisie formulaire',COL.blue]},
+    {say:"Le logiciel valide tout de suite, sur le PC, sans réseau : c'est rapide.", hops:[H('ui','logic','valider()',COL.blue)]},
+    {say:"La commande est d'abord gardée dans le cache local, au cas où le réseau coupe.", hops:[H('logic','cache','sauvegarde locale',COL.wine)]},
+    {say:"Le logiciel synchronise avec le serveur d'application.", hops:[H('logic','api','sync HTTP / gRPC',COL.wine)]},
+    {say:"Le serveur d'application écrit dans la base centrale.", hops:[H('api','db','INSERT',COL.purple)]},
+    {say:"La confirmation revient jusqu'au poste.", hops:[H('db','api','OK',COL.green)]},
+    {say:"…puis jusqu'au logiciel, qui marque la commande comme synchronisée.", hops:[H('api','logic','✓ synchronisé',COL.green)]},
+    {say:"L'écran affiche la commande validée.", hops:[H('logic','ui','✓ affichée',COL.green)]},
+   ]},
+   tiers2:{label:'▶ 2-tiers (BD directe)', steps:[
+    {say:"Variante historique : le logiciel parle DIRECTEMENT à la base de données.", hops:[H('ui','logic','valider()',COL.blue)]},
+    {say:"Requête SQL envoyée depuis le poste (ADO.NET / JDBC). ⚠ Les accès à la base sont présents sur chaque PC.", hops:[H('logic','db','SQL direct',COL.red)]},
+    {say:"La base répond directement au poste.", hops:[H('db','logic','résultat',COL.green)]},
+    {say:"Simple, mais moins sûr et difficile à faire évoluer. D'où le passage au 3-tiers.", hops:[H('logic','ui','✓ affichée',COL.green)]},
+   ]},
+   update:{label:'▶ Déployer une mise à jour', steps:[
+    {say:"Nouvelle version v2.1 publiée sur le serveur de mises à jour.", self:['upd','v2.1 disponible',COL.orange]},
+    {say:"Elle doit être installée sur CHAQUE poste : c'est la grosse contrainte du client lourd.", hops:[H('upd','logic','installer v2.1',COL.orange),H('upd','pc2','installer v2.1',COL.orange),H('upd','pc3','installer v2.1',COL.orange)]},
+    {say:"Tous les postes sont à jour (s'ils étaient allumés et connectés…).", self:['pc3','✓ v2.1',COL.green]},
+   ]}},
+  kp:{plus:['Très performant : calculs faits sur le PC','Accès au matériel (imprimante, scanner, fichiers)','Peut fonctionner hors-ligne'],
+      moins:['Installation et mises à jour sur chaque poste','Dépend du système (Windows, macOS…)','En 2-tiers : sécurité faible (BD exposée)'],
+      tech:['C# WPF','WinForms','.NET MAUI','JavaFX','Electron','Qt','SQLite','SQL Server']}},
+];
+
+// ================== MOTEUR ==================
+let tab = TABS[0], scenKey = 'main', running = false, stepIdx = 0, speed = 1, stockDown = false, queued = 0, nodeEl = {};
+const svg = $('#dia');
+
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+const val = v => typeof v === 'function' ? v() : v;
+const center = n => [n.x + n.w/2, n.y + n.h/2];
+function border(n, tx, ty){ // point au bord du rectangle n en direction de (tx,ty)
+  const [cx,cy] = center(n), dx = tx-cx, dy = ty-cy;
+  const k = Math.min(Math.abs((n.w/2+4)/(dx||1e-6)), Math.abs((n.h/2+4)/(dy||1e-6)));
+  return [cx + dx*k, cy + dy*k];
+}
+function ends(a, b){ const A = tab.nodes[a], B = tab.nodes[b]; return [border(A, ...center(B)), border(B, ...center(A))]; }
+
+function renderTabs(){
+  $('#tabs').innerHTML = TABS.map(t => `<button class="tab ${t===tab?'on':''}" style="--ac:${t.ac}" data-t="${t.id}"><span class="lv" style="background:${t.ac}">${t.lv}</span><span style="font-size:16px">${t.name}</span><small>${t.desc}</small></button>`).join('');
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b || running) return; select(b.dataset.t); });
+
+function select(id){
+  tab = TABS.find(t => t.id === id); scenKey = Object.keys(tab.scen)[0]; stepIdx = 0;
+  stockDown = false; queued = 0;
+  renderTabs(); draw(); renderBar(); renderSteps(); caption(null, 'Choisissez un scénario et cliquez sur ▶.');
+  try { history.replaceState(null, '', '#' + id); } catch(e){}
+}
+
+function draw(){
+  svg.innerHTML = '';
+  const defs = el('defs', {}, svg);
+  tab.zones.forEach(z => { const g = el('g', {class:'zone'}, svg); el('rect', {x:z.x, y:z.y, width:z.w, height:z.h, rx:16}, g); el('text', {x:z.x+14, y:z.y+22}, g).textContent = z.l; });
+  tab.edges.forEach(([a,b]) => { const [[x1,y1],[x2,y2]] = ends(a,b); el('line', {class:'edge', x1, y1, x2, y2}, svg); });
+  nodeEl = {};
+  for (const [id, n] of Object.entries(tab.nodes)){
+    const g = el('g', {class:'node', style:`--c:${n.c}`}, svg); nodeEl[id] = g;
+    el('rect', {class:'box', x:n.x, y:n.y, width:n.w, height:n.h, rx:12, stroke:n.c}, g);
+    el('rect', {x:n.x, y:n.y+10, width:5, height:n.h-20, rx:2.5, fill:n.c}, g);
+    const subs = [].concat(n.s || []).filter(Boolean), tall = n.h >= 110;
+    if (tall){
+      const cx = n.x + n.w/2, top = n.y + n.h/2 - (24 + subs.length*16)/2 - 8;
+      el('text', {class:'i', x:cx, y:top+20, 'text-anchor':'middle'}, g).textContent = n.i;
+      el('text', {class:'t', x:cx, y:top+44, 'text-anchor':'middle'}, g).textContent = n.t;
+      subs.forEach((s,k) => el('text', {class:'s', x:cx, y:top+62+k*16, 'text-anchor':'middle'}, g).textContent = s);
+    } else {
+      const cy = n.y + n.h/2;
+      el('text', {class:'i', x:n.x+16, y:cy+8}, g).textContent = n.i;
+      el('text', {class:'t', x:n.x+50, y:subs.length ? cy-3 : cy+5}, g).textContent = n.t;
+      if (subs.length) el('text', {class:'s', x:n.x+50, y:cy+14}, g).textContent = subs[0];
+    }
+  }
+  if (tab.id === 'bac5' && stockDown) nodeEl.stock.classList.add('down');
+}
+
+function renderBar(){
+  const sc = Object.entries(tab.scen).map(([k,s]) => `<button data-s="${k}" class="${k===scenKey?'btn-cesi':''}" style="${k===scenKey?'':'background:#fff;color:#000;border:1px solid var(--line)'}">${s.label}</button>`).join('');
+  const ex = tab.extra ? `<button id="panne" style="background:var(--red)">${stockDown ? '🔧 Rétablir le service Stock' : '💥 Simuler une panne de Stock'}</button>` : '';
+  $('#bar').innerHTML = sc + `<button id="next" style="background:var(--ink);color:var(--bg)">⏭ Pas à pas</button>` + ex +
+    `<span class="sp"></span><label style="font-size:12px;color:var(--mut)">Vitesse <select id="spd"><option value=".5">×0,5</option><option value="1" selected>×1</option><option value="2">×2</option></select></label>`;
+  $('#spd').value = String(speed);
+}
+$('#bar').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || running) return;
+  if (b.dataset.s){ scenKey = b.dataset.s; stepIdx = 0; renderBar(); renderSteps(); await runAll(); }
+  else if (b.id === 'next') await runNext();
+  else if (b.id === 'panne') await togglePanne();
+});
+$('#bar').addEventListener('change', e => { if (e.target.id === 'spd') speed = +e.target.value; });
+
+function steps(){ return tab.scen[scenKey].steps; }
+function renderSteps(){
+  $('#steps').innerHTML = steps().map((s,i) => `<li class="${i<stepIdx?'done':''} ${i===stepIdx && running?'cur':''}">${val(s.say)}</li>`).join('');
+}
+function renderKP(){
+  const k = tab.kp;
+  $('#kp').innerHTML = `<div><b style="color:var(--green)">✔ Avantages</b><ul>${k.plus.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div><b style="color:var(--red)">✖ Limites</b><ul>${k.moins.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div><b>Technos typiques</b><div class="chips" style="margin-top:6px">${k.tech.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
+}
+function caption(n, t, c){ $('#capN').textContent = n == null ? 'Prêt' : 'Étape ' + n; $('#capN').style.background = c || 'var(--grey)'; $('#capT').textContent = t; }
+
+function hit(id){ const g = nodeEl[id]; if (!g) return; g.classList.remove('hit'); void g.getBBox(); g.classList.add('hit'); }
+
+function pill(x, y, text, color){
+  const g = el('g', {class:'pkt'}, svg);
+  const r = el('rect', {rx:7, height:22, fill:color}, g);
+  const t = el('text', {}, g); t.textContent = text;
+  const w = t.getComputedTextLength() + 16;
+  r.setAttribute('width', w); g._w = w;
+  const place = (px, py) => { r.setAttribute('x', px - w/2); r.setAttribute('y', py); t.setAttribute('x', px - w/2 + 8); t.setAttribute('y', py + 15); };
+  place(x, y); g.place = place; return g;
+}
+
+function hop({f,t,l,c}){
+  return new Promise(res => {
+    const [[x1,y1],[x2,y2]] = ends(f,t);
+    const trail = el('line', {x1, y1, x2:x1, y2:y1, stroke:c, 'stroke-width':3, 'stroke-linecap':'round', opacity:.55}, svg);
+    const dot = el('circle', {r:9, fill:c, stroke:'#fff', 'stroke-width':2.5}, svg);
+    const lab = pill(x1, y1, l, c);
+    const dur = 1250 / speed, t0 = performance.now(), ez = p => p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function frame(now){
+      const p = reduce ? 1 : Math.min(1, (now - t0) / dur), e = ez(p);
+      const x = x1 + (x2-x1)*e, y = y1 + (y2-y1)*e;
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+      trail.setAttribute('x2', x); trail.setAttribute('y2', y);
+      lab.place(x, y - 36);
+      if (p < 1) requestAnimationFrame(frame);
+      else { dot.remove(); lab.remove(); trail.animate([{opacity:.55},{opacity:0}], {duration:400}).onfinish = () => trail.remove(); hit(t); res(); }
+    })(t0);
+  });
+}
+async function selfAct([id, l, c]){
+  const n = tab.nodes[id]; hit(id);
+  const p = pill(n.x + n.w/2, n.y - 30, l, c);
+  await sleep(1300); p.remove();
+}
+
+async function runStep(i){
+  const s = steps()[i], c = tab.ac;
+  caption(i+1, val(s.say), c); stepIdx = i; renderSteps();
+  const hops = val(s.hops) || [], self = val(s.self);
+  await Promise.all([...hops.map(hop), self ? selfAct(self) : Promise.resolve()]);
+  if (tab.id === 'bac5' && stockDown && i === 7) queued++;
+  await sleep(350);
+}
+async function runAll(){
+  running = true; lock(true);
+  for (let i = 0; i < steps().length; i++) await runStep(i);
+  stepIdx = steps().length; running = false; lock(false); renderSteps();
+  caption('✓', 'Scénario terminé. Essayez un autre scénario ou un autre onglet.', COL.green); $('#capN').textContent = 'Fini';
+}
+async function runNext(){
+  if (stepIdx >= steps().length) stepIdx = 0;
+  running = true; lock(true); await runStep(stepIdx); running = false; lock(false);
+  stepIdx++; renderSteps();
+  if (stepIdx >= steps().length){ caption('✓', 'Scénario terminé.', COL.green); $('#capN').textContent = 'Fini'; }
+}
+async function togglePanne(){
+  if (!stockDown){
+    stockDown = true; nodeEl.stock.classList.add('down');
+    caption('💥', 'Le service Stock est en panne. Relancez une commande : le reste de l\'application continue de fonctionner !', COL.red); $('#capN').textContent = 'Panne';
+    renderBar(); renderSteps(); return;
+  }
+  stockDown = false; nodeEl.stock.classList.remove('down'); renderBar(); renderSteps();
+  if (queued){
+    running = true; lock(true);
+    caption('🔧', `Stock redémarre et lit les ${queued} message(s) restés en file : aucune commande n'est perdue.`, COL.green); $('#capN').textContent = 'Reprise';
+    await hop(H('bus','stock',`${queued} × CommandeCréée`,COL.orange));
+    await hop(H('stock','bus','StockRéservé',COL.teal));
+    queued = 0; running = false; lock(false);
+  } else caption('🔧', 'Le service Stock est de nouveau opérationnel.', COL.green);
+}
+function lock(on){ document.querySelectorAll('#bar button, .tab').forEach(b => b.disabled = on); }
+
+// démarrage (onglet depuis l'URL si présent)
+const start = (location.hash || '').slice(1);
+renderTabs(); select(TABS.some(t => t.id === start) ? start : 'bac2');
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (!running && h !== tab.id && TABS.some(t => t.id === h)) select(h); });
+</script>
+<style>
+/* ===== Thème inspiré du site cesi.fr : jaune #FBE216, noir, lavande #AFA5D1, titres condensés sur bandeau jaune ===== */
+:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#55595f;--line:#e4e4e4;--soft:#f5f5f5;--cesi:#FBE216;--lav:#AFA5D1;--pink:#F0869D;--slate:#526E7A;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#55595f;--line:#e4e4e4;--soft:#f5f5f5;--cesi:#FBE216;--lav:#AFA5D1;--pink:#F0869D;--slate:#526E7A;color-scheme:light}}
+body{font-family:Outfit,Arial,Helvetica,sans-serif!important;background:#fff!important;color:#000}
+h1{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em;display:inline;background:var(--cesi);padding:.05em .3em;line-height:1.5;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h3{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;letter-spacing:.03em!important}
+button{border-radius:50px!important;text-transform:uppercase;letter-spacing:.02em;font-size:13px;font-family:Outfit,Arial,sans-serif}
+.btn-cesi{background:var(--cesi)!important;color:#000!important;box-shadow:0 5px 0 var(--lav)!important;border:1px solid var(--cesi)!important}
+.btn-cesi:active:not(:disabled){box-shadow:0 2px 0 var(--lav)!important;transform:translateY(3px)!important}
+.card,.panel,.pl{border-radius:0!important}
+.sub{color:var(--mut)!important;margin-top:8px!important}
+.pulse{animation:pulseC 1.3s infinite!important}
+@keyframes pulseC{0%{box-shadow:0 0 0 0 rgba(251,226,22,.9)}70%{box-shadow:0 0 0 12px rgba(251,226,22,0)}100%{box-shadow:0 0 0 0 rgba(251,226,22,0)}}
+
+.tab{border-radius:0!important;border:1px solid var(--line)!important;border-top:6px solid var(--line)!important;font-family:Outfit,sans-serif}
+.tab.on{border-top-color:var(--cesi)!important;box-shadow:0 6px 0 var(--lav)!important}
+.tab span:nth-child(2){font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;font-size:20px!important;letter-spacing:.02em}
+.tab .lv{background:#000!important;color:var(--cesi)!important;border-radius:50px!important}
+.tab small{text-transform:none}
+#caption{border-radius:0!important;background:#000!important;color:#fff}
+#caption b{background:var(--cesi)!important;color:#000!important}
+#steps li{border-radius:0!important}
+#steps li.cur{background:#fff8c2!important}
+#steps li.cur::before{background:#000!important;color:var(--cesi)!important}
+.bar select{border-radius:50px!important;padding:6px 12px!important}
+#next{background:#000!important;color:#fff!important}
+.node text.t,.node text.s{font-family:Outfit,Arial,sans-serif}
+</style>
+</body>
+</html>

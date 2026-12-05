@@ -8,110 +8,94 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&display=swap">
   <style>
-    :root{--ink:#1d2330;--mut:#687083;--line:#e2ddd6;--bg:#f5f3ef;--card:#fff;--yellow:#FBE216;--lav:#AFA5D1;--blue:#2962c4;--green:#1f8a54;--orange:#d9801e;--purple:#6b4bc4}
+    :root{--ink:#1d2330;--mut:#687083;--line:#dfe2e7;--bg:#f5f3ef;--card:#fff;--yellow:#FBE216;--lav:#AFA5D1;--blue:#2962c4;--green:#1f8a54;--orange:#d9801e;--purple:#6b4bc4}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Outfit,Arial,sans-serif}
     .wrap{max-width:1280px;margin:auto;padding:22px 20px 40px}
     h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}
     h1{display:inline;margin:0;background:var(--yellow);padding:.05em .28em;font-size:32px}
     .sub{color:var(--mut);margin:10px 0 18px}
-    .tabs{display:flex;gap:8px;margin-bottom:16px}
-    .tab{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:700 13px Outfit;color:var(--ink);cursor:pointer}
+    .tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font:700 13px Outfit;cursor:pointer;color:var(--ink)}
     .tab.on{background:var(--yellow);border-color:var(--yellow);box-shadow:0 4px 0 var(--lav)}
     .page{display:none}.page.on{display:block}
-    .grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}
-    @media(max-width:950px){.grid{grid-template-columns:1fr}}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}@media(max-width:950px){.grid{grid-template-columns:1fr}}
     .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-    .schema{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
-    .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-    .chip{border-radius:999px;border:1px solid var(--line);background:#f7f7f7;padding:5px 10px;font-size:12px}
-    .points{display:grid;gap:10px}
-    .point{border-left:5px solid var(--c);background:#f7f7f7;padding:10px 12px;border-radius:8px}
-    .point b{display:block;margin-bottom:3px}
-    .flow{counter-reset:step;display:grid;gap:8px;margin:0;padding:0;list-style:none}
-    .flow li{counter-increment:step;display:flex;align-items:flex-start;gap:10px}
-    .flow li:before{content:counter(step);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-weight:800}
-    .terminal{background:#20263a;color:#dfe4ee;border-radius:10px;padding:12px;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+    .schema{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{border:1px solid var(--line);background:#f7f7f7;border-radius:999px;padding:5px 10px;font-size:12px}
+    .flow{counter-reset:s;display:grid;gap:8px;margin:0;padding:0;list-style:none}.flow li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}.flow li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-weight:800}
+    .packet{animation:movePacket 2.4s ease-in-out infinite}
+    @keyframes movePacket{0%,15%{transform:translateX(0);opacity:1}55%,100%{transform:translateX(320px);opacity:.2}}
+    .pulse{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{filter:brightness(1.12);transform:scale(1.02)}}
+    .float{animation:float 2.8s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
+    .vm-app,.docker-app{animation:fadeUp .7s both}.docker-app{animation-delay:.25s}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    .terminal{background:#20263a;color:#dfe4ee;border-radius:10px;padding:12px;font:12px/1.7 ui-monospace,Menlo,monospace}
     .terminal b{color:#78c8ff}
   </style>
 </head>
 <body>
 <main class="wrap">
   <h1>Mobile &amp; Docker</h1>
-  <p class="sub">Deux technologies utilisées dans l'application bibliothèque : React Native pour le mobile, Docker pour des environnements reproductibles.</p>
-  <nav class="tabs" aria-label="Choisir une démonstration">
-    <button class="tab on" data-page="mobile">📱 Application mobile</button>
-    <button class="tab" data-page="docker">🐳 Docker</button>
+  <p class="sub">Une application simple avec React Native, Node.js et Docker.</p>
+  <nav class="tabs" aria-label="Démos">
+    <button class="tab on" data-page="mobile">📱 React &amp; Node.js</button>
+    <button class="tab" data-page="docker">🐳 Docker ou VM</button>
   </nav>
 
   <section id="mobile" class="page on">
     <div class="grid">
       <article class="card">
-        <h2>React Native / Expo</h2>
-        <svg class="schema" viewBox="0 0 1000 500" role="img" aria-label="Architecture React Native et API">
+        <h2>Application mobile simple</h2>
+        <svg class="schema" viewBox="0 0 1000 500" role="img" aria-label="React Native vers Node.js">
           <defs>
-            <marker id="ab" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2962c4"/></marker>
-            <marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f8a54"/></marker>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2962c4"/></marker>
           </defs>
-          <rect x="30" y="30" width="300" height="430" rx="18" fill="#f7f7f7" stroke="#e2ddd6" stroke-width="2"/>
-          <rect x="70" y="80" width="220" height="310" rx="28" fill="#20263a"/>
-          <text x="180" y="58" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Téléphone / émulateur</text>
-          <rect x="95" y="125" width="170" height="58" rx="10" fill="#fff"/>
-          <text x="180" y="150" text-anchor="middle" font-family="Outfit" font-size="15" font-weight="700">Expo Router</text>
-          <text x="180" y="169" text-anchor="middle" font-family="Outfit" font-size="12" fill="#687083">Navigation par fichiers</text>
-          <rect x="95" y="205" width="170" height="58" rx="10" fill="#fff"/>
-          <text x="180" y="230" text-anchor="middle" font-family="Outfit" font-size="15" font-weight="700">Écrans React Native</text>
-          <text x="180" y="249" text-anchor="middle" font-family="Outfit" font-size="12" fill="#687083">Login · Livres · Auteurs</text>
-          <rect x="95" y="285" width="170" height="58" rx="10" fill="#FBE216"/>
-          <text x="180" y="310" text-anchor="middle" font-family="Outfit" font-size="15" font-weight="700">Context / React Query</text>
-          <text x="180" y="329" text-anchor="middle" font-family="Outfit" font-size="12">Auth · cache · chargement</text>
+          <rect x="35" y="60" width="250" height="330" rx="20" fill="#f7f7f7" stroke="#dfe2e7" stroke-width="2"/>
+          <rect x="85" y="105" width="150" height="220" rx="24" fill="#20263a" class="float"/>
+          <rect x="105" y="150" width="110" height="48" rx="8" fill="#fff"/><text x="160" y="179" text-anchor="middle" font-family="Outfit" font-weight="700">React Native</text>
+          <rect x="105" y="215" width="110" height="48" rx="8" fill="#FBE216"/><text x="160" y="244" text-anchor="middle" font-family="Outfit" font-weight="700">Livres</text>
+          <text x="160" y="38" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Téléphone</text>
 
-          <rect x="370" y="100" width="250" height="290" rx="18" fill="#f7f7f7" stroke="#e2ddd6" stroke-width="2"/>
-          <rect x="405" y="150" width="180" height="70" rx="12" fill="#2962c4"/>
-          <text x="495" y="178" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Axios</text>
-          <text x="495" y="199" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">Appels HTTP / JSON</text>
-          <rect x="405" y="250" width="180" height="70" rx="12" fill="#AFA5D1"/>
-          <text x="495" y="278" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Secure Store</text>
-          <text x="495" y="299" text-anchor="middle" font-family="Outfit" font-size="12">Jeton JWT sécurisé</text>
-          <text x="495" y="75" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Couche réseau</text>
+          <rect x="375" y="120" width="250" height="210" rx="18" fill="#f7f7f7" stroke="#dfe2e7" stroke-width="2"/>
+          <rect x="415" y="175" width="170" height="100" rx="12" fill="#2962c4" class="pulse"/>
+          <text x="500" y="210" text-anchor="middle" font-family="Outfit" font-size="18" fill="#fff" font-weight="700">Fetch / HTTP</text>
+          <text x="500" y="235" text-anchor="middle" font-family="Outfit" font-size="13" fill="#fff">GET / POST / JSON</text>
+          <text x="500" y="95" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Connexion réseau</text>
 
-          <rect x="700" y="100" width="270" height="290" rx="18" fill="#f7f7f7" stroke="#e2ddd6" stroke-width="2"/>
-          <rect x="735" y="150" width="200" height="90" rx="12" fill="#7a1c34"/>
-          <text x="835" y="184" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">API REST</text>
-          <text x="835" y="208" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">Elysia / Symfony</text>
-          <rect x="735" y="275" width="200" height="65" rx="12" fill="#1f8a54"/>
-          <text x="835" y="301" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Base de données</text>
-          <text x="835" y="322" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">SQLite / PostgreSQL</text>
-          <text x="835" y="75" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Serveur</text>
+          <rect x="715" y="60" width="250" height="330" rx="20" fill="#f7f7f7" stroke="#dfe2e7" stroke-width="2"/>
+          <rect x="755" y="115" width="170" height="85" rx="12" fill="#777bb3" class="pulse"/>
+          <text x="840" y="150" text-anchor="middle" font-family="Outfit" font-size="18" fill="#fff" font-weight="700">Node.js</text>
+          <text x="840" y="175" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">TypeScript</text>
+          <rect x="755" y="235" width="170" height="85" rx="12" fill="#1f8a54"/>
+          <text x="840" y="270" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Base de données</text>
+          <text x="840" y="295" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">SQLite</text>
+          <text x="840" y="38" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Serveur</text>
 
-          <path d="M265 314 C320 314,315 185,405 185" fill="none" stroke="#2962c4" stroke-width="4" marker-end="url(#ab)"/>
-          <path d="M585 185 C630 185,650 185,735 185" fill="none" stroke="#2962c4" stroke-width="4" marker-end="url(#ab)"/>
-          <path d="M835 240 C835 250,835 260,835 275" fill="none" stroke="#1f8a54" stroke-width="4" marker-end="url(#ag)"/>
-          <text x="335" y="232" font-family="Outfit" font-size="12" fill="#2962c4" font-weight="700">HTTP + JSON</text>
+          <path d="M235 240 C285 240,320 225,415 225" fill="none" stroke="#2962c4" stroke-width="4" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
+          <path d="M585 225 C650 225,670 160,755 160" fill="none" stroke="#2962c4" stroke-width="4" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
+          <rect x="620" y="182" width="52" height="28" rx="14" fill="#FBE216" class="packet"/><text x="646" y="201" text-anchor="middle" font-family="Outfit" font-size="11" font-weight="700">JSON</text>
+          <path d="M840 200 C840 215,840 220,840 235" fill="none" stroke="#1f8a54" stroke-width="4" marker-end="url(#arrow)"/>
         </svg>
-        <div class="legend">
-          <span class="chip">JavaScript / TypeScript</span>
-          <span class="chip">Une base de code</span>
-          <span class="chip">iOS + Android</span>
-          <span class="chip">Expo Go ou build natif</span>
-        </div>
+        <div class="chips"><span class="chip">React Native</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">SQLite</span></div>
       </article>
       <aside class="card">
-        <h2>Comment ça marche ?</h2>
+        <h2>Étapes simples</h2>
         <ol class="flow">
-          <li><span>L'utilisateur ouvre l'application Expo.</span></li>
-          <li><span>Expo Router affiche l'écran demandé.</span></li>
-          <li><span>AuthContext lit ou conserve le jeton JWT.</span></li>
-          <li><span>React Query appelle l'API avec Axios.</span></li>
-          <li><span>L'API vérifie le jeton puis interroge la base.</span></li>
-          <li><span>Le JSON revient au mobile, qui met à jour l'écran.</span></li>
+          <li><span>L'application React affiche les livres.</span></li>
+          <li><span>Elle envoie une requête HTTP au serveur.</span></li>
+          <li><span>Le serveur Node.js reçoit la requête.</span></li>
+          <li><span>TypeScript lit SQLite ou ajoute une donnée.</span></li>
+          <li><span>Node.js répond en JSON.</span></li>
+          <li><span>React met à jour l'écran.</span></li>
         </ol>
-        <h3>Pourquoi React Native ?</h3>
-        <div class="points">
-          <div class="point" style="--c:var(--blue)"><b>Multiplateforme</b>Même code pour Android et iOS.</div>
-          <div class="point" style="--c:var(--green)"><b>Développement rapide</b>Test, mise à jour et prévisualisation via Expo.</div>
-          <div class="point" style="--c:var(--purple)"><b>Écosystème React</b>React, TypeScript, composants et bibliothèques familiers.</div>
-        </div>
+        <div class="terminal"><b>Node.js + TypeScript</b>
+app.get("/livres", async () =&gt; {
+  return db.select().from(livres)
+})
+
+<b>React</b>
+fetch("/livres")
+  .then(r =&gt; r.json())
+  .then(setLivres)</div>
       </aside>
     </div>
   </section>
@@ -119,80 +103,70 @@
   <section id="docker" class="page">
     <div class="grid">
       <article class="card">
-        <h2>Docker en pratique</h2>
-        <svg class="schema" viewBox="0 0 1000 520" role="img" aria-label="Architecture Docker avec Symfony, API, bases de données et mobile">
-          <defs>
-            <marker id="aw" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2962c4"/></marker>
-          </defs>
-          <rect x="25" y="25" width="950" height="470" rx="18" fill="#f7f7f7" stroke="#1d2330" stroke-width="3"/>
-          <text x="55" y="58" font-family="Outfit" font-size="16" font-weight="800">docker compose up -d</text>
-          <rect x="55" y="90" width="220" height="150" rx="14" fill="#fff" stroke="#AFA5D1" stroke-width="3"/>
-          <text x="165" y="120" text-anchor="middle" font-family="Outfit" font-size="15" font-weight="700">Conteneur Nginx</text>
-          <rect x="90" y="145" width="150" height="55" rx="8" fill="#AFA5D1"/>
-          <text x="165" y="169" text-anchor="middle" font-family="Outfit" font-size="14" font-weight="700">Serveur web</text>
-          <text x="165" y="190" text-anchor="middle" font-family="Outfit" font-size="12">Port 8000 → 80</text>
-          <rect x="330" y="90" width="220" height="150" rx="14" fill="#fff" stroke="#2962c4" stroke-width="3"/>
-          <text x="440" y="120" text-anchor="middle" font-family="Outfit" font-size="15" font-weight="700">Conteneur PHP</text>
-          <rect x="365" y="145" width="150" height="55" rx="8" fill="#2962c4"/>
-          <text x="440" y="169" text-anchor="middle" font-family="Outfit" font-size="14" fill="#fff" font-weight="700">Symfony</text>
-          <text x="440" y="190" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">PHP-FPM</text>
-          <rect x="605" y="90" width="315" height="150" rx="14" fill="#fff" stroke="#1f8a54" stroke-width="3"/>
-          <text x="762" y="120" text-anchor="middle" font-family="Outfit" font-size="15" font-weight="700">Service données</text>
-          <rect x="640" y="145" width="120" height="55" rx="8" fill="#1f8a54"/>
-          <text x="700" y="177" text-anchor="middle" font-family="Outfit" font-size="14" fill="#fff" font-weight="700">PostgreSQL</text>
-          <rect x="780" y="145" width="105" height="55" rx="8" fill="#FBE216"/>
-          <text x="832" y="177" text-anchor="middle" font-family="Outfit" font-size="14" font-weight="700">Volume</text>
-          <rect x="55" y="300" width="495" height="145" rx="14" fill="#20263a" stroke="#20263a" stroke-width="3"/>
-          <text x="302" y="330" text-anchor="middle" font-family="Outfit" font-size="15" fill="#fff" font-weight="700">API Bun / Elysia</text>
-          <rect x="145" y="355" width="315" height="60" rx="8" fill="#2e364a"/>
-          <text x="302" y="381" text-anchor="middle" font-family="Outfit" font-size="14" fill="#dfe4ee" font-weight="700">Elysia · JWT · Drizzle</text>
-          <text x="302" y="405" text-anchor="middle" font-family="Outfit" font-size="12" fill="#dfe4ee">localhost:3000</text>
-          <rect x="605" y="300" width="315" height="145" rx="14" fill="#fff" stroke="#d9801e" stroke-width="3"/>
-          <text x="762" y="330" text-anchor="middle" font-family="Outfit" font-size="15" font-weight="700">Volumes et réseau</text>
-          <rect x="640" y="355" width="245" height="55" rx="8" fill="#fff5ce"/>
-          <text x="762" y="377" text-anchor="middle" font-family="Outfit" font-size="13" font-weight="700">Code monté en local</text>
-          <text x="762" y="398" text-anchor="middle" font-family="Outfit" font-size="12">Réseau interne Docker</text>
-          <path d="M275 165 C295 165,305 165,330 165" fill="none" stroke="#2962c4" stroke-width="4" marker-end="url(#aw)"/>
-          <path d="M550 165 C575 165,580 165,605 165" fill="none" stroke="#2962c4" stroke-width="4" marker-end="url(#aw)"/>
-          <path d="M440 240 C440 270,440 280,440 300" fill="none" stroke="#2962c4" stroke-width="4" marker-end="url(#aw)"/>
+        <h2>Docker et VM : quelle différence ?</h2>
+        <svg class="schema" viewBox="0 0 1000 560" role="img" aria-label="Comparaison Docker et VM">
+          <text x="250" y="45" text-anchor="middle" font-family="Outfit" font-size="21" font-weight="800">Application sur une VM</text>
+          <text x="750" y="45" text-anchor="middle" font-family="Outfit" font-size="21" font-weight="800">Application avec Docker</text>
+
+          <rect x="40" y="70" width="420" height="420" rx="18" fill="#f7f7f7" stroke="#dfe2e7" stroke-width="2"/>
+          <rect x="75" y="105" width="350" height="90" rx="12" fill="#d9801e" class="vm-app"/>
+          <text x="250" y="142" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Machines virtuelles</text>
+          <text x="250" y="168" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">VM1 · VM2 · VM3</text>
+          <rect x="75" y="220" width="350" height="75" rx="12" fill="#777bb3"/>
+          <text x="250" y="251" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Un système complet par VM</text>
+          <text x="250" y="275" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">Linux · Node.js · configuration</text>
+          <rect x="75" y="320" width="350" y="75" rx="12" fill="#20263a"/>
+          <text x="250" y="351" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Hyperviseur</text>
+          <text x="250" y="375" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">Partage la machine physique</text>
+          <rect x="75" y="420" width="350" height="45" rx="12" fill="#687083"/><text x="250" y="448" text-anchor="middle" font-family="Outfit" font-size="14" fill="#fff" font-weight="700">Matériel</text>
+
+          <rect x="540" y="70" width="420" height="420" rx="18" fill="#f7f7f7" stroke="#dfe2e7" stroke-width="2"/>
+          <rect x="575" y="105" width="350" height="72" rx="12" fill="#2962c4" class="docker-app"/>
+          <text x="750" y="133" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Application Node.js</text>
+          <text x="750" y="157" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">Dans un conteneur léger</text>
+          <rect x="575" y="195" width="350" height="72" rx="12" fill="#1f8a54" class="docker-app"/>
+          <text x="750" y="223" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Base SQLite / MySQL</text>
+          <text x="750" y="247" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">Dans un autre conteneur</text>
+          <rect x="575" y="285" width="350" y="72" rx="12" fill="#AFA5D1"/>
+          <text x="750" y="313" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Docker Engine</text>
+          <text x="750" y="337" text-anchor="middle" font-family="Outfit" font-size="12">Isole les applications</text>
+          <rect x="575" y="375" width="350" height="45" rx="12" fill="#20263a"/><text x="750" y="403" text-anchor="middle" font-family="Outfit" font-size="14" fill="#fff" font-weight="700">Système hôte</text>
+          <rect x="575" y="438" width="350" height="38" rx="12" fill="#687083"/><text x="750" y="463" text-anchor="middle" font-family="Outfit" font-size="14" fill="#fff" font-weight="700">Matériel</text>
         </svg>
-        <div class="legend">
-          <span class="chip">Dockerfile → construit l'image</span>
-          <span class="chip">Compose → orchestre les services</span>
-          <span class="chip">Volume → conserve les données</span>
-          <span class="chip">Port → expose un service</span>
-        </div>
+        <div class="chips"><span class="chip">VM : système complet</span><span class="chip">Docker : application isolée</span><span class="chip">Démarrage plus rapide</span><span class="chip">Même environnement partout</span></div>
       </article>
       <aside class="card">
-        <h2>Comment ça marche ?</h2>
+        <h2>Docker en 4 idées</h2>
         <ol class="flow">
-          <li><span>Un Dockerfile transforme le code en image exécutable.</span></li>
-          <li><span>Docker crée un conteneur isolé à partir de l'image.</span></li>
-          <li><span>Compose démarre tous les services ensemble.</span></li>
-          <li><span>Les conteneurs communiquent sur un réseau interne.</span></li>
-          <li><span>Un volume conserve les données après redémarrage.</span></li>
+          <li><span>L'image décrit comment créer l'application.</span></li>
+          <li><span>Le conteneur est une copie légère et isolée.</span></li>
+          <li><span>Docker Compose démarre plusieurs conteneurs ensemble.</span></li>
+          <li><span>Le volume conserve les données de la base.</span></li>
         </ol>
-        <div class="terminal"><b># Construire et démarrer</b>
-docker compose up -d --build
+        <div class="terminal"><b>docker-compose.yml</b>
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
 
-<b># Voir les conteneurs</b>
-docker compose ps
+  db:
+    image: mysql
 
-<b># Lire les logs</b>
-docker compose logs -f
+<b>Démarrer</b>
+docker compose up -d
 
-<b># Arrêter proprement</b>
+<b>Arrêter</b>
 docker compose down</div>
       </aside>
     </div>
   </section>
 </main>
 <script>
-  document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(item => item.classList.remove('on'));
-    document.querySelectorAll('.page').forEach(page => page.classList.remove('on'));
-    tab.classList.add('on');
-    document.getElementById(tab.dataset.page).classList.add('on');
+  document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+    tab.classList.add('on');document.getElementById(tab.dataset.page).classList.add('on');
   }));
 </script>
 </body>

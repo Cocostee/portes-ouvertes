@@ -3,108 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Porte ouverte CESI Rouen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&display=swap">
+<title>Portes ouvertes CESI Rouen · Démos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/po.css">
+<script src="assets/js/po.js"></script>
 <style>
-/* Plan : barre de menu fixe · accueil en 3 cartes · chaque page s'ouvre dans le cadre sous le menu. */
-:root{--bg:#f5f3ef;--card:#fff;--ink:#1d2330;--mut:#687083;--line:#e2ddd6;--cesi:#f2b705;--wine:#7a1c34;--purple:#6b4bc4;--green:#1f8a54}
-@media (prefers-color-scheme:dark){:root{--bg:#14161b;--card:#1e2128;--ink:#eceef3;--mut:#9aa1af;--line:#343842}}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.home-hero{position:relative;padding:56px 0 40px;overflow:hidden;border-bottom:1px solid var(--line)}
+.home-hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+@media (max-width:980px){.home-hero .wrap{grid-template-columns:1fr}}
+.home-hero h1{font:400 clamp(44px,7vw,92px)/1.12 var(--fd);text-transform:uppercase;margin:0}
+.home-hero h1 span{background:var(--y);padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.home-hero .lead{font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+/* mini-schéma animé du hero */
+.live{position:relative;background:#fff;border:1px solid var(--line);box-shadow:12px 12px 0 var(--y)}
+.live .hd{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font:700 12px var(--fb);text-transform:uppercase;letter-spacing:.06em}
+.live .hd i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:blink 1.4s infinite}
+.ticker{overflow:hidden;border-top:1px solid var(--line);background:var(--k);color:var(--y)}
+.ticker div{display:flex;gap:34px;width:max-content;padding:11px 0;font:400 17px var(--fd);text-transform:uppercase;letter-spacing:.05em;animation:tick 38s linear infinite}
+.ticker span::after{content:"✦";margin-left:34px;color:#fff}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* cartes démos */
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:1050px){.demos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.demos{grid-template-columns:1fr}}
+.demo{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid var(--line);position:relative;transition:transform .25s,box-shadow .25s;overflow:hidden;min-height:290px}
+.demo:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--k)}
+.demo:focus-visible{outline:3px solid var(--info);outline-offset:3px}
+.demo .vis{height:120px;background:var(--soft);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.demo .num{position:absolute;right:14px;top:6px;font:400 64px/1 var(--fd);color:transparent;-webkit-text-stroke:1.5px #c9c9c9}
+.demo .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.demo b{font:400 24px/1.1 var(--fd);text-transform:uppercase;letter-spacing:.015em}
+.demo p{margin:0;color:var(--mut);font-size:14px;flex:1}
+.demo .go{align-self:flex-start;font:700 12px var(--fb);text-transform:uppercase;letter-spacing:.05em;background:var(--y);padding:7px 14px;border-radius:50px;box-shadow:0 4px 0 var(--lav);transition:transform .2s}
+.demo:hover .go{transform:translateX(4px)}
+/* petites illustrations animées des cartes (CSS pur) */
+.v-flow i{position:absolute;top:56px;width:54px;height:30px;background:#fff;border:1.5px solid #111}
+.v-flow i:nth-child(1){left:8%}.v-flow i:nth-child(2){left:42%}.v-flow i:nth-child(3){left:76%}
+.v-flow s{position:absolute;top:66px;width:11px;height:11px;border-radius:50%;background:var(--k);box-shadow:0 0 0 4px var(--y);animation:fl 2.6s ease-in-out infinite}
+.v-flow s:nth-of-type(2){animation-delay:1.3s;background:var(--ok)}
+@keyframes fl{0%{left:14%;opacity:0}10%{opacity:1}50%{left:50%}90%{opacity:1}100%{left:84%;opacity:0}}
+.v-pipe{display:flex;align-items:center;justify-content:center;gap:6px;padding-top:44px}
+.v-pipe i{width:26px;height:26px;border-radius:50%;background:#ddd;border:2px solid #fff;box-shadow:0 0 0 1.5px #bbb;animation:pp 4.2s infinite}
+.v-pipe em{width:16px;height:2px;background:#ccc}
+@keyframes pp{0%,5%{background:#ddd}12%,100%{background:var(--ok)}}
+.v-phone{display:flex;justify-content:center;align-items:flex-end;height:100%}
+.v-phone i{width:58px;height:100px;border:3px solid #111;border-bottom:0;border-radius:14px 14px 0 0;background:#fff;position:relative;top:10px}
+.v-phone i::before,.v-phone i::after{content:"";position:absolute;left:8px;right:8px;height:9px;background:var(--y);top:22px;animation:ph 2.4s infinite}
+.v-phone i::after{top:38px;background:var(--lav);animation-delay:.3s}
+@keyframes ph{0%,30%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+.v-srv{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-top:18px;gap:4px;height:100%}
+.v-srv i{width:120px;height:14px;background:#111;animation:sv 3.4s infinite both}
+.v-srv i:nth-child(2){animation-delay:.3s;background:#444}.v-srv i:nth-child(3){animation-delay:.6s;background:var(--lav)}.v-srv i:nth-child(4){animation-delay:.9s;background:var(--y)}.v-srv i:nth-child(5){animation-delay:1.2s;background:var(--ok)}
+@keyframes sv{0%{opacity:0;transform:translateY(-14px)}15%,85%{opacity:1;transform:none}100%{opacity:0}}
+.v-cart{display:flex;align-items:center;justify-content:center;gap:16px;height:100%;font-size:38px}
+.v-cart span{animation:bob 1.8s ease-in-out infinite}.v-cart span:nth-child(2){animation-delay:.3s}.v-cart span:nth-child(3){animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.v-map{background:repeating-linear-gradient(30deg,#ececec 0 2px,transparent 2px 26px),repeating-linear-gradient(-60deg,#ececec 0 2px,transparent 2px 34px),#f7f7f4}
+.v-map i{position:absolute;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ko);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);animation:pin 2.2s ease-in-out infinite}
+.v-map i:nth-child(1){left:22%;top:40px}.v-map i:nth-child(2){left:52%;top:24px;background:var(--y);animation-delay:.4s}.v-map i:nth-child(3){left:72%;top:58px;background:var(--ok);animation-delay:.8s}
+@keyframes pin{50%{transform:rotate(-45deg) translate(3px,-3px)}}
+/* parcours */
+.path{display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:p;margin-top:10px}
+@media (max-width:900px){.path{grid-template-columns:1fr 1fr}}
+.path a{counter-increment:p;text-decoration:none;padding:14px 14px 14px 0;border-top:4px solid var(--k);position:relative;font-weight:600;font-size:14px}
+.path a::before{content:"0" counter(p);display:block;font:400 30px var(--fd);color:var(--y);-webkit-text-stroke:1.2px var(--k)}
+.path a:hover{border-top-color:var(--y)}
 </style>
 </head>
-<body>
+<body data-page="accueil">
 
-<style>
-nav{flex:none;display:flex;align-items:center;gap:6px;padding:10px 18px;background:#1d2330;color:#fff;flex-wrap:wrap;position:sticky;top:0;z-index:10}
-nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-right:14px;text-decoration:none;color:#fff}
-nav .logo i{font-style:normal;background:var(--cesi);color:#1d2330;border-radius:8px;padding:3px 8px;font-size:13px}
-nav a.m{color:#cfd4de;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:9px;transition:background .15s,color .15s}
-nav a.m:hover{background:#2e3546;color:#fff}
-nav a.m.on{background:var(--cesi);color:#1d2330}
-</style>
-<nav>
-  <a class="logo" href="#accueil"><i>CESI</i>Porte ouverte · Rouen</a>
-  <a class="m" href="#accueil">🏠 Accueil</a>
-  <a class="m" href="#architectures">🏗️ Architectures</a>
-  <a class="m" href="#simulateur">🍷 Simulateur de commande</a>
-  <a class="m" href="#plan">📍 Plan du campus</a>
-  <a class="m" href="#mobile">📱 Mobile & Docker</a>
-</nav>
-
-<style>
-#home{flex:1;overflow:auto;padding:40px 20px}
-#home .in{max-width:1100px;margin:0 auto}
-#home h1{font-size:34px;margin:0 0 6px}
-#home p.lead{color:var(--mut);font-size:16px;margin:0 0 30px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-@media (max-width:860px){.cards{grid-template-columns:1fr}}
-.cards a{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
-.cards a:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
-.cards .em{font-size:44px}
-.cards b{font-size:20px}
-.cards span{color:var(--mut)}
-.cards .go{margin-top:auto;font-weight:700;color:var(--c)}
-</style>
-<section id="home"><div class="in">
-  <h1>Bienvenue à la porte ouverte 👋</h1>
-  <p class="lead">Choisissez une démo :</p>
-  <div class="cards">
-    <a href="#architectures" style="--c:var(--purple)"><span class="em">🏗️</span><b>Architectures logicielles</b><span>Bac+2 (front + API), Bac+5 (microservices) et application lourde, en schémas animés.</span><span class="go">Ouvrir →</span></a>
-    <a href="#simulateur" style="--c:var(--wine)"><span class="em">🍷</span><b>Simulateur de commande</b><span>Passez une commande de vin et suivez-la : interface client, API, portail fournisseur.</span><span class="go">Ouvrir →</span></a>
-    <a href="#plan" style="--c:var(--green)"><span class="em">📍</span><b>Plan du campus</b><span>Le CESI vu du dessus : cafétéria, food truck, resto U, Leclerc… et le parking.</span><span class="go">Ouvrir →</span></a>
-    <a href="#mobile" style="--c:var(--purple)"><span class="em">📱</span><b>Mobile & Docker</b><span>React Native côté mobile, Node.js/TypeScript côté serveur et Docker face aux VM.</span><span class="go">Ouvrir →</span></a>
+<section class="home-hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker"><i></i>Journée portes ouvertes · Rouen</span>
+      <h1>Le dev, <span>en vrai</span>, en direct.</h1>
+      <p class="lead">Six démos interactives pour comprendre comment on conçoit, teste, sécurise et met en ligne une application. Cliquez, cassez, relancez : c'est fait pour.</p>
+      <div class="cta"><a class="btn btn-y" href="architectures_logicielles.html">▶ Commencer la visite</a><a class="btn btn-o" href="cicd.html">Voir la pipeline CI/CD</a></div>
+    </div>
+    <div class="live" aria-label="Animation : une requête traverse l'application">
+      <div class="hd"><i></i>En direct : une requête traverse l'appli<span style="flex:1"></span><span class="muted mono" id="liveMs">0 ms</span></div>
+      <svg class="flow" id="heroFlow" viewBox="0 0 560 300" role="img" aria-label="Téléphone, API, base de données"></svg>
+    </div>
   </div>
-</div></section>
+</section>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
-<style>
-#frame{flex:1;width:100%;border:0;display:none;background:var(--bg)}
-</style>
-<iframe id="frame" title="Démo"></iframe>
+<section class="section">
+  <div class="wrap">
+    <h2 class="s" style="margin:12px 0 18px">Les <span>démos</span></h2>
+    <div class="demos">
+      <a class="demo reveal" href="architectures_logicielles.html"><div class="vis v-flow"><i></i><i></i><i></i><s></s><s></s></div><span class="num">01</span>
+        <div class="bd"><span class="chips"><span class="tag">Bac+2</span><span class="tag">Bac+5</span></span><b>Architectures logicielles</b><p>Front + API, microservices, application lourde : suivez une commande à travers chaque architecture.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="simulateur_commande_vin.html"><div class="vis v-cart"><span>🍷</span><span>⚙️</span><span>📦</span></div><span class="num">02</span>
+        <div class="bd"><span class="chips"><span class="tag">Interactif</span></span><b>Simulateur de commande</b><p>Vous êtes le client puis le fournisseur : chaque clic part vers l'API, en direct.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="mobile_docker.html"><div class="vis v-phone"><i></i></div><span class="num">03</span>
+        <div class="bd"><span class="chips"><span class="tag">Expo</span><span class="tag">Bun</span><span class="tag">Docker</span></span><b>Mobile &amp; Docker</b><p>Une vraie appli mobile et son API, puis la différence entre machines virtuelles et conteneurs.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="cicd.html"><div class="vis v-pipe"><i></i><em></em><i style="animation-delay:.5s"></i><em></em><i style="animation-delay:1s"></i><em></em><i style="animation-delay:1.5s"></i><em></em><i style="animation-delay:2s"></i><em></em><i style="animation-delay:2.5s"></i></div><span class="num">04</span>
+        <div class="bd"><span class="chips"><span class="tag">DevSecOps</span></span><b>Pipeline CI/CD</b><p>Tests, SonarQube, Trivy, image Docker, déploiement… Lancez la pipeline et provoquez des erreurs.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="mise_en_ligne.html"><div class="vis v-srv"><i></i><i></i><i></i><i></i><i></i></div><span class="num">05</span>
+        <div class="bd"><span class="chips"><span class="tag">Serveur</span><span class="tag">HTTPS</span></span><b>Mettre un site en ligne</b><p>Du VPS au cadenas HTTPS, commande par commande, puis le trajet d'une requête sur Internet.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="plan_campus.html"><div class="vis v-map"><i></i><i></i><i></i></div><span class="num">06</span>
+        <div class="bd"><span class="chips"><span class="tag">Pratique</span></span><b>Plan du campus</b><p>Le CESI vu du dessus : cafétéria, food truck, resto U, Leclerc… et le parking (limité !).</p><span class="go">Ouvrir →</span></div></a>
+    </div>
+
+    <h2 class="s" style="margin:44px 0 4px">Parcours <span>conseillé</span></h2>
+    <p class="muted" style="margin:0 0 6px">De la conception à la mise en production, dans l'ordre où un projet se construit.</p>
+    <nav class="path" aria-label="Parcours conseillé">
+      <a href="architectures_logicielles.html">Concevoir l'architecture</a>
+      <a href="simulateur_commande_vin.html">Faire dialoguer front et API</a>
+      <a href="mobile_docker.html">Passer au mobile et conteneuriser</a>
+      <a href="cicd.html">Automatiser tests et sécurité</a>
+      <a href="mise_en_ligne.html">Mettre en ligne</a>
+      <a href="plan_campus.html">Aller manger 🍔</a>
+    </nav>
+  </div>
+</section>
 
 <script>
-const PAGES = {architectures:'architectures_logicielles.html', simulateur:'simulateur_commande_vin.html', plan:'plan_campus.html', mobile:'mobile_docker.html'};
-const frame = document.getElementById('frame'), home = document.getElementById('home');
-function route(){
-  const h = location.hash.slice(1), page = PAGES[h];
-  document.querySelectorAll('nav a.m').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (page ? h : 'accueil')));
-  home.style.display = page ? 'none' : 'block'; frame.style.display = page ? 'block' : 'none';
-  if (page && frame.dataset.p !== page){ frame.src = page; frame.dataset.p = page; }
-}
-addEventListener('hashchange', route); route();
+PO.shell('accueil');
+// bandeau défilant
+const words = ['React','Expo','Bun','Elysia','TypeScript','Symfony','Docker','Kubernetes','GitHub Actions','SonarQube','Trivy','Playwright','Nginx','HTTPS','SQL','API REST','Microservices','DevSecOps'];
+PO.$('#tick').innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join('');
+// mini schéma du hero
+const flow = new PO.Flow(PO.$('#heroFlow'), {
+  nodes:{
+    app:{x:20,y:105,w:150,h:110,i:'📱',t:'Appli',s:['Expo · React'],c:'#AFA5D1'},
+    api:{x:205,y:105,w:150,h:110,i:'⚙️',t:'API',s:['Bun · Elysia'],c:'#FBE216'},
+    db:{x:390,y:105,w:150,h:110,i:'🗄️',t:'Base',s:['SQLite'],c:'#17914f'}},
+  edges:[['app','api'],['api','db']]
+});
+(async function loop(){
+  const ms = PO.$('#liveMs'); let t0 = performance.now();
+  const tick = () => ms.textContent = Math.round((performance.now()-t0)/8) + ' ms';
+  const iv = setInterval(tick, 60);
+  await flow.hop('app','api','GET /books','#111');
+  await flow.say('api','✓ JWT valide','#111',700);
+  await flow.hop('api','db','SELECT','#526E7A');
+  await flow.hop('db','api','12 lignes','#17914f');
+  await flow.hop('api','app','200 OK · JSON','#17914f');
+  clearInterval(iv); tick();
+  await PO.sleep(1600); loop();
+})();
 </script>
-<style>
-/* ===== Thème inspiré du site cesi.fr : jaune #FBE216, noir, lavande #AFA5D1, titres condensés sur bandeau jaune ===== */
-:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#55595f;--line:#e4e4e4;--soft:#f5f5f5;--cesi:#FBE216;--lav:#AFA5D1;--pink:#F0869D;--slate:#526E7A;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#55595f;--line:#e4e4e4;--soft:#f5f5f5;--cesi:#FBE216;--lav:#AFA5D1;--pink:#F0869D;--slate:#526E7A;color-scheme:light}}
-body{font-family:Outfit,Arial,Helvetica,sans-serif!important;background:#fff!important;color:#000}
-h1{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em;display:inline;background:var(--cesi);padding:.05em .3em;line-height:1.5;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-h3{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;letter-spacing:.03em!important}
-button{border-radius:50px!important;text-transform:uppercase;letter-spacing:.02em;font-size:13px;font-family:Outfit,Arial,sans-serif}
-.btn-cesi{background:var(--cesi)!important;color:#000!important;box-shadow:0 5px 0 var(--lav)!important;border:1px solid var(--cesi)!important}
-.btn-cesi:active:not(:disabled){box-shadow:0 2px 0 var(--lav)!important;transform:translateY(3px)!important}
-.card,.panel,.pl{border-radius:0!important}
-.sub{color:var(--mut)!important;margin-top:8px!important}
-.pulse{animation:pulseC 1.3s infinite!important}
-@keyframes pulseC{0%{box-shadow:0 0 0 0 rgba(251,226,22,.9)}70%{box-shadow:0 0 0 12px rgba(251,226,22,0)}100%{box-shadow:0 0 0 0 rgba(251,226,22,0)}}
-
-nav{background:#fff!important;color:#000!important;border-bottom:1px solid var(--line);padding:12px 22px!important}
-nav .logo{color:#000!important;font-family:Outfit,sans-serif;font-weight:700!important;text-transform:uppercase;font-size:14px!important;letter-spacing:.03em}
-nav .logo i{background:var(--cesi)!important;color:#000!important;border-radius:0!important;font-family:Anton,Impact,sans-serif;font-size:22px!important;padding:6px 12px!important;letter-spacing:.02em}
-nav a.m{color:#000!important;text-transform:uppercase;font-weight:700!important;font-size:13.5px;border-radius:0!important;border-bottom:3px solid transparent;padding:8px 12px!important}
-nav a.m:hover{background:var(--soft)!important}
-nav a.m.on{background:transparent!important;border-bottom-color:var(--cesi)}
-#home{background:#fff!important}
-#home h1{font-size:46px!important}
-#home p.lead{margin-top:18px!important;font-size:17px}
-.cards a{border-radius:0!important;border:1px solid var(--line)!important;border-top:8px solid var(--cesi)!important;transition:transform .2s,box-shadow .2s!important}
-.cards a:hover{transform:translateY(-4px)!important;box-shadow:0 8px 0 var(--lav)!important}
-.cards b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px!important;letter-spacing:.02em}
-.cards .go{color:#000!important;align-self:flex-start;background:var(--cesi);border-radius:50px;padding:6px 16px;text-transform:uppercase;font-size:13px;box-shadow:0 5px 0 var(--lav)}
-.hero{background:var(--lav);padding:26px 28px;margin:26px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.hero b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px}
-</style>
 </body>
 </html>

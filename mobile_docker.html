@@ -1,173 +1,378 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mobile & Docker</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&display=swap">
-  <style>
-    :root{--ink:#1d2330;--mut:#687083;--line:#dfe2e7;--bg:#f5f3ef;--card:#fff;--yellow:#FBE216;--lav:#AFA5D1;--blue:#2962c4;--green:#1f8a54;--orange:#d9801e;--purple:#6b4bc4}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Outfit,Arial,sans-serif}
-    .wrap{max-width:1280px;margin:auto;padding:22px 20px 40px}
-    h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}
-    h1{display:inline;margin:0;background:var(--yellow);padding:.05em .28em;font-size:32px}
-    .sub{color:var(--mut);margin:10px 0 18px}
-    .tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font:700 13px Outfit;cursor:pointer;color:var(--ink)}
-    .tab.on{background:var(--yellow);border-color:var(--yellow);box-shadow:0 4px 0 var(--lav)}
-    .page{display:none}.page.on{display:block}
-    .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}@media(max-width:950px){.grid{grid-template-columns:1fr}}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-    .schema{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{border:1px solid var(--line);background:#f7f7f7;border-radius:999px;padding:5px 10px;font-size:12px}
-    .flow{counter-reset:s;display:grid;gap:8px;margin:0;padding:0;list-style:none}.flow li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}.flow li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-weight:800}
-    .packet{animation:movePacket 2.4s ease-in-out infinite}
-    @keyframes movePacket{0%,15%{transform:translateX(0);opacity:1}55%,100%{transform:translateX(320px);opacity:.2}}
-    .pulse{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{filter:brightness(1.12);transform:scale(1.02)}}
-    .float{animation:float 2.8s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
-    .vm-app,.docker-app{animation:fadeUp .7s both}.docker-app{animation-delay:.25s}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-    .terminal{background:#20263a;color:#dfe4ee;border-radius:10px;padding:12px;font:12px/1.7 ui-monospace,Menlo,monospace}
-    .terminal b{color:#78c8ff}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile & Docker · Portes ouvertes CESI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/po.css">
+<script src="assets/js/po.js"></script>
+<style>
+.pane{display:none}.pane.on{display:block}
+/* ---- A : appli mobile ---- */
+#mstage{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1.15fr);gap:46px;align-items:start}
+@media (max-width:1150px){#mstage{grid-template-columns:300px minmax(0,1fr)}#codeCol{grid-column:1/-1}}
+@media (max-width:700px){#mstage{grid-template-columns:1fr}}
+.phone{width:300px;height:600px;margin:0 auto;background:#0b0b0c;border-radius:46px;padding:12px;box-shadow:0 0 0 2px #333,0 18px 40px rgba(0,0,0,.25);position:relative}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:92px;height:26px;background:#000;border-radius:20px;z-index:3}
+.screen{background:#fff;border-radius:36px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sbar{display:flex;justify-content:space-between;padding:16px 26px 6px;font:700 12px var(--fb)}
+.appbar{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.appbar h4{margin:0;font:400 22px var(--fd);text-transform:uppercase}
+.appbar small{color:var(--mut);font-size:11.5px}
+.scr{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mut);font-weight:600}
+.fld input{all:unset;border:1px solid var(--line2);padding:9px 11px;font:14px var(--fb);color:#000}
+.fld input:focus{border-color:var(--k)}
+.mbtn{all:unset;cursor:pointer;text-align:center;background:var(--y);font:800 13px var(--fb);text-transform:uppercase;letter-spacing:.04em;padding:12px;border-radius:50px;box-shadow:0 4px 0 var(--lav)}
+.mbtn:disabled{opacity:.4;cursor:not-allowed}
+.mbtn.k{background:var(--k);color:#fff;box-shadow:none}
+.book{display:flex;gap:10px;align-items:center;border:1px solid var(--line);padding:9px 10px;font-size:13px}
+.book .cov{width:30px;height:40px;flex:none;display:grid;place-items:center;color:#fff;font:400 14px var(--fd)}
+.book small{display:block;color:var(--mut);font-size:11px}
+.book.new{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.9);background:var(--y)}100%{transform:none;background:#fff}}
+.skel{height:52px;background:linear-gradient(90deg,#eee,#f7f7f7,#eee);background-size:200% 100%;animation:sk 1s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.toast{position:absolute;left:14px;right:14px;bottom:18px;background:var(--k);color:#fff;font-size:12.5px;padding:10px 12px;transform:translateY(140%);transition:transform .3s;z-index:4}
+.toast.on{transform:none}
+.srv{display:flex;flex-direction:column;gap:12px}
+.layer{border:1px solid var(--line);border-left:6px solid var(--c);padding:11px 14px;background:#fff;transition:background .3s}
+.layer b{display:block;font-size:14.5px}.layer small{color:var(--mut);font:11.5px var(--fm)}
+.layer.on{background:var(--y3)}
+.layer .st{float:right;font:700 11px var(--fm);color:var(--mut)}
+.tokbox{font:11px var(--fm);word-break:break-all;background:var(--soft);padding:8px 10px;border:1px dashed var(--line2)}
+.tokbox b{color:var(--lav)}
+#codeTabs{display:flex;gap:4px;flex-wrap:wrap;padding:8px 8px 0;background:#1a1d25}
+#codeTabs button{all:unset;cursor:pointer;font:600 11.5px var(--fm);color:#8d94a3;padding:6px 10px}
+#codeTabs button.on{background:#0d0f14;color:#fff;box-shadow:inset 0 2px 0 var(--y)}
+#code{min-height:330px;max-height:430px}
+/* ---- B : Docker ---- */
+.race{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:900px){.race{grid-template-columns:1fr}}
+.host{border:2px solid var(--k);padding:10px;display:flex;flex-direction:column-reverse;gap:6px;min-height:330px;background:#fff}
+.lyr{padding:8px 10px;font:600 12.5px var(--fb);display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line)}
+.lyr.hw{background:var(--k);color:var(--y)}
+.lyr.os{background:var(--slate);color:#fff}
+.lyr.eng{background:#2496ed;color:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:end;flex:1}
+.vm,.ct{border:2px dashed var(--line2);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:5px;min-height:60px;transition:all .3s;position:relative}
+.vm.run,.ct.run{border-style:solid;border-color:var(--ok)}
+.vm .gos{background:#6b7d86;color:#fff;font-size:10.5px;padding:3px 5px;text-align:center}
+.vm .app,.ct .app{background:var(--y);font:700 11px var(--fb);padding:5px;text-align:center}
+.vm .bar,.ct .bar{height:5px;background:var(--line)}
+.vm .bar i,.ct .bar i{display:block;height:100%;background:var(--ok);width:0}
+.meter{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:10px}
+.meter b{font:400 26px var(--fd)}
+.ram{height:10px;background:var(--line);margin-top:4px}
+.ram i{display:block;height:100%;width:0;transition:width .6s}
+.anal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:800px){.anal{grid-template-columns:1fr}}
+.anal .card{padding:16px}
+.anal .big{font-size:34px}
+</style>
 </head>
-<body>
-<main class="wrap">
-  <h1>Mobile &amp; Docker</h1>
-  <p class="sub">Une application simple avec React Native, Node.js et Docker.</p>
-  <nav class="tabs" aria-label="Démos">
-    <button class="tab on" data-page="mobile">📱 React &amp; Node.js</button>
-    <button class="tab" data-page="docker">🐳 Docker ou VM</button>
+<body data-page="mobile">
+
+<section class="hero"><div class="wrap"><span class="bignum">03</span>
+  <span class="kicker"><i></i>Démo 03 · Mobile & Docker</span>
+  <h1 class="t"><span>Une appli mobile</span> de A à Z</h1>
+  <p class="lead">Une vraie appli de bibliothèque faite par des étudiants : app <b>Expo / React Native</b>, API <b>Bun + Elysia</b>, base <b>SQLite</b> via <b>Drizzle</b>. Puis on voit comment <b>Docker</b> la fait tourner partout pareil.</p>
+</div></section>
+
+<section class="wrap">
+  <nav class="tabs" id="tabs">
+    <button type="button" class="on" data-p="app"><span class="tag" style="align-self:flex-start">Partie 1</span><b>📱 L'appli en action</b><small>Connexion, liste, ajout d'un livre : suivez chaque requête</small></button>
+    <button type="button" data-p="docker"><span class="tag" style="align-self:flex-start">Partie 2</span><b>🐳 Docker</b><small>Conteneurs contre machines virtuelles, et docker compose</small></button>
   </nav>
 
-  <section id="mobile" class="page on">
-    <div class="grid">
-      <article class="card">
-        <h2>Application mobile simple</h2>
-        <svg class="schema" viewBox="0 0 1000 500" role="img" aria-label="React Native vers Node.js">
-          <defs>
-            <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2962c4"/></marker>
-          </defs>
-          <rect x="35" y="60" width="250" height="330" rx="20" fill="#f7f7f7" stroke="#dfe2e7" stroke-width="2"/>
-          <rect x="85" y="105" width="150" height="220" rx="24" fill="#20263a" class="float"/>
-          <rect x="105" y="150" width="110" height="48" rx="8" fill="#fff"/><text x="160" y="179" text-anchor="middle" font-family="Outfit" font-weight="700">React Native</text>
-          <rect x="105" y="215" width="110" height="48" rx="8" fill="#FBE216"/><text x="160" y="244" text-anchor="middle" font-family="Outfit" font-weight="700">Livres</text>
-          <text x="160" y="38" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Téléphone</text>
-
-          <rect x="375" y="120" width="250" height="210" rx="18" fill="#f7f7f7" stroke="#dfe2e7" stroke-width="2"/>
-          <rect x="415" y="175" width="170" height="100" rx="12" fill="#2962c4" class="pulse"/>
-          <text x="500" y="210" text-anchor="middle" font-family="Outfit" font-size="18" fill="#fff" font-weight="700">Fetch / HTTP</text>
-          <text x="500" y="235" text-anchor="middle" font-family="Outfit" font-size="13" fill="#fff">GET / POST / JSON</text>
-          <text x="500" y="95" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Connexion réseau</text>
-
-          <rect x="715" y="60" width="250" height="330" rx="20" fill="#f7f7f7" stroke="#dfe2e7" stroke-width="2"/>
-          <rect x="755" y="115" width="170" height="85" rx="12" fill="#777bb3" class="pulse"/>
-          <text x="840" y="150" text-anchor="middle" font-family="Outfit" font-size="18" fill="#fff" font-weight="700">Node.js</text>
-          <text x="840" y="175" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">TypeScript</text>
-          <rect x="755" y="235" width="170" height="85" rx="12" fill="#1f8a54"/>
-          <text x="840" y="270" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Base de données</text>
-          <text x="840" y="295" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">SQLite</text>
-          <text x="840" y="38" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Serveur</text>
-
-          <path d="M235 240 C285 240,320 225,415 225" fill="none" stroke="#2962c4" stroke-width="4" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
-          <path d="M585 225 C650 225,670 160,755 160" fill="none" stroke="#2962c4" stroke-width="4" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
-          <rect x="620" y="182" width="52" height="28" rx="14" fill="#FBE216" class="packet"/><text x="646" y="201" text-anchor="middle" font-family="Outfit" font-size="11" font-weight="700">JSON</text>
-          <path d="M840 200 C840 215,840 220,840 235" fill="none" stroke="#1f8a54" stroke-width="4" marker-end="url(#arrow)"/>
-        </svg>
-        <div class="chips"><span class="chip">React Native</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">SQLite</span></div>
-      </article>
-      <aside class="card">
-        <h2>Étapes simples</h2>
-        <ol class="flow">
-          <li><span>L'application React affiche les livres.</span></li>
-          <li><span>Elle envoie une requête HTTP au serveur.</span></li>
-          <li><span>Le serveur Node.js reçoit la requête.</span></li>
-          <li><span>TypeScript lit SQLite ou ajoute une donnée.</span></li>
-          <li><span>Node.js répond en JSON.</span></li>
-          <li><span>React met à jour l'écran.</span></li>
-        </ol>
-        <div class="terminal"><b>Node.js + TypeScript</b>
-app.get("/livres", async () =&gt; {
-  return db.select().from(livres)
-})
-
-<b>React</b>
-fetch("/livres")
-  .then(r =&gt; r.json())
-  .then(setLivres)</div>
-      </aside>
+  <!-- ================= PARTIE 1 ================= -->
+  <div class="pane on" id="p-app">
+    <div class="caption" style="margin-bottom:18px"><b id="capN">Étape 1</b><span id="capT">Connectez-vous dans le téléphone (les champs sont déjà remplis).</span><span style="flex:1"></span><span style="color:#aaa;font-size:12px">Vitesse</span><div class="speed" data-speed style="border-color:#444"></div><button type="button" class="btn btn-y btn-sm" id="resetApp">↺ Recommencer</button></div>
+    <div id="mstage">
+      <div class="phone"><div class="screen" id="screen"></div></div>
+      <div class="srv">
+        <h3 class="s" style="margin:0">Le serveur</h3>
+        <div class="layer" id="L-api" style="--c:#FBE216"><span class="st">:3000</span><b>⚡ API Elysia (Bun)</b><small>routes /auth et /books · swagger</small></div>
+        <div class="layer" id="L-guard" style="--c:#AFA5D1"><span class="st">JWT</span><b>🔐 Vérification du jeton</b><small>onBeforeHandle → 401 si absent</small></div>
+        <div class="layer" id="L-svc" style="--c:#526E7A"><b>🧠 Service métier</b><small>AuthService · BookService</small></div>
+        <div class="layer" id="L-orm" style="--c:#2f6fde"><b>🧩 Drizzle ORM</b><small>TypeScript → SQL</small></div>
+        <div class="layer" id="L-db" style="--c:#17914f"><span class="st" id="dbRows">2 livres</span><b>🗄️ SQLite</b><small>fichier sqlite.db</small></div>
+        <div><div class="muted" style="font-size:12px;margin:2px 0 4px">Jeton stocké dans SecureStore</div><div class="tokbox" id="tok">aucun : pas connecté</div></div>
+      </div>
+      <div id="codeCol">
+        <div class="term" style="border:0"><div id="codeTabs"></div><pre class="code" id="code" style="border:0"></pre></div>
+        <div class="note info" style="margin-top:12px;font-size:13px" id="codeNote">Le code affiché est celui qui s'exécute à l'étape en cours (extrait simplifié du vrai projet).</div>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <section id="docker" class="page">
-    <div class="grid">
-      <article class="card">
-        <h2>Docker et VM : quelle différence ?</h2>
-        <svg class="schema" viewBox="0 0 1000 560" role="img" aria-label="Comparaison Docker et VM">
-          <text x="250" y="45" text-anchor="middle" font-family="Outfit" font-size="21" font-weight="800">Application sur une VM</text>
-          <text x="750" y="45" text-anchor="middle" font-family="Outfit" font-size="21" font-weight="800">Application avec Docker</text>
-
-          <rect x="40" y="70" width="420" height="420" rx="18" fill="#f7f7f7" stroke="#dfe2e7" stroke-width="2"/>
-          <rect x="75" y="105" width="350" height="90" rx="12" fill="#d9801e" class="vm-app"/>
-          <text x="250" y="142" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Machines virtuelles</text>
-          <text x="250" y="168" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">VM1 · VM2 · VM3</text>
-          <rect x="75" y="220" width="350" height="75" rx="12" fill="#777bb3"/>
-          <text x="250" y="251" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Un système complet par VM</text>
-          <text x="250" y="275" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">Linux · Node.js · configuration</text>
-          <rect x="75" y="320" width="350" height="75" rx="12" fill="#20263a"/>
-          <text x="250" y="351" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Hyperviseur</text>
-          <text x="250" y="375" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">Partage la machine physique</text>
-          <rect x="75" y="420" width="350" height="45" rx="12" fill="#687083"/><text x="250" y="448" text-anchor="middle" font-family="Outfit" font-size="14" fill="#fff" font-weight="700">Matériel</text>
-
-          <rect x="540" y="70" width="420" height="420" rx="18" fill="#f7f7f7" stroke="#dfe2e7" stroke-width="2"/>
-          <rect x="575" y="105" width="350" height="72" rx="12" fill="#2962c4" class="docker-app"/>
-          <text x="750" y="133" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Application Node.js</text>
-          <text x="750" y="157" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">Dans un conteneur léger</text>
-          <rect x="575" y="195" width="350" height="72" rx="12" fill="#1f8a54" class="docker-app"/>
-          <text x="750" y="223" text-anchor="middle" font-family="Outfit" font-size="16" fill="#fff" font-weight="700">Base SQLite / MySQL</text>
-          <text x="750" y="247" text-anchor="middle" font-family="Outfit" font-size="12" fill="#fff">Dans un autre conteneur</text>
-          <rect x="575" y="285" width="350" height="72" rx="12" fill="#AFA5D1"/>
-          <text x="750" y="313" text-anchor="middle" font-family="Outfit" font-size="16" font-weight="700">Docker Engine</text>
-          <text x="750" y="337" text-anchor="middle" font-family="Outfit" font-size="12">Isole les applications</text>
-          <rect x="575" y="375" width="350" height="45" rx="12" fill="#20263a"/><text x="750" y="403" text-anchor="middle" font-family="Outfit" font-size="14" fill="#fff" font-weight="700">Système hôte</text>
-          <rect x="575" y="438" width="350" height="38" rx="12" fill="#687083"/><text x="750" y="463" text-anchor="middle" font-family="Outfit" font-size="14" fill="#fff" font-weight="700">Matériel</text>
-        </svg>
-        <div class="chips"><span class="chip">VM : système complet</span><span class="chip">Docker : application isolée</span><span class="chip">Démarrage plus rapide</span><span class="chip">Même environnement partout</span></div>
-      </article>
-      <aside class="card">
-        <h2>Docker en 4 idées</h2>
-        <ol class="flow">
-          <li><span>L'image décrit comment créer l'application.</span></li>
-          <li><span>Le conteneur est une copie légère et isolée.</span></li>
-          <li><span>Docker Compose démarre plusieurs conteneurs ensemble.</span></li>
-          <li><span>Le volume conserve les données de la base.</span></li>
-        </ol>
-        <div class="terminal"><b>docker-compose.yml</b>
-services:
-  app:
-    build: .
-    ports:
-      - "8080:80"
-
-  db:
-    image: mysql
-
-<b>Démarrer</b>
-docker compose up -d
-
-<b>Arrêter</b>
-docker compose down</div>
-      </aside>
+  <!-- ================= PARTIE 2 ================= -->
+  <div class="pane" id="p-docker">
+    <div class="grid2" style="margin-bottom:22px">
+      <div><h2 class="s"><span>Conteneur</span> ou machine virtuelle ?</h2><p class="muted" style="margin:6px 0 0">Lancez 3 applis (API, base, front) des deux façons. Une VM embarque un système d'exploitation complet ; un conteneur partage le noyau de la machine. Chiffres indicatifs.</p></div>
+      <div style="display:flex;gap:10px;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn btn-y" id="race">▶ Lancer les 3 applis</button><button type="button" class="btn btn-o" id="raceReset">↺</button></div>
     </div>
-  </section>
-</main>
+    <div class="race">
+      <div><h3 class="s">🖥️ Machines virtuelles</h3>
+        <div class="host" id="hostVM"><div class="lyr hw">Matériel · 16 Go RAM</div><div class="lyr os">OS hôte + hyperviseur</div><div class="slots" id="vms"></div></div>
+        <div class="meter"><div>Démarrage<br><b id="tVM">0,0 s</b></div><div style="flex:1">RAM utilisée <span id="rVM">0 Go</span><div class="ram"><i id="rbVM" style="background:var(--ko)"></i></div></div></div></div>
+      <div><h3 class="s">🐳 Conteneurs Docker</h3>
+        <div class="host" id="hostCT"><div class="lyr hw">Matériel · 16 Go RAM</div><div class="lyr os">OS hôte (noyau Linux partagé)</div><div class="lyr eng">Docker Engine</div><div class="slots" id="cts"></div></div>
+        <div class="meter"><div>Démarrage<br><b id="tCT">0,0 s</b></div><div style="flex:1">RAM utilisée <span id="rCT">0 Go</span><div class="ram"><i id="rbCT" style="background:var(--ok)"></i></div></div></div></div>
+    </div>
+
+    <h2 class="s" style="margin-top:34px"><span>docker compose up</span></h2>
+    <p class="muted" style="margin:6px 0 14px">Le vrai fichier du projet Symfony : deux conteneurs (PHP et Nginx) décrits dans un seul fichier, lancés en une commande.</p>
+    <div class="grid2">
+      <pre class="code" id="compose"></pre>
+      <div class="term" style="min-height:330px"><div class="bar"><i></i><i></i><i></i><span>~/projet-symfony</span><span class="sp"></span><button type="button" class="btn btn-y btn-sm" id="up">▶ docker compose up</button></div><div class="out" id="tout"><span class="m">Cliquez sur ▶ pour lancer.</span></div></div>
+    </div>
+
+    <h2 class="s" style="margin-top:34px"><span>Image</span>, conteneur, Dockerfile</h2>
+    <div class="anal" style="margin-top:12px">
+      <div class="card yt"><div class="big">📄</div><h3 class="s" style="margin:6px 0">Dockerfile</h3><p class="muted" style="margin:0">La <b>recette</b> : partir de PHP 8.3, installer les extensions, copier le code.</p></div>
+      <div class="card yt"><div class="big">📦</div><h3 class="s" style="margin:6px 0">Image</h3><p class="muted" style="margin:0">Le <b>plat surgelé</b> : la recette cuisinée une fois, figée, partageable (Docker Hub, GHCR).</p></div>
+      <div class="card yt"><div class="big">🍽️</div><h3 class="s" style="margin:6px 0">Conteneur</h3><p class="muted" style="margin:0">L'<b>assiette servie</b> : une image qui tourne. On peut en lancer 10 à partir de la même image.</p></div>
+    </div>
+  </div>
+</section>
+
 <script>
-  document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
-    document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
-    tab.classList.add('on');document.getElementById(tab.dataset.page).classList.add('on');
-  }));
+PO.shell('mobile');
+PO.speedControl(PO.$('[data-speed]'));
+const {$, $$, esc} = PO;
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p)); });
+
+/* ---------- code réel (simplifié) ---------- */
+const CODE = {
+ 'login.tsx': `<span class="c">// app/(auth)/login.tsx : écran de connexion</span>
+<span class="k">const</span> onSubmit = <span class="k">async</span> () => {
+<span class="hl">  <span class="k">const</span> { data } = <span class="k">await</span> api.<span class="f">post</span>(<span class="s">"/auth/login"</span>, { email, password });</span>
+<span class="hl">  <span class="k">await</span> SecureStore.<span class="f">setItemAsync</span>(<span class="s">"token"</span>, data.token);</span>
+  router.<span class="f">replace</span>(<span class="s">"/books"</span>);
+};`,
+ 'auth.routes.ts': `<span class="c">// src/routes/auth.routes.ts : API Elysia</span>
+<span class="k">export const</span> authRoutes = <span class="k">new</span> <span class="f">Elysia</span>({ prefix: <span class="s">"/auth"</span> })
+  .<span class="f">use</span>(<span class="f">jwt</span>({ secret: Bun.env.JWT_SECRET }))
+<span class="hl">  .<span class="f">post</span>(<span class="s">"/login"</span>, <span class="k">async</span> ({ body, jwt }) => {</span>
+<span class="hl">    <span class="k">const</span> user = <span class="k">await</span> AuthService.<span class="f">findByEmail</span>(body.email);</span>
+<span class="hl">    <span class="k">const</span> ok = <span class="k">await</span> Bun.password.<span class="f">verify</span>(body.password, user.hash); <span class="c">// argon2</span></span>
+    <span class="k">if</span> (!ok) <span class="k">return</span> <span class="f">error</span>(<span class="n">401</span>);
+<span class="hl">    <span class="k">return</span> { token: <span class="k">await</span> jwt.<span class="f">sign</span>({ sub: user.id }) };</span>
+  });`,
+ 'api.ts': `<span class="c">// lib/api.ts : client HTTP de l'appli</span>
+<span class="k">export const</span> api = axios.<span class="f">create</span>({ baseURL: API_URL });
+
+<span class="c">// avant CHAQUE requête : on ajoute le jeton</span>
+api.interceptors.request.<span class="f">use</span>(<span class="k">async</span> (config) => {
+<span class="hl">  <span class="k">const</span> token = <span class="k">await</span> SecureStore.<span class="f">getItemAsync</span>(<span class="s">"token"</span>);</span>
+<span class="hl">  <span class="k">if</span> (token) config.headers.Authorization = <span class="s">\`Bearer \${token}\`</span>;</span>
+  <span class="k">return</span> config;
+});`,
+ 'books.tsx': `<span class="c">// app/books.tsx : liste avec React Query</span>
+<span class="hl"><span class="k">const</span> { data, isLoading } = <span class="f">useQuery</span>({</span>
+<span class="hl">  queryKey: [<span class="s">"books"</span>],</span>
+<span class="hl">  queryFn: () => api.<span class="f">get</span>(<span class="s">"/books"</span>).<span class="f">then</span>(r => r.data),</span>
+});
+
+<span class="k">const</span> add = <span class="f">useMutation</span>({
+  mutationFn: (b) => api.<span class="f">post</span>(<span class="s">"/books"</span>, b),
+  onSuccess: () => qc.<span class="f">invalidateQueries</span>({ queryKey: [<span class="s">"books"</span>] }),
+});`,
+ 'books.routes.ts': `<span class="c">// src/routes/books.routes.ts</span>
+<span class="k">export const</span> booksRoutes = <span class="k">new</span> <span class="f">Elysia</span>({ prefix: <span class="s">"/books"</span> })
+<span class="hl">  .<span class="f">onBeforeHandle</span>(({ user, set }) => {</span>
+<span class="hl">    <span class="k">if</span> (!user) { set.status = <span class="n">401</span>; <span class="k">return</span> <span class="s">"Non autorisé"</span>; }</span>
+  })
+  .<span class="f">get</span>(<span class="s">"/"</span>, bookController.index)
+  .<span class="f">post</span>(<span class="s">"/"</span>, bookController.store, {
+    body: t.<span class="f">Object</span>({
+      title: t.<span class="f">String</span>(),
+      publishedYear: t.<span class="f">Optional</span>(t.<span class="f">Numeric</span>()),
+      authorId: t.<span class="f">Numeric</span>(),
+    }),
+  });`,
+ 'book.service.ts': `<span class="c">// src/services/book.service.ts : Drizzle ORM</span>
+<span class="k">export const</span> BookService = {
+  <span class="f">list</span>: (userId) =>
+    db.<span class="f">select</span>().<span class="f">from</span>(books).<span class="f">where</span>(<span class="f">eq</span>(books.userId, userId)),
+
+<span class="hl">  <span class="f">create</span>: (data, userId) =></span>
+<span class="hl">    db.<span class="f">insert</span>(books).<span class="f">values</span>({ ...data, userId }).<span class="f">returning</span>(),</span>
+};
+<span class="c">// SQL généré : INSERT INTO books (title, author_id, user_id) VALUES (?, ?, ?) RETURNING *</span>`,
+};
+let curCode = 'login.tsx';
+function showCode(name, note){
+  curCode = name;
+  $('#codeTabs').innerHTML = Object.keys(CODE).map(k => `<button type="button" class="${k===name?'on':''}" data-k="${k}">${k}</button>`).join('');
+  $('#code').innerHTML = CODE[name]; if (note) $('#codeNote').innerHTML = note;
+}
+$('#codeTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showCode(b.dataset.k); });
+
+/* ---------- état de l'appli ---------- */
+const COLORS = ['#7d70b5','#e0393e','#17914f','#2f6fde','#ef8a00','#526E7A'];
+let books, token, busy = false;
+const T = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOjQyfQ.k9Xr2';
+function cap(n, t){ $('#capN').textContent = n; $('#capT').textContent = t; }
+function lit(...ids){ $$('.layer').forEach(l => l.classList.toggle('on', ids.includes(l.id))); }
+const pk = (a, b, label, col, arc) => PO.domPacket($('#mstage'), typeof a === 'string' ? $(a) : a, typeof b === 'string' ? $(b) : b, label, col, {arc});
+const down = async (ids, col) => { for (let i = 0; i < ids.length - 1; i++){ lit(ids[i+1]); await pk('#' + ids[i], '#' + ids[i+1], '', col, 0); } };
+const up = async (ids, label, col) => { for (let i = ids.length - 1; i > 0; i--){ lit(ids[i-1]); await pk('#' + ids[i], '#' + ids[i-1], i === 1 ? label : '', col, 0); } };
+
+function resetApp(){
+  books = [{t:'Le Petit Prince', a:'Saint-Exupéry', y:1943}, {t:'Clean Code', a:'Robert C. Martin', y:2008}];
+  token = null; lit(); $('#tok').textContent = 'aucun : pas connecté'; $('#dbRows').textContent = books.length + ' livres';
+  $$('#mstage .dpk').forEach(e => e.remove());
+  screenLogin(); cap('Étape 1', 'Connectez-vous dans le téléphone (les champs sont déjà remplis).');
+  showCode('login.tsx', 'Le code affiché est celui qui s\'exécute à l\'étape en cours (extrait simplifié du vrai projet).');
+}
+const shell = (title, sub, body) => `<div class="sbar"><span>9:41</span><span>▂▄▆ 🔋</span></div><div class="appbar"><h4>${title}</h4><small>${sub}</small></div><div class="scr">${body}</div><div class="toast" id="toast"></div>`;
+function toast(t){ const el = $('#toast'); if (!el) return; el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
+function screenLogin(){
+  $('#screen').innerHTML = shell('Ma bibliothèque', 'Connexion', `<div style="text-align:center;font-size:54px;margin:10px 0">📚</div>
+    <label class="fld">E-mail<input id="em" value="lea@cesi.fr" autocomplete="off"></label>
+    <label class="fld">Mot de passe<input id="pw" type="password" value="motdepasse"></label>
+    <button type="button" class="mbtn" id="login">Se connecter</button>
+    <p class="muted" style="font-size:11px;text-align:center;margin:0">Démo : aucune donnée n'est envoyée.</p>`);
+  $('#login').addEventListener('click', login);
+}
+function screenBooks(loading){
+  $('#screen').innerHTML = shell('Mes livres', 'Connectée : lea@cesi.fr', loading ? '<div class="skel"></div><div class="skel"></div>' :
+    books.map((b,i) => `<div class="book ${b.fresh?'new':''}"><div class="cov" style="background:${COLORS[i%COLORS.length]}">${esc(b.t[0])}</div><div>${esc(b.t)}<small>${esc(b.a)} · ${b.y||'?'}</small></div></div>`).join('') +
+    `<div style="border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px">
+      <label class="fld">Nouveau livre<input id="nt" value="Dune"></label>
+      <button type="button" class="mbtn" id="add">＋ Ajouter</button>
+      <button type="button" class="mbtn k" id="nojwt" title="Que se passe-t-il sans jeton ?">Tester sans jeton 🚫</button></div>`);
+  books.forEach(b => delete b.fresh);
+  if (!loading){ $('#add').addEventListener('click', addBook); $('#nojwt').addEventListener('click', noToken); }
+}
+async function guard(fn){ if (busy) return; busy = true; $$('#screen button').forEach(b => b.disabled = true); try { await fn(); } finally { busy = false; lit(); $$('#screen button').forEach(b => b.disabled = false); } }
+
+const login = () => guard(async () => {
+  cap('Connexion', 'L\'appli envoie l\'e-mail et le mot de passe à l\'API (POST /auth/login).'); showCode('login.tsx');
+  lit('L-api'); await pk('.phone', '#L-api', 'POST /auth/login', '#2f6fde', -40);
+  showCode('auth.routes.ts', 'Le mot de passe n\'est jamais stocké en clair : la base garde une <b>empreinte argon2</b>, on compare les empreintes.');
+  cap('Vérification', 'L\'API cherche l\'utilisateur en base et vérifie le mot de passe avec argon2.');
+  await down(['L-api','L-svc','L-orm','L-db'], '#526E7A');
+  await up(['L-api','L-svc','L-orm','L-db'], 'utilisateur', '#17914f');
+  cap('Jeton', 'Mot de passe correct : l\'API signe un jeton JWT et le renvoie à l\'appli.');
+  await pk('#L-api', '.phone', '200 · { token }', '#17914f', 40);
+  token = T; $('#tok').innerHTML = `<b>${T.split('.')[0]}</b>.${T.split('.')[1]}.<span style="color:var(--ko)">${T.split('.')[2]}</span>`;
+  showCode('login.tsx', 'Le jeton est rangé dans <b>SecureStore</b> (le coffre-fort chiffré du téléphone), pas dans une simple variable.');
+  await PO.sleep(600); await loadBooks();
+});
+async function loadBooks(){
+  screenBooks(true); showCode('books.tsx', 'React Query gère le chargement, le cache et le rechargement automatique.');
+  cap('Liste', 'React Query appelle GET /books. L\'intercepteur axios ajoute « Authorization: Bearer … ».');
+  await PO.sleep(400); showCode('api.ts');
+  lit('L-api'); await pk('.phone', '#L-api', 'GET /books + Bearer', '#2f6fde', -40);
+  showCode('books.routes.ts', '<b>onBeforeHandle</b> s\'exécute avant chaque route /books : pas de jeton valide, pas de données.');
+  lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', 0);
+  cap('Jeton valide', 'Le jeton est vérifié : on sait que c\'est Léa (sub = 42). On lit SES livres.');
+  await down(['L-guard','L-svc','L-orm','L-db'], '#526E7A');
+  await up(['L-api','L-guard','L-svc','L-orm','L-db'], books.length + ' livres', '#17914f');
+  await pk('#L-api', '.phone', '200 · [ ' + books.length + ' livres ]', '#17914f', 40);
+  screenBooks(false); cap('Étape 2', 'Connectée ! Ajoutez un livre, ou testez une requête sans jeton.');
+}
+const addBook = () => guard(async () => {
+  const title = ($('#nt').value || 'Sans titre').trim().slice(0, 40);
+  showCode('books.tsx', '<b>useMutation</b> envoie le livre ; en cas de succès on invalide le cache « books » pour recharger la liste.');
+  cap('Ajout', `POST /books avec { title: "${title}", authorId: 3 } et le jeton.`);
+  lit('L-api'); await pk('.phone', '#L-api', 'POST /books', '#2f6fde', -40);
+  showCode('books.routes.ts', 'Elysia <b>valide le corps</b> de la requête avec t.Object : un titre manquant donnerait une erreur 422.');
+  lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', 0);
+  showCode('book.service.ts', 'Drizzle traduit l\'appel TypeScript en requête SQL <b>INSERT … RETURNING</b>.');
+  cap('Insertion', 'Le service insère le livre via Drizzle dans SQLite.');
+  await down(['L-guard','L-svc','L-orm','L-db'], '#ef8a00');
+  books.push({t:title, a:'Frank Herbert', y:1965, fresh:true}); $('#dbRows').textContent = books.length + ' livres';
+  await up(['L-api','L-guard','L-svc','L-orm','L-db'], 'id ' + (books.length + 40), '#17914f');
+  await pk('#L-api', '.phone', '201 Created', '#17914f', 40);
+  cap('Rechargement', 'Succès : React Query invalide le cache et recharge la liste automatiquement.');
+  showCode('books.tsx'); lit('L-api'); await pk('.phone', '#L-api', 'GET /books', '#2f6fde', -40);
+  await pk('#L-api', '.phone', '200 · [ ' + books.length + ' livres ]', '#17914f', 40);
+  screenBooks(false); toast('✓ « ' + title + ' » ajouté');
+  cap('Étape 3', 'Le livre apparaît. Essayez maintenant « Tester sans jeton ».');
+});
+const noToken = () => guard(async () => {
+  showCode('books.routes.ts', 'Sans jeton, <b>onBeforeHandle</b> coupe la requête avant même d\'appeler le service : la base n\'est jamais touchée.');
+  cap('Sans jeton', 'On envoie GET /books SANS l\'en-tête Authorization…');
+  lit('L-api'); await pk('.phone', '#L-api', 'GET /books (sans jeton)', '#8b9099', -40);
+  lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', 0);
+  cap('Refusé', 'Pas de jeton : 401 « Non autorisé ». Les données sont protégées.');
+  await pk('#L-guard', '.phone', '401 Non autorisé', '#e0393e', 40);
+  toast('✗ 401 · Non autorisé'); cap('✓', 'Vous avez vu toute l\'appli. Passez à la partie 2 : Docker.');
+});
+$('#resetApp').addEventListener('click', () => { if (!busy) resetApp(); });
+resetApp();
+
+/* ---------- Partie 2 : course VM vs conteneurs ---------- */
+const APPS = ['API', 'Base', 'Front'];
+function raceReset(){
+  $('#vms').innerHTML = APPS.map(a => `<div class="vm"><div class="app">${a}</div><div class="gos">OS invité complet</div><div class="bar"><i></i></div></div>`).join('');
+  $('#cts').innerHTML = APPS.map(a => `<div class="ct"><div class="app">${a}</div><div class="bar"><i></i></div></div>`).join('');
+  ['VM','CT'].forEach(k => { $('#t'+k).textContent = '0,0 s'; $('#r'+k).textContent = '0 Go'; $('#rb'+k).style.width = '0'; });
+  $('#race').disabled = false;
+}
+async function lane(kind, sel, total, ram){
+  const els = $$(sel), t0 = performance.now(), dur = total * 1000 / PO.speed;
+  return new Promise(res => { const f = now => {
+    const q = Math.min(1, (now - t0) / dur);
+    els.forEach((e, i) => { const qi = Math.min(1, Math.max(0, q * 1.15 - i * .07)); e.querySelector('.bar i').style.width = qi * 100 + '%'; if (qi >= 1) e.classList.add('run'); });
+    $('#t'+kind).textContent = (q * total * (kind === 'VM' ? 12 : 1)).toFixed(1).replace('.', ',') + ' s';
+    $('#r'+kind).textContent = (q * ram).toFixed(1).replace('.', ',') + ' Go'; $('#rb'+kind).style.width = (q * ram / 16 * 100) + '%';
+    if (q < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+}
+$('#race').addEventListener('click', async () => { $('#race').disabled = true; raceReset(); $('#race').disabled = true;
+  await Promise.all([lane('VM', '#vms .vm', 6, 6), lane('CT', '#cts .ct', .9, .4)]); $('#race').disabled = false; });
+$('#raceReset').addEventListener('click', raceReset);
+raceReset();
+
+/* ---------- docker compose ---------- */
+$('#compose').innerHTML = `<span class="c"># docker-compose.yml (projet Symfony)</span>
+<span class="k">services</span>:
+  <span class="f">php</span>:
+    <span class="k">build</span>: <span class="s">./docker/php</span>          <span class="c"># Dockerfile PHP-FPM</span>
+    <span class="k">volumes</span>:
+      - <span class="s">.:/var/www</span>                <span class="c"># le code monté dans le conteneur</span>
+    <span class="k">command</span>: <span class="s">sh -c "chown -R www-data:www-data var && php-fpm"</span>
+
+  <span class="f">nginx</span>:
+    <span class="k">image</span>: <span class="s">nginx:alpine</span>             <span class="c"># image officielle, très légère</span>
+    <span class="k">ports</span>:
+      - <span class="s">"8090:80"</span>                <span class="c"># localhost:8090 → port 80 du conteneur</span>
+    <span class="k">volumes</span>:
+      - <span class="s">./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf</span>
+    <span class="k">depends_on</span>:
+      - <span class="s">php</span>`;
+let upping = false;
+$('#up').addEventListener('click', async () => { if (upping) return; upping = true; $('#up').disabled = true;
+  const o = $('#tout'); o.innerHTML = '';
+  await PO.type(o, [
+    {t:'$ docker compose up -d', c:'p', type:true, d:300},
+    {t:'[+] Building 18.4s (9/9) FINISHED', c:'m'},
+    {t:' => [php 1/4] FROM docker.io/library/php:8.3-fpm', c:'m'},
+    {t:' => [php 2/4] RUN docker-php-ext-install pdo_mysql intl opcache', c:'m', d:400},
+    {t:' => [php 3/4] COPY --from=composer /usr/bin/composer /usr/bin/', c:'m'},
+    {t:' => [php 4/4] WORKDIR /var/www', c:'m'},
+    {t:'[+] Pulling nginx:alpine … done', c:'b', d:350},
+    {t:'[+] Running 3/3', c:'c'},
+    {t:' ✔ Network projet_default    Created', c:'g'},
+    {t:' ✔ Container projet-php-1    Started', c:'g', d:250},
+    {t:' ✔ Container projet-nginx-1  Started', c:'g', d:300},
+    {t:'$ docker compose ps', c:'p', type:true},
+    {t:'NAME             IMAGE          STATUS        PORTS', c:'yy'},
+    {t:'projet-php-1     projet-php     Up 3 seconds  9000/tcp', c:'c'},
+    {t:'projet-nginx-1   nginx:alpine   Up 2 seconds  0.0.0.0:8090->80/tcp', c:'c'},
+    {t:'$ curl -I http://localhost:8090', c:'p', type:true},
+    {t:'HTTP/1.1 200 OK', c:'g'},
+    {t:'Server: nginx/1.27.3', c:'m'},
+    {t:'# ✓ Le site Symfony tourne, identique sur tous les PC de l\'équipe.', c:'yy'},
+  ]);
+  upping = false; $('#up').disabled = false; });
 </script>
 </body>
 </html>

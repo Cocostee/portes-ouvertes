@@ -3,347 +3,262 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulateur de commande de vin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&display=swap">
+<title>Simulateur de commande · Portes ouvertes CESI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/po.css">
+<script src="assets/js/po.js"></script>
 <style>
-/* Plan : 3 panneaux (client · API · fournisseur), paquets animés entre eux, bandeau-guide en haut. */
-:root{--bg:#f6f2ec;--card:#fff;--ink:#1f2633;--mut:#6b7080;--line:#e4dcd6;--wine:#7a1c34;--wine-l:#f3e2e7;--green:#1f8a54;--green-l:#def2e6;--blue:#2962c4;--orange:#d9801e;--red:#c23b3b;--api:#20263a;--api2:#2e364a;--apitx:#dfe4ee}
-@media (prefers-color-scheme:dark){:root{--bg:#15161b;--card:#1f2128;--ink:#eceef3;--mut:#9aa0ad;--line:#33363f;--wine-l:#3a1f27;--green-l:#18392a;--api:#0f121b;--api2:#232a3b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-button{font:inherit;cursor:pointer;border:0;border-radius:8px;color:#fff;padding:7px 12px;font-weight:600;transition:transform .1s,filter .15s,opacity .2s}
-button:hover:not(:disabled){filter:brightness(1.12)}button:active:not(:disabled){transform:scale(.96)}button:disabled{opacity:.4;cursor:not-allowed}
-.pulse{animation:pulse 1.3s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,128,30,.7)}70%{box-shadow:0 0 0 10px rgba(217,128,30,0)}100%{box-shadow:0 0 0 0 rgba(217,128,30,0)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);gap:56px}
+@media (max-width:1100px){#stage{grid-template-columns:1fr;gap:40px}}
+.pan{display:flex;flex-direction:column}
+.pan .hd .who{font:700 11px var(--fb);letter-spacing:.06em;color:var(--mut)}
+.pan .body{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+/* boutique */
+.wine{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);transition:border-color .2s}
+.wine:hover{border-color:var(--k)}
+.wine .n{flex:1;min-width:0}.wine .n b{display:block;font-size:14px}.wine .n span{font-size:12px;color:var(--mut)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);font-weight:800;font-size:16px}
+.qty button:hover:not(:disabled){background:var(--y);border-color:var(--y)}
+.qty button:disabled{opacity:.3;cursor:not-allowed}
+.qty output{min-width:18px;text-align:center;font-weight:800}
+.qty button.hint{animation:hint 1.4s infinite}
+@keyframes hint{0%,100%{box-shadow:0 0 0 0 rgba(251,226,22,.9)}60%{box-shadow:0 0 0 9px rgba(251,226,22,0)}}
+.cart{display:flex;align-items:center;gap:12px;background:var(--soft);padding:12px 14px}
+.cart b{font:400 22px var(--fd)}
+.cart .sp{flex:1}
+#cmd.hint{animation:hint 1.4s infinite}
+.ord{border:1px solid var(--line);padding:10px 12px;font-size:13px}
+.ord .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.badge{color:#fff;font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:50px;margin-left:auto}
+.track{display:flex;align-items:center;gap:0;margin:8px 0 2px}
+.track i{width:12px;height:12px;border-radius:50%;background:var(--line2);flex:none;transition:background .3s}
+.track s{flex:1;height:3px;background:var(--line2);transition:background .3s}
+.track .on{background:var(--ok)}
+.tl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)}
+.empty{color:var(--mut2);font-size:13px;text-align:center;padding:16px;border:1px dashed var(--line2)}
+.ord.new{border-color:var(--y);box-shadow:inset 5px 0 0 var(--y)}
+.acts{display:flex;gap:8px;margin-top:8px}
+.acts .btn.hint{animation:hint 1.4s infinite}
+/* API */
+.eps{display:flex;flex-direction:column;gap:5px}
+.ep{display:flex;gap:8px;align-items:center;font:600 12px var(--fm);padding:6px 9px;border:1px solid var(--line);transition:background .2s,border-color .2s}
+.ep em{font-style:normal;color:#fff;padding:1px 6px;font-size:10.5px;border-radius:3px;min-width:46px;text-align:center}
+.ep.on{background:var(--y3);border-color:var(--y)}
+.ep .d{margin-left:auto;color:var(--mut2);font-weight:400;font-family:var(--fb);font-size:11.5px}
+.ep.on .d::before{content:"● ";color:var(--ok)}
+.json{background:#0d0f14;color:#d8dde6;font:11.5px/1.55 var(--fm);padding:10px 12px;min-height:118px;white-space:pre;overflow:auto;border:1px solid #000}
+.json .k{color:#79c0ff}.json .s{color:#a5d6ff}.json .n{color:#f2cc60}.json .h{color:#7ee787}.json .e{color:#ff7b72}
+.tbl{width:100%;border-collapse:collapse;font:11.5px var(--fm)}
+.tbl th{background:var(--k);color:var(--y);text-align:left;padding:5px 8px;font-weight:600}
+.tbl td{border-bottom:1px solid var(--line);padding:5px 8px}
+.tbl tr.flash td{animation:fl 1.4s}
+@keyframes fl{0%{background:var(--y)}100%{background:transparent}}
+.log{background:#0d0f14;color:#d8dde6;font:11.5px/1.6 var(--fm);padding:10px 12px;height:150px;overflow:auto;border:1px solid #000}
+.log .t{color:#6e7681}
+/* fournisseur */
+.stockrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12.5px;align-items:center}
+.stockrow .bar{grid-column:1/-1;height:6px;background:var(--line)}
+.stockrow .bar i{display:block;height:100%;background:var(--ok);transition:width .5s}
+.guide{position:sticky;top:calc(var(--top) + 8px);z-index:20;margin-bottom:18px}
+.guide .caption{border-left:6px solid var(--y)}
 </style>
 </head>
-<body>
+<body data-page="simu">
 
-<style>
-header{max-width:1240px;margin:0 auto;padding:20px 20px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-h1{margin:0;font-size:22px}
-.sub{color:var(--mut);font-size:12px}
-#guide{max-width:1240px;margin:6px auto 0;padding:0 20px}
-#guide div{background:var(--api);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600;display:flex;gap:10px;align-items:center}
-#guide b{background:var(--orange);border-radius:999px;padding:2px 10px;font-size:12px}
-#reset{background:var(--mut)}
-</style>
-<header>
-  <div><h1>Commande de vin : Client ⇄ API ⇄ Fournisseur</h1><div class="sub">Simulateur interactif · données fictives (vins, prix, stocks)</div></div>
-  <button id="reset">↺ Réinitialiser</button>
-</header>
-<div id="guide"><div><b>À vous</b><span id="guideTxt">Ajoutez un ou plusieurs vins au panier.</span></div></div>
+<section class="hero"><div class="wrap"><span class="bignum">02</span>
+  <span class="kicker"><i></i>Démo 02 · Simulateur</span>
+  <h1 class="t"><span>Commandez</span> du vin, suivez l'API</h1>
+  <p class="lead">Trois applications qui communiquent : la boutique du client, l'API qui gère les commandes et l'interface du fournisseur. À vous de jouer : chaque clic envoie une vraie requête animée.</p>
+</div></section>
 
-<style>
-#stage{position:relative;max-width:1240px;margin:0 auto;padding:18px 20px 30px;display:grid;grid-template-columns:1fr 300px 1fr;gap:70px}
-@media (max-width:900px){#stage{grid-template-columns:1fr;gap:56px}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
-.ph{padding:13px 16px;color:#fff;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.pb{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-.lbl{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.wine{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.wine svg{flex:none}.wine .n{flex:1;min-width:0}.wine .n b{display:block;font-size:13px}.wine .n span{color:var(--mut);font-size:12px}
-.qty{display:flex;align-items:center;gap:6px}.qty button{padding:3px 9px;background:var(--wine)}.qty output{min-width:16px;text-align:center;font-weight:700}
-.cart{background:var(--wine-l);border-radius:10px;padding:10px 12px;font-weight:600;display:flex;justify-content:space-between}
-#cmd{background:var(--wine);padding:12px;font-size:15px}
-.ord{border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:6px;animation:in .35s}
-@keyframes in{from{opacity:0;transform:translateY(-6px)}}
-.ord .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.badge{color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap}
-.steps{display:flex;align-items:center;font-size:10px;color:var(--mut)}
-.steps i{width:12px;height:12px;border-radius:50%;background:var(--line);flex:none}.steps i.on{background:var(--green)}
-.steps s{flex:1;height:3px;background:var(--line);text-decoration:none}.steps s.on{background:var(--green)}
-.steplbl{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
-.track{font-size:11px;color:var(--blue)}
-.empty{color:var(--mut);font-size:12px;text-align:center;padding:12px;border:1px dashed var(--line);border-radius:10px}
-</style>
-<main id="stage">
-  <section class="panel" id="pClient">
-    <div class="ph" style="background:var(--wine)">Cave en ligne · Client<span style="font-weight:400;font-size:12px">🛒</span></div>
-    <div class="pb">
-      <div class="lbl">Catalogue</div>
-      <div id="catalog"></div>
-      <div class="cart"><span id="cartTxt">Panier vide</span><span id="cartTot">0,00 €</span></div>
-      <button id="cmd" class="btn-cesi" disabled>Commander</button>
-      <div class="lbl">Mes commandes</div>
-      <div id="myOrders"><div class="empty">Aucune commande pour l'instant</div></div>
-    </div>
-  </section>
+<section class="wrap">
+  <div class="guide"><div class="caption"><b>À faire</b><span id="guideTxt"></span><span style="flex:1"></span><span class="muted" style="color:#aaa;font-size:12px">Vitesse</span><div class="speed" data-speed style="border-color:#444"></div><button class="btn btn-y btn-sm" id="reset" type="button">↺ Réinitialiser</button></div></div>
 
-<style>
-#pApi{background:var(--api);border-color:var(--api2);color:var(--apitx)}
-.ep{display:flex;gap:8px;font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--api2);border:2px solid transparent;border-radius:7px;padding:6px 8px;transition:border-color .2s,background .2s}
-.ep.on{border-color:#78c8ff;background:#3a4a6e}
-.ep b{width:46px}
-#log{font:11.5px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#0b0e15;border-radius:8px;padding:8px;height:240px;overflow:auto}
-#log div{animation:in .25s;white-space:pre-wrap}
-.db{display:flex;align-items:center;gap:12px;background:var(--api2);border-radius:10px;padding:10px}
-.spin{width:14px;height:14px;border:2px solid #78c8ff;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;visibility:hidden}.spin.on{visibility:visible}
-@keyframes sp{to{transform:rotate(360deg)}}
-</style>
-  <section class="panel" id="pApi">
-    <div class="ph" style="background:var(--api2)">API Commandes<span class="spin" id="spin"></span></div>
-    <div class="pb">
-      <div class="lbl" style="color:#9aa6bd">Endpoints</div>
-      <div class="ep" id="epPost"><b style="color:#5fd28f">POST</b>/commandes</div>
-      <div class="ep" id="epPatch"><b style="color:#f0aa3c">PATCH</b>/commandes/{id}</div>
-      <div class="ep" id="epHook"><b style="color:#78b8ff">HOOK</b>→ fournisseur</div>
-      <div class="lbl" style="color:#9aa6bd">Journal</div>
-      <div id="log"></div>
-      <div class="db">
-        <svg width="34" height="40" viewBox="0 0 34 40"><ellipse cx="17" cy="7" rx="15" ry="6" fill="#7085b0"/><path d="M2 7v26c0 3.3 6.7 6 15 6s15-2.7 15-6V7c0 3.3-6.7 6-15 6S2 10.3 2 7z" fill="#4c5d85"/></svg>
-        <div><b>Base de données</b><div style="font-size:12px;color:#9aa6bd"><span id="dbCount">0</span> commande(s) enregistrée(s)</div></div>
+  <div id="stage">
+    <!-- CLIENT -->
+    <article class="card pan" id="pClient">
+      <div class="hd">🛒 Boutique<span class="sp"></span><span class="who">INTERFACE CLIENT</span></div>
+      <div class="body">
+        <div id="catalog"></div>
+        <div class="cart"><div><div id="cartTxt" class="muted" style="font-size:13px">Panier vide</div><b id="cartTot">0,00 €</b></div><span class="sp"></span><button class="btn btn-y" id="cmd" type="button" disabled>Commander</button></div>
+        <h3 class="s" style="margin:6px 0 0">Mes commandes</h3>
+        <div id="myOrders"></div>
       </div>
-    </div>
-  </section>
+    </article>
 
-<style>
-#pSup .ord.new{border-color:var(--orange);background:rgba(217,128,30,.08)}
-.acts{display:flex;gap:8px}.acts button{flex:1;padding:7px}
-.stock{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;align-items:center}
-.bar{grid-column:1/3;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--green);transition:width .6s}
-</style>
-  <section class="panel" id="pSup">
-    <div class="ph" style="background:var(--green)">Portail Fournisseur<span style="font-weight:400;font-size:12px">📦</span></div>
-    <div class="pb">
-      <div class="lbl">Commandes reçues</div>
-      <div id="supOrders"><div class="empty">En attente de commandes…</div></div>
-      <div class="lbl">Stock entrepôt</div>
-      <div class="stock" id="stock"></div>
-    </div>
-  </section>
-</main>
+    <!-- API -->
+    <article class="card pan" id="pApi" style="border-top:6px solid var(--k)">
+      <div class="hd">⚙️ API Commandes<span class="sp"></span><span class="spin" id="spin" style="display:none"></span><span class="who">SERVEUR</span></div>
+      <div class="body">
+        <div class="eps">
+          <div class="ep" id="epPost"><em style="background:var(--ok)">POST</em>/commandes<span class="d">créer</span></div>
+          <div class="ep" id="epHook"><em style="background:var(--info)">HOOK</em>→ fournisseur<span class="d">prévenir</span></div>
+          <div class="ep" id="epPatch"><em style="background:var(--warn)">PATCH</em>/commandes/:id<span class="d">changer le statut</span></div>
+        </div>
+        <div><div class="muted" style="font-size:12px;margin-bottom:4px">Dernier message échangé (JSON)</div><div class="json" id="json"><span class="t" style="color:#6e7681">// en attente d'une requête…</span></div></div>
+        <div><div class="muted" style="font-size:12px;margin-bottom:4px">Table <b class="mono">commandes</b> (base de données)</div>
+          <table class="tbl"><thead><tr><th>id</th><th>total</th><th>statut</th></tr></thead><tbody id="db"><tr><td colspan="3" style="color:var(--mut2)">vide</td></tr></tbody></table></div>
+        <div class="log" id="log" aria-live="polite"></div>
+      </div>
+    </article>
 
-<style>
-.pk{position:absolute;left:0;top:0;z-index:5;pointer-events:none;display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%)}
-.pk i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 12px currentColor}
-.pk span{color:#fff;font:700 11px ui-monospace,Menlo,Consolas,monospace;padding:3px 8px;border-radius:6px;white-space:nowrap}
-.lane{position:absolute;z-index:1;pointer-events:none;border-top:2px dashed var(--line)}
-</style>
+    <!-- FOURNISSEUR -->
+    <article class="card pan" id="pSup">
+      <div class="hd">🏭 Fournisseur<span class="sp"></span><span class="who">BACK-OFFICE</span></div>
+      <div class="body">
+        <div class="muted" style="font-size:12px">Domaine des Coteaux · espace pro</div>
+        <h3 class="s" style="margin:0">Commandes reçues</h3>
+        <div id="supOrders"></div>
+        <h3 class="s" style="margin:6px 0 0">Stock</h3>
+        <div id="stock" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </article>
+  </div>
+</section>
 
 <script>
-const $ = s => document.querySelector(s);
+PO.shell('simu');
+PO.speedControl(PO.$('[data-speed]'));
+const {$, $$} = PO;
 const eur = n => n.toFixed(2).replace('.', ',') + ' €';
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const C = {wine:'#7a1c34', green:'#1f8a54', blue:'#2962c4', orange:'#d9801e', red:'#c23b3b', grey:'#7d8290'};
-
+const C = {ok:'#17914f', ko:'#e0393e', info:'#2f6fde', warn:'#ef8a00', k:'#111', wine:'#7a1c34'};
 const WINES = [
   {id:'mar', nom:'Château Margaux 2015', prix:89, col:'#7a1c34', stock0:6},
   {id:'cha', nom:'Chablis 1er Cru 2020', prix:32, col:'#c9a640', stock0:12},
   {id:'cdr', nom:'Côtes du Rhône 2021', prix:14.5, col:'#9a2b45', stock0:24},
 ];
-let cart, stock, orders, nextId, dbCount;
+const ST = {
+  envoi:['Envoi…','#8b9099',0], attente:['En attente','#ef8a00',1], confirmee:['Confirmée','#17914f',2],
+  expediee:['Expédiée','#2f6fde',3], refusee:['Refusée · remboursée','#e0393e',-1], rejetee:['Rejetée · stock','#e0393e',-1]};
+let cart, stock, orders, nextId, busy = 0;
+const bottle = c => `<svg width="18" height="44" viewBox="0 0 16 38" aria-hidden="true"><rect x="6" y="0" width="4" height="9" fill="#222"/><rect x="2" y="8" width="12" height="30" rx="4" fill="${c}"/><rect x="3" y="18" width="10" height="9" fill="#fff" opacity=".85"/></svg>`;
 
 function init(){
-  cart = {}; stock = {}; orders = []; nextId = 1042; dbCount = 0;
+  cart = {}; stock = {}; orders = []; nextId = 1042;
   WINES.forEach(w => { cart[w.id] = 0; stock[w.id] = w.stock0; });
-  $('#log').innerHTML = ''; $('#dbCount').textContent = 0;
-  document.querySelectorAll('.pk').forEach(e => e.remove());
-  log('API prête · en écoute sur /commandes', '#9aa6bd');
-  renderCatalog(); renderCart(); renderOrders(); renderStock(); guide();
+  $('#log').innerHTML = ''; $('#json').innerHTML = '<span style="color:#6e7681">// en attente d\'une requête…</span>';
+  $$('.dpk').forEach(e => e.remove());
+  log('API démarrée · écoute sur :3000', '#8b949e');
+  render();
 }
-
-function bottle(col){ return `<svg width="16" height="38" viewBox="0 0 16 38"><rect x="6" y="0" width="4" height="9" fill="${col}"/><rect x="2" y="8" width="12" height="30" rx="4" fill="${col}"/><rect x="4" y="18" width="8" height="9" fill="#f0e6d2"/></svg>`; }
+const items = () => WINES.filter(w => cart[w.id]).map(w => ({...w, q:cart[w.id]}));
+function render(){ renderCatalog(); renderCart(); renderOrders(); renderStock(); renderDb(); guide(); }
 
 function renderCatalog(){
-  $('#catalog').innerHTML = WINES.map(w => `
-    <div class="wine">${bottle(w.col)}<div class="n"><b>${w.nom}</b><span>${eur(w.prix)} · stock fournisseur : ${stock[w.id]}</span></div>
-      <div class="qty"><button data-m="${w.id}" ${cart[w.id]?'':'disabled'}>−</button><output>${cart[w.id]}</output><button data-p="${w.id}" class="${Object.values(cart).every(v=>!v)&&!orders.length&&w.id==='mar'?'pulse':''}">+</button></div>
-    </div>`).join('<div style="height:8px"></div>');
+  const first = !orders.length && items().length === 0;
+  $('#catalog').innerHTML = WINES.map((w,i) => `<div class="wine" style="margin-bottom:8px">${bottle(w.col)}<div class="n"><b>${w.nom}</b><span>${eur(w.prix)}</span></div>
+    <div class="qty"><button type="button" data-m="${w.id}" aria-label="Retirer" ${cart[w.id]?'':'disabled'}>−</button><output>${cart[w.id]}</output><button type="button" data-p="${w.id}" aria-label="Ajouter" class="${first&&i===0?'hint':''}">+</button></div></div>`).join('');
 }
 $('#catalog').addEventListener('click', e => {
-  const p = e.target.dataset.p, m = e.target.dataset.m;
-  if (p) cart[p]++; else if (m && cart[m]) cart[m]--; else return;
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.p) cart[b.dataset.p]++; else if (b.dataset.m && cart[b.dataset.m]) cart[b.dataset.m]--;
   renderCatalog(); renderCart(); guide();
 });
-
-function cartItems(){ return WINES.filter(w => cart[w.id]).map(w => ({...w, q:cart[w.id]})); }
 function renderCart(){
-  const it = cartItems(), n = it.reduce((a,b)=>a+b.q,0), tot = it.reduce((a,b)=>a+b.q*b.prix,0);
+  const it = items(), n = it.reduce((a,b)=>a+b.q,0), tot = it.reduce((a,b)=>a+b.q*b.prix,0);
   $('#cartTxt').textContent = n ? `Panier : ${n} bouteille${n>1?'s':''}` : 'Panier vide';
-  $('#cartTot').textContent = eur(tot);
-  $('#cmd').disabled = !n; $('#cmd').classList.toggle('pulse', !!n);
+  $('#cartTot').textContent = eur(tot); $('#cmd').disabled = !n; $('#cmd').classList.toggle('hint', !!n);
 }
-
-const ST = {
-  envoi:['Envoi…', C.grey, 0], attente:['En attente fournisseur', C.orange, 1], confirmee:['Confirmée', C.green, 2],
-  expediee:['Expédiée', C.blue, 3], refusee:['Refusée · remboursée', C.red, -1], rejetee:['Rejetée · stock insuffisant', C.red, -1],
-};
+function trackBar(l){ return l < 0 ? '' : `<div class="track"><i class="${l>=1?'on':''}"></i><s class="${l>=2?'on':''}"></s><i class="${l>=2?'on':''}"></i><s class="${l>=3?'on':''}"></s><i class="${l>=3?'on':''}"></i></div><div class="tl"><span>Reçue</span><span>Confirmée</span><span>Expédiée</span></div>`; }
 function renderOrders(){
-  const my = $('#myOrders'), sup = $('#supOrders');
-  my.innerHTML = orders.length ? [...orders].reverse().map(o => {
-    const [t,c,l] = ST[o.status];
-    const steps = l < 0 ? '' : `<div class="steps"><i class="${l>=1?'on':''}"></i><s class="${l>=2?'on':''}"></s><i class="${l>=2?'on':''}"></i><s class="${l>=3?'on':''}"></s><i class="${l>=3?'on':''}"></i></div><div class="steplbl"><span>Reçue</span><span>Confirmée</span><span>Expédiée</span></div>`;
-    return `<div class="ord"><div class="top"><b>${o.id ? '#'+o.id : '#····'}</b><span class="badge" style="background:${c}">${t}</span></div>
-      <div style="font-size:12px;color:var(--mut)">${o.items.map(i=>i.q+' × '+i.nom).join(' · ')} — ${eur(o.total)}</div>${steps}
-      ${o.track ? `<div class="track">🚚 Suivi colis : ${o.track} · livraison J+2</div>` : ''}</div>`;
-  }).join('') : '<div class="empty">Aucune commande pour l\'instant</div>';
-
+  $('#myOrders').innerHTML = orders.length ? [...orders].reverse().map(o => { const [t,c,l] = ST[o.status];
+    return `<div class="ord" style="margin-bottom:8px"><div class="top"><b>${o.id ? '#'+o.id : '#····'}</b><span class="badge" style="background:${c}">${t}</span></div>
+    <div class="muted" style="font-size:12px">${o.items.map(i=>i.q+' × '+i.nom).join(' · ')} · ${eur(o.total)}</div>${trackBar(l)}
+    ${o.track ? `<div style="font-size:12px;margin-top:6px">🚚 Suivi : <b class="mono">${o.track}</b> · livraison J+2</div>` : ''}</div>`; }).join('') : '<div class="empty">Aucune commande pour l\'instant</div>';
   const so = orders.filter(o => o.atSupplier);
-  sup.innerHTML = so.length ? [...so].reverse().map(o => {
-    const [t,c] = ST[o.status], busy = o.busy;
-    let acts = '';
-    if (o.status === 'attente') acts = `<div class="acts"><button data-acc="${o.id}" style="background:var(--green)" class="${busy?'':'pulse'}" ${busy?'disabled':''}>✓ Accepter</button><button data-ref="${o.id}" style="background:var(--red)" ${busy?'disabled':''}>✕ Refuser</button></div>`;
-    if (o.status === 'confirmee') acts = `<div class="acts"><button data-ship="${o.id}" style="background:var(--blue)" class="${busy?'':'pulse'}" ${busy?'disabled':''}>🚚 Expédier</button></div>`;
-    return `<div class="ord ${o.status==='attente'?'new':''}"><div class="top"><b>#${o.id}</b><span class="badge" style="background:${c}">${o.status==='attente'?'Nouvelle':t}</span></div>
-      <div style="font-size:12px">${o.items.map(i=>i.q+' × '+i.nom).join('<br>')}</div>
-      <div style="font-size:11px;color:var(--mut)">Livraison : Lyon (69003) · ${eur(o.total)}</div>${acts}</div>`;
-  }).join('') : '<div class="empty">En attente de commandes…</div>';
+  $('#supOrders').innerHTML = so.length ? [...so].reverse().map(o => { const [t,c] = ST[o.status]; let a = '';
+    if (o.status === 'attente') a = `<div class="acts"><button type="button" class="btn btn-g btn-sm ${o.busy?'':'hint'}" data-acc="${o.id}" ${o.busy?'disabled':''}>✓ Accepter</button><button type="button" class="btn btn-o btn-sm" data-ref="${o.id}" ${o.busy?'disabled':''}>✕ Refuser</button></div>`;
+    if (o.status === 'confirmee') a = `<div class="acts"><button type="button" class="btn btn-k btn-sm ${o.busy?'':'hint'}" data-ship="${o.id}" ${o.busy?'disabled':''}>🚚 Expédier</button></div>`;
+    return `<div class="ord ${o.status==='attente'?'new':''}" style="margin-bottom:8px"><div class="top"><b>#${o.id}</b><span class="badge" style="background:${c}">${o.status==='attente'?'Nouvelle':t}</span></div>
+    <div style="font-size:12.5px">${o.items.map(i=>i.q+' × '+i.nom).join('<br>')}</div><div class="muted" style="font-size:11.5px;margin-top:3px">Livraison : Rouen (76000) · ${eur(o.total)}</div>${a}</div>`; }).join('') : '<div class="empty">En attente de commandes…</div>';
 }
-$('#supOrders').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.acc) accept(+b.dataset.acc); if (b.dataset.ref) refuse(+b.dataset.ref); if (b.dataset.ship) ship(+b.dataset.ship);
-});
-
+$('#supOrders').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.acc) supplier(+b.dataset.acc, 'confirmee'); else if (b.dataset.ref) supplier(+b.dataset.ref, 'refusee'); else if (b.dataset.ship) supplier(+b.dataset.ship, 'expediee'); });
 function renderStock(){
-  $('#stock').innerHTML = WINES.map(w => `<span>${w.nom}</span><b style="color:${stock[w.id]<=2?'var(--red)':'inherit'}">${stock[w.id]}</b><div class="bar"><i style="width:${Math.min(100,stock[w.id]/24*100)}%"></i></div>`).join('');
+  $('#stock').innerHTML = WINES.map(w => `<div class="stockrow"><span>${w.nom}</span><b style="color:${stock[w.id]<=2?'var(--ko)':'inherit'}">${stock[w.id]}</b><div class="bar"><i style="width:${Math.min(100,stock[w.id]/w.stock0*100)}%;background:${stock[w.id]<=2?'var(--ko)':'var(--ok)'}"></i></div></div>`).join('');
 }
-
-function log(msg, col='#dfe4ee'){
-  const d = document.createElement('div'); const t = new Date().toLocaleTimeString('fr-FR');
-  d.innerHTML = `<span style="color:#5c6680">${t}</span> <span style="color:${col}">${msg}</span>`;
+let flashId = null;
+function renderDb(){
+  const rows = orders.filter(o => o.id);
+  $('#db').innerHTML = rows.length ? rows.map(o => `<tr class="${o.id===flashId?'flash':''}"><td>${o.id}</td><td>${eur(o.total)}</td><td>${o.status}</td></tr>`).join('') : '<tr><td colspan="3" style="color:var(--mut2)">vide</td></tr>';
+  flashId = null;
+}
+function log(msg, col='#d8dde6'){
+  const d = document.createElement('div');
+  d.innerHTML = `<span class="t">${new Date().toLocaleTimeString('fr-FR')}</span> <span style="color:${col}">${msg}</span>`;
   $('#log').appendChild(d); $('#log').scrollTop = 1e6;
 }
-function ep(id, on){ $(id).classList.toggle('on', on); }
-let busyN = 0; function spin(d){ busyN += d; $('#spin').classList.toggle('on', busyN>0); }
+function showJson(head, obj, err){
+  const s = JSON.stringify(obj, null, 2).replace(/("[^"]+")(: )/g, '<span class="k">$1</span>$2').replace(/: ("[^"]*")/g, ': <span class="s">$1</span>').replace(/: (\d+(\.\d+)?)/g, ': <span class="n">$1</span>');
+  $('#json').innerHTML = `<span class="${err?'e':'h'}">${head}</span>\n${s}`;
+}
+const ep = (id, on) => $(id).classList.toggle('on', on);
+function spin(d){ busy += d; $('#spin').style.display = busy > 0 ? '' : 'none'; guide(); }
+const pk = (a, b, label, col, arc) => PO.domPacket($('#stage'), $(a), $(b), label, col, {arc});
 
-// ---- paquets animés entre panneaux ----
-function edgePoints(a, b, lane){
-  const st = $('#stage').getBoundingClientRect(), A = $(a).getBoundingClientRect(), B = $(b).getBoundingClientRect();
-  const r = R => ({l:R.left-st.left, r:R.right-st.left, t:R.top-st.top, b:R.bottom-st.top});
-  const ra = r(A), rb = r(B);
-  if (rb.l >= ra.r || ra.l >= rb.r){ // côte à côte
-    const y = Math.min(ra.b, rb.b) * (lane === 'req' ? .28 : .62) + 20;
-    return rb.l >= ra.r ? [[ra.r, y],[rb.l, y]] : [[ra.l, y],[rb.r, y]];
-  }
-  const x = (ra.l + ra.r) / 2 + (lane === 'req' ? -60 : 60);
-  return rb.t >= ra.b ? [[x, ra.b],[x, rb.t]] : [[x, ra.t],[x, rb.b]];
-}
-function drawLanes(){
-  document.querySelectorAll('.lane').forEach(e => e.remove());
-  [['#pClient','#pApi','req'],['#pApi','#pSup','req'],['#pApi','#pClient','res'],['#pSup','#pApi','res']].forEach(([a,b,l]) => {
-    const [[x1,y1],[x2,y2]] = edgePoints(a,b,l), d = document.createElement('div'); d.className = 'lane';
-    if (y1 === y2) Object.assign(d.style, {left:Math.min(x1,x2)+'px', top:y1+'px', width:Math.abs(x2-x1)+'px'});
-    else Object.assign(d.style, {left:x1+'px', top:Math.min(y1,y2)+'px', height:Math.abs(y2-y1)+'px', borderTop:0, borderLeft:'2px dashed var(--line)'});
-    $('#stage').appendChild(d);
-  });
-}
-async function packet(from, to, label, col, lane='req'){
-  const [[x1,y1],[x2,y2]] = edgePoints(from, to, lane);
-  const el = document.createElement('div'); el.className = 'pk';
-  el.innerHTML = `<i style="background:${col};color:${col}"></i><span style="background:${col}">${label}</span>`;
-  $('#stage').appendChild(el);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const anim = el.animate([
-    {transform:`translate(${x1}px,${y1}px) translate(-8px,-50%)`, opacity:0},
-    {opacity:1, offset:.1},{opacity:1, offset:.9},
-    {transform:`translate(${x2}px,${y2}px) translate(-8px,-50%)`, opacity:0}],
-    {duration: reduce ? 1 : 1300, easing:'cubic-bezier(.45,0,.25,1)'});
-  await anim.finished.catch(()=>{}); el.remove();
-}
-
-// ---- scénario ----
 $('#cmd').addEventListener('click', async () => {
-  const items = cartItems(); if (!items.length) return;
-  const o = {id:null, items, total: items.reduce((a,b)=>a+b.q*b.prix,0), status:'envoi'};
-  orders.push(o); WINES.forEach(w => cart[w.id] = 0);
-  renderCatalog(); renderCart(); renderOrders(); guide();
-  spin(1);
-  await packet('#pClient','#pApi','POST /commandes', C.wine);
-  ep('#epPost', true); log(`← POST /commandes (${items.reduce((a,b)=>a+b.q,0)} bouteilles, ${eur(o.total)})`, '#5fd28f');
-  await sleep(600);
-  const ko = items.find(i => i.q > stock[i.id]);
+  const it = items(); if (!it.length) return;
+  const o = {id:null, items:it, total:it.reduce((a,b)=>a+b.q*b.prix,0), status:'envoi'};
+  orders.push(o); WINES.forEach(w => cart[w.id] = 0); spin(1); render();
+  const body = {client:'visiteur-cesi', lignes: it.map(i => ({vin:i.id, quantite:i.q})), total:+o.total.toFixed(2)};
+  showJson('POST /commandes  HTTP/1.1', body);
+  await pk('#pClient', '#pApi', 'POST /commandes', C.info, -50);
+  ep('#epPost', true); log(`← POST /commandes · ${it.reduce((a,b)=>a+b.q,0)} bouteille(s) · ${eur(o.total)}`, '#7ee787');
+  await PO.sleep(500);
+  const ko = it.find(i => i.q > stock[i.id]);
   if (ko){
-    log(`✗ stock insuffisant : ${ko.nom} (${stock[ko.id]} dispo)`, '#ff8a8a'); await sleep(300);
-    log('→ 409 Conflict', '#ff8a8a'); ep('#epPost', false);
-    await packet('#pApi','#pClient','409 stock insuffisant', C.red, 'res');
-    o.status = 'rejetee'; renderOrders(); spin(-1); guide(); return;
+    log(`✗ stock insuffisant : ${ko.nom} (${stock[ko.id]} dispo)`, '#ff7b72'); await PO.sleep(350);
+    showJson('HTTP/1.1 409 Conflict', {erreur:'STOCK_INSUFFISANT', vin:ko.id, disponible:stock[ko.id]}, true);
+    log('→ 409 Conflict', '#ff7b72'); ep('#epPost', false);
+    await pk('#pApi', '#pClient', '409 stock insuffisant', C.ko, 50);
+    o.status = 'rejetee'; spin(-1); render(); return;
   }
-  log('✓ stock vérifié', '#7fe0a0'); await sleep(500);
-  log('✓ paiement autorisé', '#7fe0a0'); await sleep(500);
-  o.id = nextId++; dbCount++; $('#dbCount').textContent = dbCount;
-  log(`✓ commande #${o.id} enregistrée → 201 Created`, '#7fe0a0'); ep('#epPost', false);
-  await packet('#pApi','#pClient',`201 · #${o.id}`, C.green, 'res');
-  o.status = 'attente'; renderOrders();
-  ep('#epHook', true); log(`→ webhook fournisseur : nouvelle commande #${o.id}`, '#78b8ff');
-  await packet('#pApi','#pSup','webhook · nouvelle commande', C.blue);
-  ep('#epHook', false); o.atSupplier = true; renderOrders(); spin(-1); guide();
+  log('✓ données validées', '#7ee787'); await PO.sleep(380);
+  log('✓ paiement autorisé (banque)', '#7ee787'); await PO.sleep(380);
+  o.id = nextId++; o.status = 'attente'; flashId = o.id; renderDb();
+  log(`✓ INSERT commande #${o.id} en base`, '#7ee787'); await PO.sleep(300);
+  showJson('HTTP/1.1 201 Created', {id:o.id, statut:'en_attente', total:+o.total.toFixed(2)});
+  log('→ 201 Created', '#7ee787'); ep('#epPost', false);
+  await pk('#pApi', '#pClient', `201 · #${o.id}`, C.ok, 50);
+  renderOrders();
+  ep('#epHook', true); log(`→ webhook : nouvelle commande #${o.id} pour le fournisseur`, '#79c0ff');
+  showJson('POST https://fournisseur.example/webhook', {evenement:'commande.creee', id:o.id});
+  await pk('#pApi', '#pSup', 'webhook · commande.creee', C.info, -50);
+  ep('#epHook', false); o.atSupplier = true; spin(-1); render();
 });
 
-async function supplierUpdate(o, statut, label, col){
-  o.busy = true; renderOrders(); spin(1);
-  await packet('#pSup','#pApi',`PATCH statut=${label}`, col, 'res');
-  ep('#epPatch', true); log(`← PATCH /commandes/${o.id} {statut:"${label}"}`, '#f0aa3c');
-  await sleep(500);
-  return () => { ep('#epPatch', false); spin(-1); };
-}
-async function accept(id){
-  const o = orders.find(x => x.id === id); const done = await supplierUpdate(o, 'confirmee', 'confirmée', C.green);
-  o.items.forEach(i => stock[i.id] -= i.q); renderStock(); renderCatalog();
-  log(`✓ stock réservé · #${o.id} confirmée`, '#7fe0a0'); log('→ notification client', '#78b8ff');
-  await packet('#pApi','#pClient','confirmée', C.green, 'res');
-  o.status = 'confirmee'; o.busy = false; renderOrders(); done(); guide();
-}
-async function refuse(id){
-  const o = orders.find(x => x.id === id); const done = await supplierUpdate(o, 'refusee', 'refusée', C.red);
-  log(`✓ #${o.id} refusée · remboursement de ${eur(o.total)}`, '#ff8a8a'); log('→ notification client', '#78b8ff');
-  await packet('#pApi','#pClient','refusée · remboursée', C.red, 'res');
-  o.status = 'refusee'; o.busy = false; renderOrders(); done(); guide();
-}
-async function ship(id){
-  const o = orders.find(x => x.id === id); const done = await supplierUpdate(o, 'expediee', 'expédiée', C.blue);
-  o.track = 'FR-' + (7000 + Math.floor(Math.random()*2999)) + '-' + (1000 + Math.floor(Math.random()*8999));
-  log(`✓ #${o.id} expédiée · suivi ${o.track}`, '#7fe0a0'); log('→ notification client + suivi', '#78b8ff');
-  await packet('#pApi','#pClient','expédiée · suivi colis', C.blue, 'res');
-  o.status = 'expediee'; o.busy = false; renderOrders(); done(); guide();
+async function supplier(id, statut){
+  const o = orders.find(x => x.id === id); o.busy = true; spin(1); renderOrders();
+  const lab = {confirmee:'confirmée', refusee:'refusée', expediee:'expédiée'}[statut];
+  const col = {confirmee:C.ok, refusee:C.ko, expediee:C.info}[statut];
+  showJson(`PATCH /commandes/${id}  HTTP/1.1`, {statut});
+  await pk('#pSup', '#pApi', `PATCH statut=${lab}`, C.warn, 50);
+  ep('#epPatch', true); log(`← PATCH /commandes/${id} {statut:"${statut}"}`, '#f2cc60'); await PO.sleep(450);
+  if (statut === 'confirmee'){ o.items.forEach(i => stock[i.id] -= i.q); renderStock(); log(`✓ stock réservé · #${id} confirmée`, '#7ee787'); }
+  if (statut === 'refusee') log(`✓ #${id} refusée · remboursement ${eur(o.total)}`, '#ff7b72');
+  if (statut === 'expediee'){ o.track = 'FR-' + (7000 + Math.floor(Math.random()*2999)) + '-' + (1000 + Math.floor(Math.random()*8999)); log(`✓ #${id} expédiée · suivi ${o.track}`, '#7ee787'); }
+  o.status = statut; flashId = id; renderDb();
+  showJson('HTTP/1.1 200 OK', {id, statut, ...(o.track ? {suivi:o.track} : {})});
+  ep('#epPatch', false); log('→ notification au client', '#79c0ff');
+  await pk('#pApi', '#pClient', lab + (o.track ? ' · suivi' : ''), col, -50);
+  o.busy = false; spin(-1); render();
 }
 
 function guide(){
-  const n = cartItems().length, wait = orders.some(o => o.status === 'attente' && o.atSupplier),
-        conf = orders.some(o => o.status === 'confirmee'), moving = orders.some(o => o.status === 'envoi' || o.busy);
+  const wait = orders.some(o => o.status === 'attente' && o.atSupplier && !o.busy), conf = orders.some(o => o.status === 'confirmee' && !o.busy);
   let t;
-  if (moving) t = 'Regardez la requête circuler entre les interfaces et l\'API…';
-  else if (wait) t = 'Côté fournisseur : acceptez (ou refusez) la nouvelle commande.';
+  if (busy) t = 'Regardez la requête voyager entre les applications et l\'API…';
+  else if (wait) t = 'Côté fournisseur (à droite) : acceptez ou refusez la commande.';
   else if (conf) t = 'Côté fournisseur : cliquez sur « Expédier ».';
-  else if (n) t = 'Cliquez sur « Commander » pour envoyer la commande à l\'API.';
-  else if (orders.length) t = 'Terminé ! Passez une autre commande — commandez plus de bouteilles que le stock pour voir un refus de l\'API.';
-  else t = 'Ajoutez un ou plusieurs vins au panier (bouton +).';
+  else if (items().length) t = 'Cliquez sur « Commander » : la boutique envoie une requête POST à l\'API.';
+  else if (orders.length) t = 'Bravo ! Essayez de commander 7 Margaux (stock : 6) pour voir l\'API refuser la commande.';
+  else t = 'Ajoutez un vin au panier avec le bouton +.';
   $('#guideTxt').textContent = t;
 }
-
-$('#reset').addEventListener('click', init);
-addEventListener('resize', drawLanes);
-init(); drawLanes();
+$('#reset').addEventListener('click', () => { if (!busy) init(); });
+init();
 </script>
-<style>
-/* ===== Thème inspiré du site cesi.fr : jaune #FBE216, noir, lavande #AFA5D1, titres condensés sur bandeau jaune ===== */
-:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#55595f;--line:#e4e4e4;--soft:#f5f5f5;--cesi:#FBE216;--lav:#AFA5D1;--pink:#F0869D;--slate:#526E7A;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#55595f;--line:#e4e4e4;--soft:#f5f5f5;--cesi:#FBE216;--lav:#AFA5D1;--pink:#F0869D;--slate:#526E7A;color-scheme:light}}
-body{font-family:Outfit,Arial,Helvetica,sans-serif!important;background:#fff!important;color:#000}
-h1{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em;display:inline;background:var(--cesi);padding:.05em .3em;line-height:1.5;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-h3{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;letter-spacing:.03em!important}
-button{border-radius:50px!important;text-transform:uppercase;letter-spacing:.02em;font-size:13px;font-family:Outfit,Arial,sans-serif}
-.btn-cesi{background:var(--cesi)!important;color:#000!important;box-shadow:0 5px 0 var(--lav)!important;border:1px solid var(--cesi)!important}
-.btn-cesi:active:not(:disabled){box-shadow:0 2px 0 var(--lav)!important;transform:translateY(3px)!important}
-.card,.panel,.pl{border-radius:0!important}
-.sub{color:var(--mut)!important;margin-top:8px!important}
-.pulse{animation:pulseC 1.3s infinite!important}
-@keyframes pulseC{0%{box-shadow:0 0 0 0 rgba(251,226,22,.9)}70%{box-shadow:0 0 0 12px rgba(251,226,22,0)}100%{box-shadow:0 0 0 0 rgba(251,226,22,0)}}
-
-:root{--wine:#000!important;--wine-l:#fff8c2!important;--api:#000!important;--api2:#1c1c1c!important}
-#pClient .ph{background:var(--cesi)!important;color:#000!important}
-#pSup .ph{background:var(--lav)!important;color:#000!important}
-#pApi{border-radius:0!important}
-.ph{font-family:Anton,Impact,sans-serif;font-weight:400!important;text-transform:uppercase;letter-spacing:.03em;font-size:18px!important}
-#guide div{background:#000!important;border-radius:0!important}
-#guide b{background:var(--cesi)!important;color:#000!important;border-radius:50px}
-#reset{background:#000!important;color:#fff!important}
-.qty button{background:#000!important;color:#fff!important;padding:3px 10px!important}
-.wine,.ord,.cart,.empty{border-radius:0!important}
-.cart{background:var(--soft)!important}
-.badge{border-radius:50px}
-.lbl{color:#000!important}
-#cmd{margin-bottom:8px}
-</style>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/css/po.css">
 <script src="assets/js/po.js"></script>
 <style>
-#stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);gap:56px}
+#stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);gap:84px}
 @media (max-width:1100px){#stage{grid-template-columns:1fr;gap:40px}}
 .pan{display:flex;flex-direction:column}
 .pan .hd .who{font:700 11px var(--fb);letter-spacing:.06em;color:var(--mut)}
@@ -48,8 +48,6 @@
 .ep.on{background:var(--y3);border-color:var(--y)}
 .ep .d{margin-left:auto;color:var(--mut2);font-weight:400;font-family:var(--fb);font-size:11.5px}
 .ep.on .d::before{content:"● ";color:var(--ok)}
-.json{background:#0d0f14;color:#d8dde6;font:11.5px/1.55 var(--fm);padding:10px 12px;min-height:118px;white-space:pre;overflow:auto;border:1px solid #000}
-.json .k{color:#79c0ff}.json .s{color:#a5d6ff}.json .n{color:#f2cc60}.json .h{color:#7ee787}.json .e{color:#ff7b72}
 .tbl{width:100%;border-collapse:collapse;font:11.5px var(--fm)}
 .tbl th{background:var(--k);color:var(--y);text-align:left;padding:5px 8px;font-weight:600}
 .tbl td{border-bottom:1px solid var(--line);padding:5px 8px}
@@ -97,7 +95,6 @@
           <div class="ep" id="epHook"><em style="background:var(--info)">HOOK</em>→ fournisseur<span class="d">prévenir</span></div>
           <div class="ep" id="epPatch"><em style="background:var(--warn)">PATCH</em>/commandes/:id<span class="d">changer le statut</span></div>
         </div>
-        <div><div class="muted" style="font-size:12px;margin-bottom:4px">Dernier message échangé (JSON)</div><div class="json" id="json"><span class="t" style="color:#6e7681">// en attente d'une requête…</span></div></div>
         <div><div class="muted" style="font-size:12px;margin-bottom:4px">Table <b class="mono">commandes</b> (base de données)</div>
           <table class="tbl"><thead><tr><th>id</th><th>total</th><th>statut</th></tr></thead><tbody id="db"><tr><td colspan="3" style="color:var(--mut2)">vide</td></tr></tbody></table></div>
         <div class="log" id="log" aria-live="polite"></div>
@@ -138,8 +135,8 @@ const bottle = c => `<svg width="18" height="44" viewBox="0 0 16 38" aria-hidden
 function init(){
   cart = {}; stock = {}; orders = []; nextId = 1042;
   WINES.forEach(w => { cart[w.id] = 0; stock[w.id] = w.stock0; });
-  $('#log').innerHTML = ''; $('#json').innerHTML = '<span style="color:#6e7681">// en attente d\'une requête…</span>';
-  $$('.dpk').forEach(e => e.remove());
+  $('#log').innerHTML = ''; 
+  $$('.pk').forEach(e => e.remove());
   log('API démarrée · écoute sur :3000', '#8b949e');
   render();
 }
@@ -190,13 +187,11 @@ function log(msg, col='#d8dde6'){
   d.innerHTML = `<span class="t">${new Date().toLocaleTimeString('fr-FR')}</span> <span style="color:${col}">${msg}</span>`;
   $('#log').appendChild(d); $('#log').scrollTop = 1e6;
 }
-function showJson(head, obj, err){
-  const s = JSON.stringify(obj, null, 2).replace(/("[^"]+")(: )/g, '<span class="k">$1</span>$2').replace(/: ("[^"]*")/g, ': <span class="s">$1</span>').replace(/: (\d+(\.\d+)?)/g, ': <span class="n">$1</span>');
-  $('#json').innerHTML = `<span class="${err?'e':'h'}">${head}</span>\n${s}`;
-}
+function showJson(){}
 const ep = (id, on) => $(id).classList.toggle('on', on);
 function spin(d){ busy += d; $('#spin').style.display = busy > 0 ? '' : 'none'; guide(); }
-const pk = (a, b, label, col, arc) => PO.domPacket($('#stage'), $(a), $(b), label, col, {arc});
+const pk = (a, b, label, col, arc) => PO.lanePacket($('#stage'), a, b, label, col, arc < 0 ? 'req' : 'res');
+PO.lanes($('#stage'), [['#pClient','#pApi'], ['#pApi','#pSup']]);
 
 $('#cmd').addEventListener('click', async () => {
   const it = items(); if (!it.length) return;

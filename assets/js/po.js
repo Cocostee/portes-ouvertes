@@ -164,9 +164,53 @@ PO.domPacket = function(stage, fromEl, toEl, label, color='#111', opt={}){
     requestAnimationFrame(frame);
   });
 };
+
+/* Paquets « sur rails » : lignes pointillées fixes entre panneaux, le paquet glisse en ligne droite.
+   PO.lanes(stage, [[a,b],...])  puis  PO.lanePacket(stage, a, b, label, couleur, 'req'|'res') */
+const q = (x) => typeof x === 'string' ? document.querySelector(x) : x;
+function lanePts(stage, a, b, lane){
+  const S = stage.getBoundingClientRect(), r = R => ({l:R.left-S.left, r:R.right-S.left, t:R.top-S.top, b:R.bottom-S.top});
+  const A = r(q(a).getBoundingClientRect()), B = r(q(b).getBoundingClientRect());
+  if (B.l >= A.r || A.l >= B.r){
+    const top = Math.max(A.t, B.t), bot = Math.min(A.b, B.b);
+    const y = bot > top ? top + (bot - top) * (lane === 'req' ? .3 : .62) : B.t + (B.b - B.t) / 2;
+    return B.l >= A.r ? [[A.r, y], [B.l, y]] : [[A.l, y], [B.r, y]];
+  }
+  const L = Math.max(A.l, B.l), Rr = Math.min(A.r, B.r), x = (L + Rr) / 2 + (lane === 'req' ? -40 : 40);
+  return B.t >= A.b ? [[x, A.b], [x, B.t]] : [[x, A.t], [x, B.b]];
+}
+PO.lanes = function(stage, pairs){ stage._lanes = pairs; PO.drawLanes(stage); if (!stage._lr){ stage._lr = 1; addEventListener('resize', () => PO.drawLanes(stage)); } };
+PO.drawLanes = function(stage){
+  stage.querySelectorAll(':scope > .lane').forEach(e => e.remove());
+  (stage._lanes || []).forEach(([a, b]) => ['req', 'res'].forEach(l => {
+    if (!q(a) || !q(b) || !q(a).offsetParent || !q(b).offsetParent) return;
+    const [[x1, y1], [x2, y2]] = lanePts(stage, a, b, l), d = document.createElement('div'); d.className = 'lane';
+    if (y1 === y2) Object.assign(d.style, {left:Math.min(x1, x2) + 'px', top:y1 + 'px', width:Math.abs(x2 - x1) + 'px'});
+    else Object.assign(d.style, {left:x1 + 'px', top:Math.min(y1, y2) + 'px', height:Math.abs(y2 - y1) + 'px', borderTop:0, borderLeft:'2px dashed #d0d0d0'});
+    stage.appendChild(d);
+  }));
+};
+PO.lanePacket = async function(stage, a, b, label, col='#111', lane='req'){
+  PO.drawLanes(stage);
+  const [[x1, y1], [x2, y2]] = lanePts(stage, a, b, lane);
+  const el = document.createElement('div'); el.className = 'pk';
+  el.innerHTML = `<i style="background:${col};color:${col}"></i>${label ? `<span style="background:${col}">${PO.esc(label)}</span>` : ''}`;
+  stage.appendChild(el);
+  const an = el.animate([
+    {transform:`translate(${x1}px,${y1}px) translate(-7px,-50%)`, opacity:0},
+    {opacity:1, offset:.1}, {opacity:1, offset:.9},
+    {transform:`translate(${x2}px,${y2}px) translate(-7px,-50%)`, opacity:0}],
+    {duration: reduce ? 1 : 1300 / PO.speed, easing:'cubic-bezier(.45,0,.25,1)'});
+  await an.finished.catch(() => {}); el.remove();
+  const t = q(b); t.animate([{boxShadow:`0 0 0 5px ${col}55`}, {boxShadow:'0 0 0 0 transparent'}], {duration:600});
+};
 const st = document.createElement('style');
 st.textContent = `.dpk{position:absolute;left:0;top:0;z-index:30;pointer-events:none;display:flex;align-items:center;gap:6px;will-change:transform}
 .dpk i{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 4px rgba(0,0,0,.12),0 0 16px rgba(0,0,0,.35);flex:none}
+.lane{position:absolute;border-top:2px dashed #d0d0d0;pointer-events:none;z-index:1}
+.pk{position:absolute;left:0;top:0;z-index:30;pointer-events:none;display:flex;align-items:center;gap:6px;will-change:transform}
+.pk i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 4px #fff,0 0 12px currentColor}
+.pk span{color:#fff;font:700 11.5px var(--fm);padding:3px 10px;border-radius:50px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.2)}
 .dpk span{position:absolute;left:0;top:-38px;transform:translateX(-50%);color:#fff;font:700 11.5px var(--fm);padding:4px 10px;border-radius:50px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2)}`;
 document.head.appendChild(st);
 })();

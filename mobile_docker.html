@@ -11,7 +11,7 @@
 <style>
 .pane{display:none}.pane.on{display:block}
 /* ---- A : appli mobile ---- */
-#mstage{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1.15fr);gap:46px;align-items:start}
+#mstage{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1.1fr);gap:46px 90px;align-items:start}
 @media (max-width:1150px){#mstage{grid-template-columns:300px minmax(0,1fr)}#codeCol{grid-column:1/-1}}
 @media (max-width:700px){#mstage{grid-template-columns:1fr}}
 .phone{width:300px;height:600px;margin:0 auto;background:#0b0b0c;border-radius:46px;padding:12px;box-shadow:0 0 0 2px #333,0 18px 40px rgba(0,0,0,.25);position:relative}
@@ -144,7 +144,7 @@ PO.shell('mobile');
 PO.speedControl(PO.$('[data-speed]'));
 const {$, $$, esc} = PO;
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-  $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p)); });
+  $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p)); PO.drawLanes($('#mstage')); });
 
 /* ---------- code réel (simplifié) ---------- */
 const CODE = {
@@ -219,14 +219,15 @@ let books, token, busy = false;
 const T = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOjQyfQ.k9Xr2';
 function cap(n, t){ $('#capN').textContent = n; $('#capT').textContent = t; }
 function lit(...ids){ $$('.layer').forEach(l => l.classList.toggle('on', ids.includes(l.id))); }
-const pk = (a, b, label, col, arc) => PO.domPacket($('#mstage'), typeof a === 'string' ? $(a) : a, typeof b === 'string' ? $(b) : b, label, col, {arc});
-const down = async (ids, col) => { for (let i = 0; i < ids.length - 1; i++){ lit(ids[i+1]); await pk('#' + ids[i], '#' + ids[i+1], '', col, 0); } };
-const up = async (ids, label, col) => { for (let i = ids.length - 1; i > 0; i--){ lit(ids[i-1]); await pk('#' + ids[i], '#' + ids[i-1], i === 1 ? label : '', col, 0); } };
+const pk = (a, b, label, col, arc) => PO.lanePacket($('#mstage'), a, b, label, col, arc < 0 ? 'req' : 'res');
+PO.lanes($('#mstage'), [['.phone','#L-api'], ['#L-api','#L-guard'], ['#L-guard','#L-svc'], ['#L-svc','#L-orm'], ['#L-orm','#L-db']]);
+const down = async (ids, col) => { for (let i = 0; i < ids.length - 1; i++){ lit(ids[i+1]); await pk('#' + ids[i], '#' + ids[i+1], '', col, -1); } };
+const up = async (ids, label, col) => { for (let i = ids.length - 1; i > 0; i--){ lit(ids[i-1]); await pk('#' + ids[i], '#' + ids[i-1], i === 1 ? label : '', col, 1); } };
 
 function resetApp(){
   books = [{t:'Le Petit Prince', a:'Saint-Exupéry', y:1943}, {t:'Clean Code', a:'Robert C. Martin', y:2008}];
   token = null; lit(); $('#tok').textContent = 'aucun : pas connecté'; $('#dbRows').textContent = books.length + ' livres';
-  $$('#mstage .dpk').forEach(e => e.remove());
+  $$('#mstage .pk').forEach(e => e.remove());
   screenLogin(); cap('Étape 1', 'Connectez-vous dans le téléphone (les champs sont déjà remplis).');
   showCode('login.tsx', 'Le code affiché est celui qui s\'exécute à l\'étape en cours (extrait simplifié du vrai projet).');
 }
@@ -271,7 +272,7 @@ async function loadBooks(){
   await PO.sleep(400); showCode('api.ts');
   lit('L-api'); await pk('.phone', '#L-api', 'GET /books + Bearer', '#2f6fde', -40);
   showCode('books.routes.ts', '<b>onBeforeHandle</b> s\'exécute avant chaque route /books : pas de jeton valide, pas de données.');
-  lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', 0);
+  lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', -1);
   cap('Jeton valide', 'Le jeton est vérifié : on sait que c\'est Léa (sub = 42). On lit SES livres.');
   await down(['L-guard','L-svc','L-orm','L-db'], '#526E7A');
   await up(['L-api','L-guard','L-svc','L-orm','L-db'], books.length + ' livres', '#17914f');
@@ -284,7 +285,7 @@ const addBook = () => guard(async () => {
   cap('Ajout', `POST /books avec { title: "${title}", authorId: 3 } et le jeton.`);
   lit('L-api'); await pk('.phone', '#L-api', 'POST /books', '#2f6fde', -40);
   showCode('books.routes.ts', 'Elysia <b>valide le corps</b> de la requête avec t.Object : un titre manquant donnerait une erreur 422.');
-  lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', 0);
+  lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', -1);
   showCode('book.service.ts', 'Drizzle traduit l\'appel TypeScript en requête SQL <b>INSERT … RETURNING</b>.');
   cap('Insertion', 'Le service insère le livre via Drizzle dans SQLite.');
   await down(['L-guard','L-svc','L-orm','L-db'], '#ef8a00');
@@ -301,7 +302,7 @@ const noToken = () => guard(async () => {
   showCode('books.routes.ts', 'Sans jeton, <b>onBeforeHandle</b> coupe la requête avant même d\'appeler le service : la base n\'est jamais touchée.');
   cap('Sans jeton', 'On envoie GET /books SANS l\'en-tête Authorization…');
   lit('L-api'); await pk('.phone', '#L-api', 'GET /books (sans jeton)', '#8b9099', -40);
-  lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', 0);
+  lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', -1);
   cap('Refusé', 'Pas de jeton : 401 « Non autorisé ». Les données sont protégées.');
   await pk('#L-guard', '.phone', '401 Non autorisé', '#e0393e', 40);
   toast('✗ 401 · Non autorisé'); cap('✓', 'Vous avez vu toute l\'appli. Passez à la partie 2 : Docker.');

@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Page : Démo 10 · Mise en ligne
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.lab{display:grid;grid-template-columns:300px minmax(0,1fr) 330px;gap:18px;align-items:start}
+@media (max-width:1200px){.lab{grid-template-columns:280px minmax(0,1fr)}.lab .srvcol{grid-column:1/-1}}
+@media (max-width:760px){.lab{grid-template-columns:1fr}}
+#stepList{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:3px}
+#stepList li{display:flex;gap:10px;align-items:center;padding:8px 10px;cursor:pointer;font-size:14px;border-left:4px solid transparent}
+#stepList li:hover{background:var(--soft)}
+#stepList li .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line2);font:700 12px var(--fb)}
+#stepList li.cur{background:var(--y3);border-left-color:var(--y);font-weight:700}
+#stepList li.cur .n{background:var(--k);color:var(--y);border-color:var(--k)}
+#stepList li.done .n{background:var(--ok);color:#fff;border-color:var(--ok);font-size:0}
+#stepList li.done .n::before{content:"✓";font-size:12px}
+.mid{display:flex;flex-direction:column;gap:14px;min-width:0}
+.expl{padding:16px 18px}
+.expl h3{margin:0 0 6px;font:400 26px var(--fd);text-transform:uppercase}
+.expl p{margin:0 0 8px}
+.expl .why{font-size:13.5px;color:var(--mut)}
+.term .out{height:300px;flex:none}
+.copy{all:unset;cursor:pointer;font:700 11px var(--fb);text-transform:uppercase;color:#cfd3da;border:1px solid #3a3f4b;border-radius:50px;padding:3px 10px}
+.copy:hover{border-color:var(--y);color:var(--y)}
+.nav2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* serveur */
+.srvcol{display:flex;flex-direction:column;gap:14px}
+.browser{border:1px solid var(--line2);background:#fff}
+.browser .tb{display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--soft);border-bottom:1px solid var(--line)}
+.browser .tb i{width:9px;height:9px;border-radius:50%;background:#d4d4d4}
+.url{flex:1;display:flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:50px;padding:4px 10px;font:12px var(--fm);min-width:0;overflow:hidden;white-space:nowrap}
+.browser .pg{height:118px;display:grid;place-items:center;text-align:center;font-size:13px;padding:10px;transition:background .3s}
+.browser .pg.err{color:var(--mut)}
+.browser .pg.live{background:var(--y)}
+.browser .pg.live b{font:400 24px var(--fd);text-transform:uppercase}
+.dnsbox{border:1px solid var(--line2);padding:10px 12px;font:12px var(--fm);background:#fff}
+.dnsbox .row{display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;align-items:center}
+.dnsbox .off{color:var(--mut2)}
+.server{border:3px solid var(--k);background:#fff;padding:10px;display:flex;flex-direction:column-reverse;gap:6px;min-height:380px;position:relative}
+.server::before{content:"VPS · 203.0.113.42";position:absolute;top:-12px;left:12px;background:var(--k);color:var(--y);font:700 11px var(--fb);letter-spacing:.06em;padding:3px 10px}
+.ly{display:flex;align-items:center;gap:8px;padding:8px 10px;font:600 12.5px var(--fb);border:1px solid var(--line);border-left:6px solid var(--c);opacity:0;transform:translateY(-14px);transition:opacity .5s,transform .5s;max-height:0;padding-top:0;padding-bottom:0;overflow:hidden}
+.ly.on{opacity:1;transform:none;max-height:60px;padding-top:8px;padding-bottom:8px}
+.ly small{margin-left:auto;font:11px var(--fm);color:var(--mut)}
+.ly.flash{animation:fl 1.3s}
+@keyframes fl{0%{background:var(--y)}100%{background:#fff}}
+.ports{display:flex;gap:6px;flex-wrap:wrap;font:600 11px var(--fm)}
+.ports span{padding:3px 8px;border:1px solid var(--line2)}
+.ports span.open{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.ports span.closed{background:var(--ko2);border-color:var(--ko);color:var(--ko);text-decoration:line-through}
+/* partie 2 */
+.p2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}
+@media (max-width:1050px){.p2{grid-template-columns:1fr}}
+#journeyTxt{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+#journeyTxt li{padding:7px 10px;border-left:4px solid transparent;color:var(--mut)}
+#journeyTxt li.cur{border-left-color:var(--y);background:var(--y3);color:#000;font-weight:600}
+#journeyTxt li.done{color:#000}
+#journeyTxt li.bad{border-left-color:var(--ko);background:var(--ko2);color:#000;font-weight:600}

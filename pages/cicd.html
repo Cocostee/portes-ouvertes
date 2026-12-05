@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CI/CD · Portes ouvertes CESI</title>
+  <meta name="description" content="CI/CD : tests, sécurité et déploiement automatiques. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/cicd.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/cicd.js"></script>
+</head>
+<body data-page="cicd" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">13</span>
+  <span class="kicker"><i></i>Démo 13 · Bac+4 · DevOps</span>
+  <h1 class="t"><span>La pipeline</span> CI/CD complète</h1>
+  <p class="lead">Chaque <b>git push</b> déclenche une chaîne automatique : qualité, tests, sécurité, analyse Sonar, image Docker scannée par Trivy, déploiement en préproduction, tests de bout en bout, puis production. Choisissez un scénario, lancez, et cliquez sur n'importe quelle étape.</p>
+</div></section>
+
+<section class="wrap">
+  <div class="cicd">
+    <div class="card yt"><div class="big">CI</div><h3 class="s" style="margin:6px 0 4px">Intégration continue</h3><p class="muted" style="margin:0">À chaque modification du code, on vérifie automatiquement qu'il compile, qu'il passe les tests et qu'il est sûr. Un problème est détecté en minutes, pas en semaines.</p></div>
+    <div class="card yt"><div class="big">CD</div><h3 class="s" style="margin:6px 0 4px">Déploiement continu</h3><p class="muted" style="margin:0">Si tout est vert, l'application est empaquetée (image Docker), testée en préproduction puis mise en ligne, avec retour arrière automatique si ça casse.</p></div>
+  </div>
+
+  <h2 class="s"><span>1.</span> Choisissez un scénario</h2>
+  <div class="scen" id="scen"></div>
+
+  <div class="card">
+    <div class="runbar">
+      <div class="commit"><div class="av">LM</div><div><b id="cmsg">feat: ajout du panier</b><div class="muted" style="font-size:12px">Léa M. · branche <code>main</code> · commit <code id="csha">a3f9c21</code></div></div></div>
+      <span style="flex:1"></span>
+      <span class="timer" id="timer">00:00</span>
+      <span class="status" id="status">Prêt</span>
+      <div class="speed" data-speed></div>
+      <button type="button" class="btn btn-y" id="run">▶ git push</button>
+      <button type="button" class="btn btn-k btn-sm" id="fix" style="display:none">🔧 Corriger et relancer</button>
+    </div>
+    <div class="pipe" id="pipe"></div>
+    <div class="legend"><span><i style="border:2px dashed #ccc"></i>en attente</span><span><i style="background:#ef8a00"></i>en cours</span><span><i style="background:var(--ok)"></i>réussi</span><span><i style="background:var(--ko)"></i>échec (bloque la suite)</span><span><i style="background:var(--lav)"></i>attend une validation humaine</span><span style="margin-left:auto">Durées simulées (en vrai : 8 à 15 min)</span></div>
+  </div>
+
+  <div class="below">
+    <div class="term"><div class="bar"><i></i><i></i><i></i><span>Journal de la pipeline · GitHub Actions</span></div><div class="out" id="logs"><span class="m">Cliquez sur « git push » pour lancer la pipeline.</span></div></div>
+    <div class="card"><div class="det" id="det"></div></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Ce qu'il faut retenir</h2>
+  <div class="lessons">
+    <div class="card yt"><h3 class="s">🧱 Échouer tôt</h3>Les étapes rapides (lint, tests unitaires) passent en premier. Plus un bug est trouvé tard, plus il coûte cher : en production, c'est un client qui le trouve.</div>
+    <div class="card yt"><h3 class="s">🛡️ La sécurité partout</h3>Secrets (Gitleaks), code (SAST), dépendances (SCA), image (Trivy), appli en marche (ZAP). C'est le <b>DevSecOps</b> : la sécurité intégrée à chaque étape.</div>
+    <div class="card yt"><h3 class="s">🔁 Toujours un plan B</h3>Déploiement progressif, tests de fumée après la mise en ligne, et retour automatique à la version précédente si quelque chose ne va pas.</div>
+  </div>
+
+  <div class="note ko" style="margin-top:30px"><b>Cas réel · mars 2026 :</b> la GitHub Action officielle de Trivy a elle-même été piratée : des attaquants ont réécrit la plupart de ses tags de version (CVE-2026-33634) pour voler les secrets des pipelines qui l'utilisaient. Les projets qui « épinglaient » l'action sur un <b>SHA de commit complet</b> plutôt que sur un tag comme <code class="mono">@v0</code> n'ont pas été touchés. Leçon : même l'outil de sécurité fait partie de la chaîne d'approvisionnement ; on épingle par SHA, on donne le minimum de permissions et on préfère les jetons temporaires (OIDC) aux secrets permanents.</div>
+
+  <details class="card yaml" style="margin-top:22px"><summary>📄 Voir le fichier .github/workflows/ci-cd.yml complet</summary><pre class="code" id="yaml"></pre></details>
+</section>
+
+</body>
+</html>

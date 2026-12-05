@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bases du web · Portes ouvertes CESI</title>
+  <meta name="description" content="Bases du web : hTML, CSS et JS dans un mini éditeur. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/bases-du-web.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/bases-du-web.js"></script>
+</head>
+<body data-page="web" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">01</span>
+  <span class="kicker"><i></i>Démo 01 · Bac+1 · Développement web</span>
+  <h1 class="t"><span>Bases du web</span> : HTML, CSS et JavaScript</h1>
+  <p class="lead">Chaque page web, de Wikipédia à Netflix, repose sur trois langages. Le <b>HTML</b> pose la structure, le <b>CSS</b> s'occupe de l'apparence et le <b>JavaScript</b> la rend interactive. Ici, vous voyez comment ils s'assemblent, puis vous codez vous-même.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Une page, trois couches</h2>
+  <p class="muted intro">La même fiche de vin, construite couche par couche. Cliquez sur chaque étape et regardez l'aperçu changer.</p>
+  <div class="layers" id="layers">
+    <button type="button" data-l="0"><span class="ic">🦴</span><span><b>1 · HTML</b><small>la structure : titres, textes, boutons</small></span></button>
+    <button type="button" data-l="1"><span class="ic">🎨</span><span><b>2 · + CSS</b><small>l'apparence : couleurs, tailles, placement</small></span></button>
+    <button type="button" data-l="2"><span class="ic">⚡</span><span><b>3 · + JavaScript</b><small>le comportement : réagir aux clics</small></span></button>
+  </div>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="buildPlay">▶ Construire la page</button><span class="sp"></span><span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div></div>
+    <div class="three">
+      <div style="display:flex;flex-direction:column;background:#0d0f14;min-width:0"><div class="ftab" id="ftab"><span data-f="html">index.html</span><span data-f="css">style.css</span><span data-f="js">script.js</span></div><pre class="code hx" id="code3"></pre></div>
+      <div class="pv"><div class="bw"><i></i><i></i><i></i><span class="url">cave-de-marc.fr</span></div><iframe id="pv3" sandbox="allow-scripts" title="Aperçu de la page"></iframe></div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="l3N">🦴</b><span id="l3T">Cliquez sur « Construire la page » ou sur une des trois étapes.</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> À vous de coder</h2>
+  <p class="muted intro">Un vrai mini éditeur : modifiez le code, l'aperçu se met à jour tout seul. Relevez les 4 défis, puis cliquez sur « Vérifier ».</p>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="edCheck">✔ Vérifier les défis</button><button type="button" class="btn btn-o btn-sm" id="edReset">↺ Code de départ</button><span class="sp"></span><span class="chip k" id="edScore">0 / 4 défis</span></div>
+    <div class="ed">
+      <div class="left">
+        <div class="etabs" id="etabs"><button type="button" class="on" data-f="html"><i style="background:#e44d26"></i>HTML</button><button type="button" data-f="css"><i style="background:#264de4"></i>CSS</button><button type="button" data-f="js"><i style="background:#f7df1e"></i>JS</button><span class="sp"></span></div>
+        <textarea class="src" id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code source"></textarea>
+        <div class="cons" id="cons"><span class="m">// Console : les console.log() et les erreurs s'affichent ici</span></div>
+      </div>
+      <div class="pv"><div class="bw"><i></i><i></i><i></i><span class="url">mon-site.fr</span></div><iframe id="pv" sandbox="allow-scripts" title="Aperçu de votre code"></iframe></div>
+    </div>
+    <div class="defis" id="defis"></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> L'arbre du DOM</h2>
+  <p class="muted intro">Le navigateur lit le HTML et le transforme en arbre : le <b>DOM</b>. C'est cet arbre que le JavaScript modifie. Celui-ci est celui de <b>votre code de la partie 2</b> : ajoutez une balise, il se met à jour.</p>
+  <div class="card">
+    <div class="domw">
+      <div class="tree" id="tree"></div>
+      <div><div class="note">🌳 Chaque <b>balise</b> devient un nœud noir, chaque <b>texte</b> un nœud gris. Une balise placée à l'intérieur d'une autre devient son <b>enfant</b>.</div>
+        <div class="note info" style="margin-top:12px">⚡ Dans la partie 2, <span class="mono">document.querySelector('#n')</span> va chercher le nœud <span class="mono">span#n</span> dans cet arbre, puis <span class="mono">.textContent = n</span> remplace son texte. L'écran se redessine aussitôt.</div>
+        <div class="note" style="margin-top:12px">📏 Ce que vous avez écrit compte <b id="domCount">0</b> nœuds. La page d'accueil d'un grand site en compte souvent plus de 3 000.</div></div>
+    </div>
+  </div>
+
+  <h2 class="s"><span>4.</span> Tout est une boîte</h2>
+  <p class="muted intro">En CSS, chaque élément est un rectangle composé de 4 couches : le <b>contenu</b>, la marge intérieure (<b>padding</b>), la <b>bordure</b> et la marge extérieure (<b>margin</b>). Jouez avec les curseurs.</p>
+  <div class="card">
+    <div class="bm">
+      <div class="sl">
+        <label><span><i style="background:#8cb6c0"></i>width</span><input type="range" id="bW" min="80" max="260" value="160"><output id="oW"></output></label>
+        <label><span><i style="background:#c3d08b"></i>padding</span><input type="range" id="bP" min="0" max="40" value="16"><output id="oP"></output></label>
+        <label><span><i style="background:#3b3f46"></i>border</span><input type="range" id="bB" min="0" max="16" value="4"><output id="oB"></output></label>
+        <label><span><i style="background:#f9cc9d"></i>margin</span><input type="range" id="bM" min="0" max="40" value="20"><output id="oM"></output></label>
+        <div><span class="muted" style="font-size:12.5px;display:block;margin-bottom:6px">box-sizing</span><div class="bsz" id="bsz"><button type="button" class="on" data-v="content-box">content-box</button><button type="button" data-v="border-box">border-box</button></div></div>
+        <pre class="code hx" id="bCss" style="white-space:pre-wrap"></pre>
+      </div>
+      <div><div class="bstage"><div class="bx bx-m" id="xM"><span class="lbl">margin</span><div class="bx bx-b" id="xB"><span class="lbl">border</span><div class="bx bx-p" id="xP"><span class="lbl">padding</span><div class="bx bx-c" id="xC">🍷<br>contenu</div></div></div></div></div>
+        <div class="bsum" id="bSum"></div></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

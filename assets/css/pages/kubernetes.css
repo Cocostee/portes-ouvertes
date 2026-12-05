@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Page : Démo 14 · Kubernetes
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.acts .grp{display:flex;gap:6px;align-items:center;padding-right:10px;margin-right:2px;border-right:1px solid var(--line)}
+.acts .grp:last-of-type{border-right:0}
+@media (max-width:700px){.acts .grp{border-right:0;padding-right:0;flex-wrap:wrap}}
+.rep{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:50px;overflow:hidden}
+.rep button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;font-weight:800}
+.rep button:hover:not(:disabled){background:var(--y)}
+.rep button:disabled{opacity:.35;cursor:not-allowed}
+.rep output{min-width:74px;text-align:center;font:700 12.5px var(--fb)}
+.stat{display:flex;gap:16px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;align-items:center}
+.stat b{font:400 22px var(--fd);margin-left:4px}
+.cpu{display:flex;align-items:center;gap:8px}
+.cpu .g{width:140px;height:10px;background:var(--line);position:relative}
+.cpu .g i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);width:20%;transition:width .5s,background .5s}
+.cpu .g::after{content:"";position:absolute;left:70%;top:-3px;bottom:-3px;width:2px;background:var(--k)}
+svg.k8s{display:block;width:100%;height:auto;font-family:var(--fb)}
+.pod{cursor:pointer}
+.pod rect.b{fill:#fff;stroke-width:2.2;transition:opacity .4s}
+.pod:hover rect.b{stroke-width:3.5}
+.pod.pending rect.b{stroke-dasharray:5 4;fill:#fafafa}
+.pod.term rect.b{stroke:var(--ko)!important;fill:var(--ko2)}
+.pod text{pointer-events:none}
+.pod .n{font:700 12px var(--fm);fill:#111}
+.pod .s{font:600 10.5px var(--fb);fill:#6a6f78}
+.pod.appear{animation:pa .5s ease-out}
+@keyframes pa{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.pod{transform-box:fill-box;transform-origin:center}
+.node rect.box{fill:#fff;stroke:#111;stroke-width:1.6}
+.node.down rect.box{fill:#f2f2f2;stroke:var(--ko);stroke-dasharray:7 5}
+.node.down text.t{fill:var(--ko)}
+.node text.t{font:700 13.5px var(--fb)}
+.node text.k{font:11px var(--fm);fill:#6a6f78}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:26px}
+@media (max-width:1000px){.below{grid-template-columns:1fr}}
+#klog{height:330px;flex:none}
+#yaml{height:100%;min-height:330px;margin:0}
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:1000px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.gl{grid-template-columns:1fr}}
+.gl .card{padding:14px 16px;font-size:14px}
+.gl .card b{display:block;font:400 19px var(--fd);text-transform:uppercase;margin:4px 0}
+.gl .ic{font-size:26px}

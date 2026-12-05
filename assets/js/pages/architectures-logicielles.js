@@ -1,56 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Architectures logicielles · Portes ouvertes CESI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/po.css">
-<script src="assets/js/po.js"></script>
-<style>
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px}
-@media (max-width:1050px){.stage{grid-template-columns:1fr}}
-.board .toolbar{padding:12px 14px;border-bottom:1px solid var(--line)}
-.board svg{padding:8px 6px 0}
-#steps{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:4px;counter-reset:s}
-#steps li{counter-increment:s;display:flex;gap:10px;padding:9px 10px;font-size:14px;cursor:pointer;border-left:4px solid transparent;transition:background .2s,border-color .2s}
-#steps li:hover{background:var(--soft)}
-#steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line2);font:700 11.5px var(--fb)}
-#steps li.cur{background:var(--y3);border-left-color:var(--y);font-weight:600}
-#steps li.cur::before{background:var(--k);color:var(--y);border-color:var(--k)}
-#steps li.done{color:var(--mut)}
-#steps li.done::before{content:"✓";background:var(--ok);color:#fff;border-color:var(--ok)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);padding:10px 14px;border-top:1px solid var(--line)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-</style>
-</head>
-<body data-page="archi">
+/**
+ * Page : Démo 08 · Architectures
+ * Front + API, microservices, client lourd
+ */
+(function () {
+  'use strict';
 
-<section class="hero"><div class="wrap"><span class="bignum">01</span>
-  <span class="kicker"><i></i>Démo 01 · Architectures</span>
-  <h1 class="t"><span>Comprendre</span> les architectures</h1>
-  <p class="lead">Une même commande de vin, trois façons de construire l'application. Lancez un scénario et suivez chaque requête : qui parle à qui, dans quel ordre, et pourquoi.</p>
-</div></section>
-
-<section class="wrap">
-  <nav class="tabs" id="tabs" aria-label="Architectures"></nav>
-  <div class="stage">
-    <div class="card board">
-      <div class="toolbar" id="bar"></div>
-      <svg class="flow" id="dia" viewBox="0 0 1000 560" role="img" aria-label="Schéma d'architecture animé"></svg>
-      <div class="progress"><i id="prog"></i></div>
-      <div class="caption" aria-live="polite"><b id="capN">Prêt</b><span id="capT">Choisissez un scénario et cliquez sur ▶.</span></div>
-    </div>
-    <aside class="card">
-      <div class="hd">Étapes<span class="sp"></span><span class="muted" style="font:600 12px var(--fb);text-transform:none;letter-spacing:0">cliquez pour rejouer une étape</span></div>
-      <ol id="steps"></ol>
-      <div class="legend" id="legend"></div>
-    </aside>
-  </div>
-</section>
-
-<script>
 PO.shell('archi');
 const {$, $$} = PO;
 const C = {k:'#111', y:'#e0c400', lav:'#7d70b5', ok:'#17914f', ko:'#e0393e', info:'#2f6fde', warn:'#ef8a00', slate:'#526E7A', grey:'#8b9099'};
@@ -213,6 +167,4 @@ async function togglePanne(){
 const start = location.hash.slice(1);
 select(TABS.some(t => t.id === start) ? start : 'bac2');
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (!running && h !== tab.id && TABS.some(t => t.id === h)) select(h); });
-</script>
-</body>
-</html>
+})();

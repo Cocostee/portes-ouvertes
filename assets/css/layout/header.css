@@ -1,0 +1,31 @@
+/* ==========================================================================
+   En-tête du site (composant Header)
+   Logo, position dans le parcours, flèches précédent / suivant, bouton du menu.
+   ========================================================================== */
+.top{position:sticky;top:0;z-index:1100;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:var(--top)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo b{background:var(--y);font:400 24px/1 var(--fd);padding:9px 11px 7px;letter-spacing:.02em;position:relative}
+.logo b::after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:3px;background:var(--k);transform:scaleX(.35);transform-origin:right}
+.logo span{font:700 12px/1.15 var(--fb);text-transform:uppercase;letter-spacing:.06em}
+.logo span small{display:block;color:var(--mut);font-weight:600;letter-spacing:.04em}
+.top .sp{flex:1}
+.here{display:flex;align-items:center;gap:6px;min-width:0;padding-left:16px;border-left:1px solid var(--line);font:700 13px var(--fb);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden}
+.here .n{font:400 22px/1 var(--fd);background:var(--y);padding:3px 6px 1px}
+.here .lbl{overflow:hidden;text-overflow:ellipsis}
+.here .of{color:var(--mut2);font-weight:600}
+.pn{display:flex;gap:6px}
+.pn a,.pn span{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:50%;text-decoration:none;font-weight:800;color:var(--k);transition:background .15s,border-color .15s}
+.pn span{visibility:hidden}
+.pn a:hover{background:var(--y);border-color:var(--y)}
+.menubtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;background:var(--k);color:#fff;padding:10px 18px 10px 16px;border-radius:50px;font:700 12.5px var(--fb);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.menubtn:hover{background:#2a2b2f}
+.menubtn:focus-visible,.pn a:focus-visible,.mgrid a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.menubtn i{width:18px;height:2px;background:var(--y);position:relative;transition:background .2s}
+.menubtn i::before,.menubtn i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--y);transition:transform .25s}
+.menubtn i::before{top:-6px}.menubtn i::after{top:6px}
+.top.open .menubtn i{background:transparent}
+.top.open .menubtn i::before{transform:translateY(6px) rotate(45deg)}
+.top.open .menubtn i::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:900px){.logo span{display:none}.menubtn span{display:none}.menubtn{padding:12px 13px}.here .of{display:none}}
+@media (max-width:560px){.top .wrap{gap:10px}.here{padding-left:10px;font-size:12px}.pn a,.pn span{width:34px;height:34px}}

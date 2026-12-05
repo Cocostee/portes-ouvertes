@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UML & conception objet · Portes ouvertes CESI</title>
+  <meta name="description" content="UML : classes, séquences et programmation objet. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/uml.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/uml.js"></script>
+</head>
+<body data-page="uml" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">06</span>
+  <span class="kicker"><i></i>Démo 06 · Bac+2 · Conception</span>
+  <h1 class="t"><span>UML</span> : dessiner avant de coder</h1>
+  <p class="lead">Avant d'écrire une seule ligne, le concepteur dessine l'application avec <b>UML</b>, un langage visuel compris par toute l'équipe : <b>qui</b> fait quoi (cas d'utilisation), <b>avec quels objets</b> (classes) et <b>dans quel ordre</b> (séquence). Ensuite, les classes deviennent du code orienté objet.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Cas d'utilisation : qui fait quoi ?</h2>
+  <p class="muted intro">Le premier dessin, montré au client : les <b>acteurs</b> (bonshommes) et ce qu'ils peuvent faire avec l'application de la cave à vin. Cliquez sur un acteur.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="ucPlay">▶ Dessiner le diagramme</button>
+      <span class="sp"></span><span class="muted" style="font-size:12.5px">Filtrer :</span>
+      <div class="chips" id="ucF"><button type="button" class="btn btn-o btn-sm on" data-a="all">Tout</button><button type="button" class="btn btn-o btn-sm" data-a="client">🧑 Client</button><button type="button" class="btn btn-o btn-sm" data-a="admin">🧑‍💼 Admin</button><button type="button" class="btn btn-o btn-sm" data-a="banque">🏦 Banque</button></div>
+    </div>
+    <svg class="uml" id="uc" viewBox="0 0 1000 470" role="img" aria-label="Diagramme de cas d'utilisation"></svg>
+    <div class="caption" aria-live="polite"><b id="ucN">💡</b><span id="ucT">« include » = obligatoire (commander inclut toujours payer). « extend » = optionnel (laisser un avis, seulement si on le souhaite).</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Diagramme de classes → code</h2>
+  <p class="muted intro">Chaque boîte est une <b>classe</b> : un moule pour créer des objets. Cliquez sur une classe pour voir le code TypeScript qui lui correspond.</p>
+  <div class="clsgrid">
+    <div class="card">
+      <svg class="uml" id="cd" viewBox="0 0 1000 610" role="img" aria-label="Diagramme de classes de la cave à vin"></svg>
+      <div class="legend">
+        <span><svg width="46" height="14"><line x1="2" y1="7" x2="36" y2="7" stroke="#111" stroke-width="1.6"/><path d="M36,1 L46,7 L36,13 Z" fill="#fff" stroke="#111" stroke-width="1.4"/></svg><b>Héritage</b> : « est un »</span>
+        <span><svg width="46" height="14"><path d="M2,7 L10,2 L18,7 L10,12 Z" fill="#111"/><line x1="18" y1="7" x2="46" y2="7" stroke="#111" stroke-width="1.6"/></svg><b>Composition</b> : « est fait de »</span>
+        <span><svg width="46" height="14"><line x1="2" y1="7" x2="46" y2="7" stroke="#111" stroke-width="1.6"/></svg><b>Association</b> : « est lié à »</span>
+        <span class="mono" style="font-size:12px"><b style="color:var(--ko)">+</b> public · <b style="color:var(--ko)">−</b> privé · <b style="color:var(--ko)">#</b> protégé</span>
+      </div>
+    </div>
+    <div class="term"><div class="bar"><i></i><i></i><i></i><span id="codeF">Vin.ts</span><span class="sp"></span><span class="tag" style="background:#2f6fde;color:#fff">TypeScript</span></div><pre class="out" id="code"></pre></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Diagramme de séquence : dans quel ordre ?</h2>
+  <p class="muted intro">Que se passe-t-il quand un client appuie sur « Commander » ? Chaque colonne est un acteur ou un objet, chaque flèche un message, du haut vers le bas.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="sqOk">▶ Commande réussie</button>
+      <button type="button" class="btn btn-r btn-sm" id="sqKo">📦 Vin épuisé</button>
+      <span class="sp"></span><span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div>
+    </div>
+    <svg class="uml" id="sq" viewBox="0 0 1000 600" role="img" aria-label="Diagramme de séquence : passer commande"></svg>
+    <div class="caption" aria-live="polite"><b id="sqN">Prêt</b><span id="sqT">Lancez un scénario : les messages vont s'afficher un par un.</span></div>
+  </div>
+
+  <h2 class="s"><span>4.</span> Les 4 piliers de la programmation objet</h2>
+  <p class="muted intro">Ces classes deviennent du code objet. Choisissez un pilier puis lancez le code : il s'exécute vraiment dans votre navigateur.</p>
+  <div class="piliers">
+    <div>
+      <div class="ptabs" id="ptabs"></div>
+      <div class="note" id="pexpl"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <pre class="code" id="pcode"></pre>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="pbtns"></div>
+      <div class="term"><div class="bar"><i></i><i></i><i></i><span>console</span></div><div class="out" id="pout"><span class="m">// Le résultat s'affichera ici</span></div></div>
+    </div>
+  </div>
+
+  <h3 class="s" style="margin-top:40px">Et les design patterns ?</h3>
+  <p class="muted" style="margin:0">Des solutions toutes faites à des problèmes qui reviennent dans tous les projets. Trois exemples sur la cave à vin :</p>
+  <div class="pats">
+    <div class="card yt"><span style="font-size:26px">🧭</span><b>Strategy</b>Plusieurs façons de calculer la livraison (Colissimo, Chronopost, retrait) interchangeables sans toucher au panier.</div>
+    <div class="card yt"><span style="font-size:26px">📣</span><b>Observer</b>Quand le stock d'un vin change, l'appli mobile, le site et l'admin sont prévenus automatiquement.</div>
+    <div class="card yt"><span style="font-size:26px">🏭</span><b>Repository</b>Une classe dédiée parle à la base de données : le reste du code ne sait pas si c'est SQLite ou PostgreSQL.</div>
+  </div>
+</section>
+
+</body>
+</html>

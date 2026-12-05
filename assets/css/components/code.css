@@ -1,0 +1,7 @@
+/* ==========================================================================
+   Bloc de code
+   Code coloré (classes k / s / f / c / n / y) et ligne surlignée.
+   ========================================================================== */
+.code{background:#0d0f14;color:#d8dde6;font:12.5px/1.6 var(--fm);padding:14px 16px;overflow:auto;margin:0;white-space:pre;border:1px solid #000}
+.code .k{color:#ff7b72}.code .s{color:#a5d6ff}.code .f{color:#d2a8ff}.code .c{color:#6e7681}.code .n{color:#79c0ff}.code .y{color:#f2cc60}
+.code .hl{background:rgba(251,226,22,.16);box-shadow:inset 3px 0 0 var(--y);display:inline-block;width:100%}

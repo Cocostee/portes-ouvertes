@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Page : Démo 05 · Base de données
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+/* Merise */
+.mer{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px}
+@media (max-width:1100px){.mer{grid-template-columns:1fr}}
+svg.mcd{display:block;width:100%;height:auto;font-family:var(--fb)}
+.ent rect.b{fill:#fff;stroke:#111;stroke-width:1.8}
+.ent .hd{font:400 17px var(--fd);letter-spacing:.04em}
+.ent .at{font:12.5px var(--fm);fill:#222}
+.ent .pk{text-decoration:underline;font-weight:700}
+.ent .fk{fill:#5b4fa0;font-weight:700}
+.asso ellipse{fill:#fff;stroke:#111;stroke-width:1.8}
+.asso text{font:700 13px var(--fb)}
+.asso .at{font:11.5px var(--fm);fill:#555;font-weight:400}
+.lnk{stroke:#111;stroke-width:1.6;fill:none}
+.lnk.fk{stroke:#7d70b5;stroke-width:2;stroke-dasharray:6 4}
+.card-t{font:700 13px var(--fm);fill:#e0393e}
+.fade{animation:fd .6s ease-out}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.gone{opacity:.12;transition:opacity .6s}
+.rules{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.rule{border-left:5px solid var(--line2);padding:8px 12px;font-size:14px;color:var(--mut);transition:all .3s}
+.rule.on{border-color:var(--y);background:var(--y3);color:#000}
+.rule.done{border-color:var(--ok);color:#000}
+.rule b{display:block;font:400 17px var(--fd);text-transform:uppercase;letter-spacing:.03em}
+#mpd{max-height:420px;font-size:11.5px;display:none}
+/* SQL */
+.lab{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}
+@media (max-width:900px){.lab{grid-template-columns:1fr}}
+.schema{padding:10px;display:flex;flex-direction:column;gap:10px}
+.tb{border:1px solid var(--line);transition:box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+.tb .h{display:flex;justify-content:space-between;align-items:center;background:var(--k);color:var(--y);font:700 12.5px var(--fm);padding:6px 9px;cursor:pointer}
+.tb .h small{color:#aaa;font-weight:400}
+.tb ul{list-style:none;margin:0;padding:5px 9px;font:11.5px var(--fm)}
+.tb li{cursor:pointer;padding:1px 0}
+.tb li:hover{background:var(--y3)}
+.tb li .k{color:#c38f00}.tb li .f{color:#5b4fa0}
+.tb.scan{border-color:var(--y);box-shadow:0 0 0 3px var(--y)}
+.tb.scan::after{content:"";position:absolute;left:0;right:0;height:22px;background:linear-gradient(transparent,rgba(251,226,22,.55),transparent);animation:scan .9s linear infinite;top:-22px}
+@keyframes scan{to{top:100%}}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.presets button{all:unset;cursor:pointer;font:600 12.5px var(--fb);padding:6px 12px;border:1px solid var(--line2);border-radius:50px;background:#fff}
+.presets button:hover{border-color:var(--k)}
+@keyframes nudge{0%,100%{transform:none}30%{transform:scale(1.08)}60%{transform:scale(.97)}}
+#run.nudge{animation:nudge .5s 2}
+.presets button.on{background:var(--k);color:var(--y);border-color:var(--k)}
+.ed{display:flex;flex-direction:column;border:1px solid #000}
+.ed .bar{display:flex;align-items:center;gap:10px;background:#1a1d25;color:#8d94a3;padding:7px 10px;font:12px var(--fm)}
+.ed .bar .sp{flex:1}
+#sql{all:unset;display:block;box-sizing:border-box;width:100%;overflow:hidden;resize:none;background:#0d0f14;color:#f0f3f6;font:14px/1.6 var(--fm);padding:12px 14px;min-height:118px;white-space:pre-wrap;caret-color:var(--y)}
+.expl{font-size:14px;margin:10px 0 0;min-height:22px}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px;align-items:center}
+.pipe span{font:700 11.5px var(--fm);padding:5px 10px;border:1px dashed var(--line2);color:var(--mut2);transition:all .25s}
+.pipe span.has{border-style:solid;color:#000;border-color:var(--line2)}
+.pipe span.on{background:var(--y);border-color:var(--y);color:#000;transform:translateY(-2px)}
+.pipe span.done{background:var(--k);color:var(--y);border-color:var(--k)}
+.pipe i{color:var(--mut2);font-style:normal}
+.res{border:1px solid var(--line);margin-top:8px}
+.res .meta{display:flex;justify-content:space-between;padding:8px 12px;font-size:13px;border-bottom:1px solid var(--line);background:var(--soft)}
+.res .wrapT{max-height:360px;overflow:auto}
+.res table{border-collapse:collapse;width:100%;font:12.5px var(--fm)}
+.res th{position:sticky;top:0;background:var(--k);color:var(--y);text-align:left;padding:6px 10px;font-weight:600}
+.res td{padding:5px 10px;border-bottom:1px solid var(--line)}
+.res tr.in td{animation:rin .45s ease-out both}
+@keyframes rin{from{opacity:0;transform:translateX(-14px);background:var(--y)}to{opacity:1;transform:none;background:transparent}}
+.res .err{padding:14px;color:var(--ko);font:13px var(--fm)}
+.res .empty{padding:14px;color:var(--mut)}
+.null{color:var(--mut2);font-style:italic}

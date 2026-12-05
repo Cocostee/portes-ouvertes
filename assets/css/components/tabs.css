@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Onglets
+   Grands onglets à bandeau (.tabs > button.on).
+   ========================================================================== */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 26px}
+.tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:200px;flex:1;padding:13px 16px 12px;border:1px solid var(--line);border-top:6px solid var(--line);background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button.on{border-top-color:var(--y);box-shadow:0 6px 0 var(--lav)}
+.tabs button b{font:400 20px var(--fd);text-transform:uppercase;letter-spacing:.02em}
+.tabs button small{color:var(--mut);font-size:12.5px}
+.tabs button:focus-visible{outline:3px solid var(--info);outline-offset:2px}

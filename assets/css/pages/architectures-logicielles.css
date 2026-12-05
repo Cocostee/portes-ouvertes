@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Page : Démo 08 · Architectures
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px}
+@media (max-width:1050px){.stage{grid-template-columns:1fr}}
+.board .toolbar{padding:12px 14px;border-bottom:1px solid var(--line)}
+.board svg{padding:8px 6px 0}
+#steps{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:4px;counter-reset:s}
+#steps li{counter-increment:s;display:flex;gap:10px;padding:9px 10px;font-size:14px;cursor:pointer;border-left:4px solid transparent;transition:background .2s,border-color .2s}
+#steps li:hover{background:var(--soft)}
+#steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line2);font:700 11.5px var(--fb)}
+#steps li.cur{background:var(--y3);border-left-color:var(--y);font-weight:600}
+#steps li.cur::before{background:var(--k);color:var(--y);border-color:var(--k)}
+#steps li.done{color:var(--mut)}
+#steps li.done::before{content:"✓";background:var(--ok);color:#fff;border-color:var(--ok)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);padding:10px 14px;border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}

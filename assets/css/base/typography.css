@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Typographie
+   Titres de section (h2.s / h3.s), utilitaires de texte et rythme vertical.
+   ========================================================================== */
+.mono{font-family:var(--fm)}
+.muted{color:var(--mut)}
+h2.s{font:400 30px/1.2 var(--fd);text-transform:uppercase;letter-spacing:.015em;margin:0 0 6px}
+h2.s span{background:var(--y);padding:0 .2em}
+h3.s{font:400 19px/1.2 var(--fd);text-transform:uppercase;letter-spacing:.03em;margin:0 0 10px}
+
+/* Rythme vertical : de l'air entre les blocs */
+h2.s:not(:first-child){margin-top:64px}
+.wrap > h2.s{margin-top:88px}
+.wrap > h2.s:first-child{margin-top:14px}
+.wrap > h3.s{margin-top:44px}
+.wrap > h3.s:first-child{margin-top:0}
+@media (max-width:700px){.wrap > h2.s{margin-top:60px}}
+
+/* Paragraphe d'introduction sous un titre de section */
+.intro{margin:10px 0 22px}

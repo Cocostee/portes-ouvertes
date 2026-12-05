@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Boutons
+   Pilules : .btn + variante (-y jaune, -k noir, -o contour, -r rouge, -g vert) + taille (-sm).
+   ========================================================================== */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;cursor:pointer;font:700 13px var(--fb);text-transform:uppercase;letter-spacing:.04em;border-radius:50px;padding:11px 20px;text-decoration:none;transition:transform .12s,box-shadow .12s,background .15s,opacity .2s;white-space:nowrap;color:var(--k);background:#fff}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn-y{background:var(--y);border-color:var(--y);box-shadow:0 5px 0 var(--lav)}
+.btn-y:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 0 var(--lav)}
+.btn-y:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--lav)}
+.btn-k{background:var(--k);color:#fff}
+.btn-k:hover:not(:disabled){background:#2a2b2f}
+.btn-o{border-color:var(--line2)}
+.btn-o:hover:not(:disabled){border-color:var(--k)}
+.btn-o.on{background:var(--k);color:var(--y);border-color:var(--k)}
+.btn-r{background:var(--ko);color:#fff}
+.btn-g{background:var(--ok);color:#fff}
+.btn-sm{padding:7px 13px;font-size:11.5px}
+.btn:focus-visible,.nav a:focus-visible{outline:3px solid var(--info);outline-offset:2px}

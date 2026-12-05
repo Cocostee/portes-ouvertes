@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architectures logicielles · Portes ouvertes CESI</title>
+  <meta name="description" content="Architectures : front + API, microservices, client lourd. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/architectures-logicielles.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/architectures-logicielles.js"></script>
+</head>
+<body data-page="archi" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">08</span>
+  <span class="kicker"><i></i>Démo 08 · Bac+3 · Architectures</span>
+  <h1 class="t"><span>Comprendre</span> les architectures</h1>
+  <p class="lead">Une même commande de vin, trois façons de construire l'application. Lancez un scénario et suivez chaque requête : qui parle à qui, dans quel ordre, et pourquoi.</p>
+</div></section>
+
+<section class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Architectures"></nav>
+  <div class="stage">
+    <div class="card board">
+      <div class="toolbar" id="bar"></div>
+      <svg class="flow" id="dia" viewBox="0 0 1000 560" role="img" aria-label="Schéma d'architecture animé"></svg>
+      <div class="progress"><i id="prog"></i></div>
+      <div class="caption" aria-live="polite"><b id="capN">Prêt</b><span id="capT">Choisissez un scénario et cliquez sur ▶.</span></div>
+    </div>
+    <aside class="card">
+      <div class="hd">Étapes<span class="sp"></span><span class="muted" style="font:600 12px var(--fb);text-transform:none;letter-spacing:0">cliquez pour rejouer une étape</span></div>
+      <ol id="steps"></ol>
+      <div class="legend" id="legend"></div>
+    </aside>
+  </div>
+</section>
+
+</body>
+</html>

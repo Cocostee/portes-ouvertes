@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Conteneurs et grilles
+   Largeur maximale, marges latérales, grille 2 colonnes, défilement horizontal des grands schémas.
+   ========================================================================== */
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.section{padding:22px 0 34px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:960px){.grid2{grid-template-columns:1fr}}
+.hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:760px){.hscroll>svg{min-width:720px}.hscroll{background:linear-gradient(90deg,transparent 85%,rgba(0,0,0,.04))}}
+@media (max-width:700px){.wrap{padding-left:16px;padding-right:16px}}

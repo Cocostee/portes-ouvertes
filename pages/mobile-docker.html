@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile & Docker · Portes ouvertes CESI</title>
+  <meta name="description" content="Mobile & Docker : appli mobile, API Node.js et conteneurs. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/mobile-docker.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/mobile-docker.js"></script>
+</head>
+<body data-page="mobile" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">11</span>
+  <span class="kicker"><i></i>Démo 11 · Bac+3 · Mobile & Docker</span>
+  <h1 class="t"><span>Une appli mobile</span> de A à Z</h1>
+  <p class="lead">Une vraie appli de bibliothèque faite par des étudiants : app <b>Expo / React Native</b>, API <b>Node.js + Express</b> en <b>TypeScript</b>, base <b>SQLite</b> via <b>Drizzle</b>. Puis on voit comment <b>Docker</b> la fait tourner partout pareil.</p>
+</div></section>
+
+<section class="wrap">
+  <nav class="tabs" id="tabs">
+    <button type="button" class="on" data-p="app"><span class="tag" style="align-self:flex-start">Partie 1</span><b>📱 L'appli en action</b><small>Connexion, liste, ajout d'un livre : suivez chaque requête</small></button>
+    <button type="button" data-p="docker"><span class="tag" style="align-self:flex-start">Partie 2</span><b>🐳 Docker</b><small>Conteneurs contre machines virtuelles, et docker compose</small></button>
+  </nav>
+
+  <!-- ================= PARTIE 1 ================= -->
+  <div class="pane on" id="p-app">
+    <div class="caption" style="margin-bottom:18px"><b id="capN">Étape 1</b><span id="capT">Connectez-vous dans le téléphone (les champs sont déjà remplis).</span><span style="flex:1"></span><span style="color:#aaa;font-size:12px">Vitesse</span><div class="speed" data-speed style="border-color:#444"></div><button type="button" class="btn btn-y btn-sm" id="resetApp">↺ Recommencer</button></div>
+    <div id="mstage">
+      <div class="phone"><div class="screen" id="screen"></div></div>
+      <div class="srv">
+        <h3 class="s" style="margin:0">Le serveur</h3>
+        <div class="layer" id="L-api" style="--c:#FBE216"><span class="st">:3000</span><b>⚡ API Node.js · Express</b><small>TypeScript · routes /auth et /books</small></div>
+        <div class="layer" id="L-guard" style="--c:#AFA5D1"><span class="st">JWT</span><b>🔐 Vérification du jeton</b><small>middleware → 401 si absent</small></div>
+        <div class="layer" id="L-svc" style="--c:#526E7A"><b>🧠 Service métier</b><small>AuthService · BookService</small></div>
+        <div class="layer" id="L-orm" style="--c:#2f6fde"><b>🧩 Drizzle ORM</b><small>TypeScript → SQL</small></div>
+        <div class="layer" id="L-db" style="--c:#17914f"><span class="st" id="dbRows">2 livres</span><b>🗄️ SQLite</b><small>fichier sqlite.db</small></div>
+        <div><div class="muted" style="font-size:12px;margin:2px 0 4px">Jeton stocké dans SecureStore</div><div class="tokbox" id="tok">aucun : pas connecté</div></div>
+      </div>
+      <div id="codeCol">
+        <div class="term" style="border:0"><div id="codeTabs"></div><pre class="code" id="code" style="border:0"></pre></div>
+        <div class="note info" style="margin-top:12px;font-size:13px" id="codeNote">Le code affiché est celui qui s'exécute à l'étape en cours (extrait simplifié du vrai projet).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PARTIE 2 ================= -->
+  <div class="pane" id="p-docker">
+    <div class="grid2" style="margin-bottom:22px">
+      <div><h2 class="s"><span>Conteneur</span> ou machine virtuelle ?</h2><p class="muted" style="margin:6px 0 0">Lancez 3 applis (API, base, front) des deux façons. Une VM embarque un système d'exploitation complet ; un conteneur partage le noyau de la machine. Chiffres indicatifs.</p></div>
+      <div style="display:flex;gap:10px;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn btn-y" id="race">▶ Lancer les 3 applis</button><button type="button" class="btn btn-o" id="raceReset">↺</button></div>
+    </div>
+    <div class="race">
+      <div><h3 class="s">🖥️ Machines virtuelles</h3>
+        <div class="host" id="hostVM"><div class="lyr hw">Matériel · 16 Go RAM</div><div class="lyr os">OS hôte + hyperviseur</div><div class="slots" id="vms"></div></div>
+        <div class="meter"><div>Démarrage<br><b id="tVM">0,0 s</b></div><div style="flex:1">RAM utilisée <span id="rVM">0 Go</span><div class="ram"><i id="rbVM" style="background:var(--ko)"></i></div></div></div></div>
+      <div><h3 class="s">🐳 Conteneurs Docker</h3>
+        <div class="host" id="hostCT"><div class="lyr hw">Matériel · 16 Go RAM</div><div class="lyr os">OS hôte (noyau Linux partagé)</div><div class="lyr eng">Docker Engine</div><div class="slots" id="cts"></div></div>
+        <div class="meter"><div>Démarrage<br><b id="tCT">0,0 s</b></div><div style="flex:1">RAM utilisée <span id="rCT">0 Go</span><div class="ram"><i id="rbCT" style="background:var(--ok)"></i></div></div></div></div>
+    </div>
+
+    <h2 class="s"><span>docker compose up</span></h2>
+    <p class="muted" style="margin:6px 0 14px">Le vrai fichier du projet Symfony : deux conteneurs (PHP et Nginx) décrits dans un seul fichier, lancés en une commande.</p>
+    <div class="grid2">
+      <pre class="code" id="compose"></pre>
+      <div class="term" style="min-height:330px"><div class="bar"><i></i><i></i><i></i><span>~/projet-symfony</span><span class="sp"></span><button type="button" class="btn btn-y btn-sm" id="up">▶ docker compose up</button></div><div class="out" id="tout"><span class="m">Cliquez sur ▶ pour lancer.</span></div></div>
+    </div>
+
+    <h2 class="s"><span>Image</span>, conteneur, Dockerfile</h2>
+    <div class="anal" style="margin-top:12px">
+      <div class="card yt"><div class="big">📄</div><h3 class="s" style="margin:6px 0">Dockerfile</h3><p class="muted" style="margin:0">La <b>recette</b> : partir de PHP 8.3, installer les extensions, copier le code.</p></div>
+      <div class="card yt"><div class="big">📦</div><h3 class="s" style="margin:6px 0">Image</h3><p class="muted" style="margin:0">Le <b>plat surgelé</b> : la recette cuisinée une fois, figée, partageable (Docker Hub, GHCR).</p></div>
+      <div class="card yt"><div class="big">🍽️</div><h3 class="s" style="margin:6px 0">Conteneur</h3><p class="muted" style="margin:0">L'<b>assiette servie</b> : une image qui tourne. On peut en lancer 10 à partir de la même image.</p></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

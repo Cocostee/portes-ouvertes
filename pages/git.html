@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git · Portes ouvertes CESI</title>
+  <meta name="description" content="Git : commits, branches et travail en équipe. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/git.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/git.js"></script>
+</head>
+<body data-page="git" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">02</span>
+  <span class="kicker"><i></i>Démo 02 · Bac+1 · Outils du développeur</span>
+  <h1 class="t"><span>Git</span> : la machine à remonter le temps du code</h1>
+  <p class="lead">Tous les développeurs du monde utilisent <b>Git</b>. Il garde l'historique de chaque modification, permet de revenir en arrière et de travailler à plusieurs sur le même code sans tout casser. Ici vous tapez de <b>vraies commandes</b> et vous voyez ce qu'elles font.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Pourquoi Git ?</h2>
+  <p class="muted intro">Vous avez déjà eu un dossier comme celui de gauche ? Git remplace ce bazar par un historique propre.</p>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="whyPlay">▶ Comparer</button><span class="sp"></span></div>
+    <div class="why">
+      <div><h4>😱 Sans Git</h4><div class="fl" id="flA"></div></div>
+      <div><h4>😎 Avec Git</h4><div class="tl" id="flB"></div></div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="whyN">🤔</b><span id="whyT">Lancez la comparaison.</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> À vous : votre premier dépôt</h2>
+  <p class="muted intro">Un vrai terminal (simulé). Suivez les missions : tapez les commandes, ou cliquez sur les raccourcis en bas du terminal. Regardez les fichiers passer d'une zone à l'autre, et l'historique se dessiner.</p>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="simAuto">▶ Tout faire automatiquement</button><button type="button" class="btn btn-o btn-sm" id="simReset">↺ Recommencer</button><span class="sp"></span><span class="chip k" id="simScore">0 / 10 missions</span></div>
+    <div class="sim">
+      <div class="term">
+        <div class="out" id="out" aria-live="polite"></div>
+        <div class="quick" id="quick"></div>
+        <label class="in"><b>marc@cave:~/site$</b><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="tapez une commande, ex : git init" aria-label="Commande"></label>
+      </div>
+      <div class="right">
+        <div class="zones">
+          <div class="zone wk" id="zWk"><h5>📁 Dossier de travail<small>vos fichiers</small></h5></div>
+          <div class="zone st" id="zSt"><h5>📦 Zone de préparation<small>git add</small></h5></div>
+          <div class="zone rp" id="zRp"><h5>🗃️ Dépôt<small>git commit</small></h5></div>
+        </div>
+        <div class="graph"><h5>Historique (le graphe des commits)</h5><svg class="gg" id="gg" height="120"></svg></div>
+        <div class="miss" id="miss"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Travailler à plusieurs avec GitHub</h2>
+  <p class="muted intro">Léa et Tom codent le site de la cave chacun sur leur ordinateur. Le code commun vit sur <b>GitHub</b> (un serveur qui héberge les dépôts). On <b>pousse</b> (push) son travail et on <b>récupère</b> (pull) celui des autres.</p>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="tmNext">▶ Étape suivante</button><button type="button" class="btn btn-o btn-sm" id="tmReset">↺ Recommencer</button><span class="sp"></span><span class="chip" id="tmStep">Étape 0 / 6</span></div>
+    <div class="team">
+      <div class="pc" id="pL"><h4><span>👩‍💻</span>Léa</h4><small class="muted">son ordinateur</small><div class="chain" id="cL"></div><div class="cmds" id="kL"></div></div>
+      <div class="pc gh" id="pG"><h4><span>🐙</span>GitHub</h4><small>le dépôt partagé</small><div class="chain" id="cG"></div><div class="cmds" id="kG"></div></div>
+      <div class="pc" id="pT"><h4><span>🧑‍💻</span>Tom</h4><small class="muted">son ordinateur</small><div class="chain" id="cT"></div><div class="cmds" id="kT"></div></div>
+    </div>
+    <div class="conf" id="conf">
+      <div class="muted" style="font-size:13.5px;margin-bottom:8px">📄 <b>index.html</b> chez Tom, après le pull. Git ne sait pas choisir : c'est à Tom de décider.</div>
+      <pre class="code" id="confCode"></pre>
+      <div class="row"><button type="button" class="btn btn-o btn-sm" data-r="l">Garder la version de Léa</button><button type="button" class="btn btn-o btn-sm" data-r="t">Garder la mienne</button><button type="button" class="btn btn-y btn-sm" data-r="b">Combiner les deux</button></div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="tmN">👥</b><span id="tmT">Cliquez sur « Étape suivante » pour suivre une journée de travail en équipe.</span></div>
+  </div>
+
+  <h2 class="s"><span>4.</span> L'antisèche</h2>
+  <p class="muted intro">Les commandes à connaître pour démarrer. Avec ça, vous pouvez travailler sur un vrai projet.</p>
+  <div class="cheat" id="cheat"></div>
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Chaque <span class="mono">git push</span> sur GitHub peut déclencher automatiquement les tests et la mise en ligne : c'est la <a href="cicd.html">démo CI/CD</a>.</div>
+</section>
+
+</body>
+</html>

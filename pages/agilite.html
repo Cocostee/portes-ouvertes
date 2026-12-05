@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agilité · Portes ouvertes CESI</title>
+  <meta name="description" content="Agilité : scrum, Kanban et sprint simulé. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/agilite.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/agilite.js"></script>
+</head>
+<body data-page="agile" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">07</span>
+  <span class="kicker"><i></i>Démo 07 · Bac+2 · Gestion de projet</span>
+  <h1 class="t"><span>Agilité</span> : livrer petit, livrer souvent</h1>
+  <p class="lead">Plutôt que de tout prévoir pendant des mois puis tout livrer d'un coup, une équipe agile avance par <b>sprints</b> de deux semaines : à la fin de chacun, le client voit une version qui marche et peut changer d'avis. La méthode la plus utilisée s'appelle <b>Scrum</b>.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Le cycle Scrum</h2>
+  <p class="muted intro">Un sprint, c'est toujours le même rituel. Lancez-le pour suivre chaque étape.</p>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="scPlay">▶ Lancer un sprint</button><span class="sp"></span><span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div></div>
+    <svg class="sc" id="sc" viewBox="0 0 1000 350" role="img" aria-label="Cycle Scrum"></svg>
+    <div class="caption" aria-live="polite"><b id="scN">Prêt</b><span id="scT">Tout commence avec le backlog : la liste priorisée de tout ce que le client veut.</span></div>
+  </div>
+  <div class="roles">
+    <div class="card yt"><span style="font-size:26px">🎯</span><b>Product Owner</b>Porte la voix du client. Il décide de ce qui est le plus important et range le backlog dans l'ordre.</div>
+    <div class="card yt"><span style="font-size:26px">🧭</span><b>Scrum Master</b>Le facilitateur : il anime les réunions et retire ce qui bloque l'équipe. Ce n'est pas un chef.</div>
+    <div class="card yt"><span style="font-size:26px">👩‍💻</span><b>Développeurs</b>3 à 9 personnes qui s'organisent elles-mêmes pour transformer les besoins en logiciel qui marche.</div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Vivez un sprint</h2>
+  <p class="muted intro">Le tableau Kanban de l'équipe pour le sprint n°7 de l'appli cave à vin. Faites avancer les jours, ou glissez vous-même les cartes (3 tâches en cours maximum : c'est la <b>limite WIP</b>).</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="next">☀️ Jour suivant</button>
+      <button type="button" class="btn btn-k btn-sm" id="all">⏩ Tout le sprint</button>
+      <button type="button" class="btn btn-o btn-sm" id="reset">↺ Recommencer</button>
+      <span class="sp"></span><span class="chip k" id="dayC">Jour 0 / 10</span>
+    </div>
+    <div class="kb" id="kb"></div>
+    <div class="caption" aria-live="polite"><b id="kbN">💡</b><span id="kbT">Chaque carte est une « user story » : un besoin écrit du point de vue de l'utilisateur. Le chiffre, ce sont des points d'effort.</span></div>
+  </div>
+  <div class="below">
+    <div class="card"><div class="hd">📉 Burndown chart<span class="sp"></span><span class="muted" style="font:500 12px var(--fb);text-transform:none">points restants par jour</span></div>
+      <svg class="sc bd" id="bd" viewBox="0 0 520 280" role="img" aria-label="Burndown chart"></svg></div>
+    <div class="card"><div class="hd">🗣️ Daily meeting<span class="sp"></span><span class="muted" style="font:500 12px var(--fb);text-transform:none">15 min debout, chaque matin</span></div>
+      <div class="stand" id="stand"><div class="muted" style="font-size:13.5px">Cliquez sur « Jour suivant » : chaque matin, chacun dit ce qu'il a fait hier, ce qu'il fait aujourd'hui et ce qui le bloque.</div></div></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Cycle en cascade ou agile ?</h2>
+  <p class="muted intro">Le même projet de 6 mois, mené de deux façons. Au 2ᵉ mois, le client change d'avis…</p>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="cmpPlay">▶ Comparer les deux approches</button><span class="sp"></span></div>
+    <div class="cmp" id="cmp"></div>
+    <div class="caption" aria-live="polite"><b id="cmpN">⏱</b><span id="cmpT">En cascade, chaque phase attend la fin de la précédente. En agile, on refait tout le cycle en petit, toutes les deux semaines.</span></div>
+  </div>
+</section>
+
+</body>
+</html>

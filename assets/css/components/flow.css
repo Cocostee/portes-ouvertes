@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Schémas animés (moteur PO.Flow)
+   Zones, liaisons, nœuds et paquets des schémas SVG.
+   ========================================================================== */
+svg.flow{display:block;width:100%;height:auto;font-family:var(--fb)}
+.fz rect{fill:none;stroke:#cfcfcf;stroke-width:1.6;stroke-dasharray:7 6}
+.fz .lbl rect{fill:var(--k);stroke:none}
+.fz .lbl text{fill:var(--y);font:700 11px var(--fb);letter-spacing:.07em;text-transform:uppercase}
+.fe{fill:none;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 6}
+.fe.live{stroke-dasharray:none;stroke-width:3}
+.fn rect.box{fill:#fff;stroke:#111;stroke-width:1.6;transition:stroke .2s}
+.fn rect.band{transition:height .25s}
+.fn .t{fill:#111;font-weight:700;font-size:14.5px}
+.fn .s{fill:#6a6f78;font:11px var(--fm)}
+.fn .i{font-size:22px}
+.fn.hit rect.box{animation:fhit .8s ease-out}
+@keyframes fhit{0%{stroke-width:6;stroke:var(--c)}100%{stroke-width:1.6}}
+.fn.dim{opacity:.35}
+.fn.down rect.box{stroke:var(--ko);stroke-dasharray:6 4;fill:#fff5f5}
+.fn.down .t{fill:var(--ko)}
+.fpk .lab{font:700 11.5px var(--fm);fill:#fff}

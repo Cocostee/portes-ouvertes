@@ -1,86 +1,44 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portes ouvertes CESI Rouen · Démos</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/po.css">
-<script src="assets/js/po.js"></script>
-<style>
-.home-hero{position:relative;padding:56px 0 40px;overflow:hidden;border-bottom:1px solid var(--line)}
-.home-hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
-@media (max-width:980px){.home-hero .wrap{grid-template-columns:1fr}}
-.home-hero h1{font:400 clamp(44px,7vw,92px)/1.12 var(--fd);text-transform:uppercase;margin:0}
-.home-hero h1 span{background:var(--y);padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.home-hero .lead{font-size:19px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-/* mini-schéma animé du hero */
-.live{position:relative;background:#fff;border:1px solid var(--line);box-shadow:12px 12px 0 var(--y)}
-.live .hd{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font:700 12px var(--fb);text-transform:uppercase;letter-spacing:.06em}
-.live .hd i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:blink 1.4s infinite}
-.ticker{overflow:hidden;border-top:1px solid var(--line);background:var(--k);color:var(--y)}
-.ticker div{display:flex;gap:34px;width:max-content;padding:11px 0;font:400 17px var(--fd);text-transform:uppercase;letter-spacing:.05em;animation:tick 38s linear infinite}
-.ticker span::after{content:"✦";margin-left:34px;color:#fff}
-@keyframes tick{to{transform:translateX(-50%)}}
-/* cartes démos */
-.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media (max-width:1050px){.demos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:680px){.demos{grid-template-columns:1fr}}
-.demo{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid var(--line);position:relative;transition:transform .25s,box-shadow .25s;overflow:hidden;min-height:290px}
-.demo:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--k)}
-.demo:focus-visible{outline:3px solid var(--info);outline-offset:3px}
-.demo .vis{height:120px;background:var(--soft);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.demo .num{position:absolute;right:14px;top:6px;font:400 64px/1 var(--fd);color:transparent;-webkit-text-stroke:1.5px #c9c9c9}
-.demo .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.demo b{font:400 24px/1.1 var(--fd);text-transform:uppercase;letter-spacing:.015em}
-.demo p{margin:0;color:var(--mut);font-size:14px;flex:1}
-.demo .go{align-self:flex-start;font:700 12px var(--fb);text-transform:uppercase;letter-spacing:.05em;background:var(--y);padding:7px 14px;border-radius:50px;box-shadow:0 4px 0 var(--lav);transition:transform .2s}
-.demo:hover .go{transform:translateX(4px)}
-/* petites illustrations animées des cartes (CSS pur) */
-.v-flow i{position:absolute;top:56px;width:54px;height:30px;background:#fff;border:1.5px solid #111}
-.v-flow i:nth-child(1){left:8%}.v-flow i:nth-child(2){left:42%}.v-flow i:nth-child(3){left:76%}
-.v-flow s{position:absolute;top:66px;width:11px;height:11px;border-radius:50%;background:var(--k);box-shadow:0 0 0 4px var(--y);animation:fl 2.6s ease-in-out infinite}
-.v-flow s:nth-of-type(2){animation-delay:1.3s;background:var(--ok)}
-@keyframes fl{0%{left:14%;opacity:0}10%{opacity:1}50%{left:50%}90%{opacity:1}100%{left:84%;opacity:0}}
-.v-pipe{display:flex;align-items:center;justify-content:center;gap:6px;padding-top:44px}
-.v-pipe i{width:26px;height:26px;border-radius:50%;background:#ddd;border:2px solid #fff;box-shadow:0 0 0 1.5px #bbb;animation:pp 4.2s infinite}
-.v-pipe em{width:16px;height:2px;background:#ccc}
-@keyframes pp{0%,5%{background:#ddd}12%,100%{background:var(--ok)}}
-.v-phone{display:flex;justify-content:center;align-items:flex-end;height:100%}
-.v-phone i{width:58px;height:100px;border:3px solid #111;border-bottom:0;border-radius:14px 14px 0 0;background:#fff;position:relative;top:10px}
-.v-phone i::before,.v-phone i::after{content:"";position:absolute;left:8px;right:8px;height:9px;background:var(--y);top:22px;animation:ph 2.4s infinite}
-.v-phone i::after{top:38px;background:var(--lav);animation-delay:.3s}
-@keyframes ph{0%,30%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.v-srv{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-top:18px;gap:4px;height:100%}
-.v-srv i{width:120px;height:14px;background:#111;animation:sv 3.4s infinite both}
-.v-srv i:nth-child(2){animation-delay:.3s;background:#444}.v-srv i:nth-child(3){animation-delay:.6s;background:var(--lav)}.v-srv i:nth-child(4){animation-delay:.9s;background:var(--y)}.v-srv i:nth-child(5){animation-delay:1.2s;background:var(--ok)}
-@keyframes sv{0%{opacity:0;transform:translateY(-14px)}15%,85%{opacity:1;transform:none}100%{opacity:0}}
-.v-cart{display:flex;align-items:center;justify-content:center;gap:16px;height:100%;font-size:38px}
-.v-cart span{animation:bob 1.8s ease-in-out infinite}.v-cart span:nth-child(2){animation-delay:.3s}.v-cart span:nth-child(3){animation-delay:.6s}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.v-map{background:repeating-linear-gradient(30deg,#ececec 0 2px,transparent 2px 26px),repeating-linear-gradient(-60deg,#ececec 0 2px,transparent 2px 34px),#f7f7f4}
-.v-map i{position:absolute;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ko);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);animation:pin 2.2s ease-in-out infinite}
-.v-map i:nth-child(1){left:22%;top:40px}.v-map i:nth-child(2){left:52%;top:24px;background:var(--y);animation-delay:.4s}.v-map i:nth-child(3){left:72%;top:58px;background:var(--ok);animation-delay:.8s}
-@keyframes pin{50%{transform:rotate(-45deg) translate(3px,-3px)}}
-/* parcours */
-.path{display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:p;margin-top:10px}
-@media (max-width:900px){.path{grid-template-columns:1fr 1fr}}
-.path a{counter-increment:p;text-decoration:none;padding:14px 14px 14px 0;border-top:4px solid var(--k);position:relative;font-weight:600;font-size:14px}
-.path a::before{content:"0" counter(p);display:block;font:400 30px var(--fd);color:var(--y);-webkit-text-stroke:1.2px var(--k)}
-.path a:hover{border-top-color:var(--y)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portes ouvertes CESI Rouen · Démos</title>
+  <meta name="description" content="Démos interactives pour découvrir les métiers du développement informatique au CESI Rouen, du Bac+1 au Bac+5.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="assets/js/core/po.js"></script>
+  <script defer src="assets/js/core/enhance.js"></script>
+  <script defer src="assets/js/data/pages.js"></script>
+  <script defer src="assets/js/components/header.js"></script>
+  <script defer src="assets/js/components/mega-menu.js"></script>
+  <script defer src="assets/js/components/footer.js"></script>
+  <script defer src="assets/js/components/speed-control.js"></script>
+  <script defer src="assets/js/components/terminal.js"></script>
+  <script defer src="assets/js/components/flow.js"></script>
+  <script defer src="assets/js/components/packets.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/pages/home.js"></script>
 </head>
-<body data-page="accueil">
+<body data-page="accueil" data-root=".">
 
 <section class="home-hero">
   <div class="wrap">
     <div>
       <span class="kicker"><i></i>Journée portes ouvertes · Rouen</span>
       <h1>Le dev, <span>en vrai</span>, en direct.</h1>
-      <p class="lead">Six démos interactives pour comprendre comment on conçoit, teste, sécurise et met en ligne une application. Cliquez, cassez, relancez : c'est fait pour.</p>
-      <div class="cta"><a class="btn btn-y" href="architectures_logicielles.html">▶ Commencer la visite</a><a class="btn btn-o" href="cicd.html">Voir la pipeline CI/CD</a></div>
+      <p class="lead">Quatorze démos interactives pour comprendre comment on analyse le besoin, conçoit, code, organise, sécurise et met en ligne une application. Cliquez, cassez, relancez : c'est fait pour.</p>
+      <div class="cta"><a class="btn btn-y" href="pages/architectures-logicielles.html">▶ Commencer la visite</a><a class="btn btn-o" href="pages/cicd.html">Voir la pipeline CI/CD</a></div>
     </div>
     <div class="live" aria-label="Animation : une requête traverse l'application">
       <div class="hd"><i></i>En direct : une requête traverse l'appli<span style="flex:1"></span><span class="muted mono" id="liveMs">0 ms</span></div>
@@ -92,60 +50,62 @@
 
 <section class="section">
   <div class="wrap">
-    <h2 class="s" style="margin:12px 0 18px">Les <span>démos</span></h2>
+    <h2 class="s" style="margin:12px 0 4px">Les <span>démos</span></h2>
+    <p class="muted" style="margin:0 0 18px">Rangées de la plus accessible (Bac+1) à la plus avancée (Bac+5) : commencez en haut, montez en niveau.</p>
     <div class="demos">
-      <a class="demo reveal" href="architectures_logicielles.html"><div class="vis v-flow"><i></i><i></i><i></i><s></s><s></s></div><span class="num">01</span>
-        <div class="bd"><span class="chips"><span class="tag">Bac+2</span><span class="tag">Bac+5</span></span><b>Architectures logicielles</b><p>Front + API, microservices, application lourde : suivez une commande à travers chaque architecture.</p><span class="go">Ouvrir →</span></div></a>
-      <a class="demo reveal" href="simulateur_commande_vin.html"><div class="vis v-cart"><span>🍷</span><span>⚙️</span><span>📦</span></div><span class="num">02</span>
-        <div class="bd"><span class="chips"><span class="tag">Interactif</span></span><b>Simulateur de commande</b><p>Vous êtes le client puis le fournisseur : chaque clic part vers l'API, en direct.</p><span class="go">Ouvrir →</span></div></a>
-      <a class="demo reveal" href="mobile_docker.html"><div class="vis v-phone"><i></i></div><span class="num">03</span>
-        <div class="bd"><span class="chips"><span class="tag">Expo</span><span class="tag">Node.js</span><span class="tag">Docker</span></span><b>Mobile &amp; Docker</b><p>Une vraie appli mobile et son API, puis la différence entre machines virtuelles et conteneurs.</p><span class="go">Ouvrir →</span></div></a>
-      <a class="demo reveal" href="cicd.html"><div class="vis v-pipe"><i></i><em></em><i style="animation-delay:.5s"></i><em></em><i style="animation-delay:1s"></i><em></em><i style="animation-delay:1.5s"></i><em></em><i style="animation-delay:2s"></i><em></em><i style="animation-delay:2.5s"></i></div><span class="num">04</span>
-        <div class="bd"><span class="chips"><span class="tag">DevSecOps</span></span><b>Pipeline CI/CD</b><p>Tests, SonarQube, Trivy, image Docker, déploiement… Lancez la pipeline et provoquez des erreurs.</p><span class="go">Ouvrir →</span></div></a>
-      <a class="demo reveal" href="mise_en_ligne.html"><div class="vis v-srv"><i></i><i></i><i></i><i></i><i></i></div><span class="num">05</span>
-        <div class="bd"><span class="chips"><span class="tag">Serveur</span><span class="tag">HTTPS</span></span><b>Mettre un site en ligne</b><p>Du VPS au cadenas HTTPS, commande par commande, puis le trajet d'une requête sur Internet.</p><span class="go">Ouvrir →</span></div></a>
-      <a class="demo reveal" href="plan_campus.html"><div class="vis v-map"><i></i><i></i><i></i></div><span class="num">06</span>
+      <a class="demo reveal" href="pages/bases-du-web.html"><div class="vis v-web"><i>&lt;html&gt;</i><i>{ css }</i><i>js()</i></div><span class="num">01</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+1</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></span><b>Bases du web</b><p>Une page construite couche par couche, puis un vrai mini éditeur avec 4 défis à relever.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/git.html"><div class="vis v-git"><svg viewBox="0 0 200 80" aria-hidden="true"><path d="M20,50 L180,50" stroke="#111" stroke-width="4"/><path d="M60,50 C80,50 80,22 100,22 L130,22 C150,22 150,50 170,50" fill="none" stroke="#7c5cff" stroke-width="4"/><circle cx="20" cy="50" r="8"/><circle cx="60" cy="50" r="8"/><circle cx="100" cy="22" r="8" class="b"/><circle cx="130" cy="22" r="8" class="b"/><circle cx="170" cy="50" r="9" class="m"/></svg></div><span class="num">02</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+1</span><span class="tag">Git</span><span class="tag">GitHub</span></span><b>Git et GitHub</b><p>Tapez vos premières commandes dans un terminal, créez une branche, puis réglez un conflit avec un coéquipier.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/cahier-des-charges.html"><div class="vis v-cdc"><span><i></i><i></i><i></i><i></i></span></div><span class="num">03</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+1</span><span class="tag">Analyse</span><span class="tag">Recette</span></span><b>Cahier des charges</b><p>Écoutez le client, écrivez les user stories, priorisez, maquettez… puis faites la recette de l'appli.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/simulateur-commande.html"><div class="vis v-cart"><span>🍷</span><span>⚙️</span><span>📦</span></div><span class="num">04</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+2</span><span class="tag">Interactif</span></span><b>Simulateur de commande</b><p>Vous êtes le client puis le fournisseur : chaque clic part vers l'API, en direct.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/base-de-donnees.html"><div class="vis v-db"><i></i><i></i><i></i><i></i></div><span class="num">05</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+2</span><span class="tag">Merise</span><span class="tag">SQL</span></span><b>Base de données</b><p>Du MCD aux tables avec Merise, puis vos propres requêtes SELECT sur la base de la cave à vin.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/uml.html"><div class="vis v-uml"><i></i><i></i><i></i></div><span class="num">06</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+2</span><span class="tag">UML</span><span class="tag">POO</span></span><b>UML &amp; conception objet</b><p>Cas d'utilisation, diagramme de classes transformé en code, séquence animée et les 4 piliers de l'objet.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/agilite.html"><div class="vis v-agile"><b></b><b></b><b></b><i></i><i></i><i></i></div><span class="num">07</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+2</span><span class="tag">Scrum</span><span class="tag">Kanban</span></span><b>Agilité</b><p>Le cycle Scrum, un sprint à vivre jour par jour sur le tableau Kanban, et cascade contre agile.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/architectures-logicielles.html"><div class="vis v-flow"><i></i><i></i><i></i><s></s><s></s></div><span class="num">08</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+3</span><span class="tag">Front + API</span><span class="tag">Microservices</span></span><b>Architectures logicielles</b><p>Front + API, microservices, application lourde : suivez une commande à travers chaque architecture.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/securite.html"><div class="vis v-sec"><span>🔓</span></div><span class="num">09</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+3</span><span class="tag">OWASP</span><span class="tag">Interactif</span></span><b>Sécurité des applications</b><p>Piratez une fausse appli par injection SQL et XSS, puis découvrez comment le code la protège.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/mise-en-ligne.html"><div class="vis v-srv"><i></i><i></i><i></i><i></i><i></i></div><span class="num">10</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+3</span><span class="tag">Serveur</span><span class="tag">HTTPS</span></span><b>Mettre un site en ligne</b><p>Du VPS au cadenas HTTPS, commande par commande, puis le trajet d'une requête sur Internet.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/mobile-docker.html"><div class="vis v-phone"><i></i></div><span class="num">11</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+3</span><span class="tag">Expo</span><span class="tag">Node.js</span><span class="tag">Docker</span></span><b>Mobile &amp; Docker</b><p>Une vraie appli mobile et son API, puis la différence entre machines virtuelles et conteneurs.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/cloud.html"><div class="vis v-cloud"><i></i><i></i><i></i></div><span class="num">12</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+4</span><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">GCP</span><span class="tag">OVHcloud</span></span><b>Le cloud</b><p>IaaS, PaaS, SaaS, les géants du marché, et une appli qui survit à l'incendie d'un datacenter.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/cicd.html"><div class="vis v-pipe"><i></i><em></em><i style="animation-delay:.5s"></i><em></em><i style="animation-delay:1s"></i><em></em><i style="animation-delay:1.5s"></i><em></em><i style="animation-delay:2s"></i><em></em><i style="animation-delay:2.5s"></i></div><span class="num">13</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+4</span><span class="tag">DevSecOps</span></span><b>Pipeline CI/CD</b><p>Tests, SonarQube, Trivy, image Docker, déploiement… Lancez la pipeline et provoquez des erreurs.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/kubernetes.html"><div class="vis v-k8s"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="num">14</span>
+        <div class="bd"><span class="chips"><span class="tag lv">Bac+5</span><span class="tag">Kubernetes</span><span class="tag">DevOps</span></span><b>Kubernetes</b><p>Un cluster en direct : déployez, supprimez des pods, faites tomber une machine… il se répare tout seul.</p><span class="go">Ouvrir →</span></div></a>
+      <a class="demo reveal" href="pages/plan-campus.html"><div class="vis v-map"><i></i><i></i><i></i></div><span class="num">15</span>
         <div class="bd"><span class="chips"><span class="tag">Pratique</span></span><b>Plan du campus</b><p>Le CESI vu du dessus : cafétéria, food truck, resto U, Leclerc… et le parking (limité !).</p><span class="go">Ouvrir →</span></div></a>
     </div>
 
     <h2 class="s" style="margin:44px 0 4px">Parcours <span>conseillé</span></h2>
     <p class="muted" style="margin:0 0 6px">De la conception à la mise en production, dans l'ordre où un projet se construit.</p>
     <nav class="path" aria-label="Parcours conseillé">
-      <a href="architectures_logicielles.html">Concevoir l'architecture</a>
-      <a href="simulateur_commande_vin.html">Faire dialoguer front et API</a>
-      <a href="mobile_docker.html">Passer au mobile et conteneuriser</a>
-      <a href="cicd.html">Automatiser tests et sécurité</a>
-      <a href="mise_en_ligne.html">Mettre en ligne</a>
-      <a href="plan_campus.html">Aller manger 🍔</a>
+      <a href="pages/cahier-des-charges.html">Comprendre le besoin</a>
+      <a href="pages/agilite.html">S'organiser en sprints</a>
+      <a href="pages/uml.html">Modéliser avec UML</a>
+      <a href="pages/architectures-logicielles.html">Concevoir l'architecture</a>
+      <a href="pages/bases-du-web.html">Coder la page web</a>
+      <a href="pages/git.html">Versionner avec Git</a>
+      <a href="pages/base-de-donnees.html">Concevoir et interroger la base</a>
+      <a href="pages/simulateur-commande.html">Faire dialoguer front et API</a>
+      <a href="pages/mobile-docker.html">Passer au mobile et conteneuriser</a>
+      <a href="pages/securite.html">Sécuriser le code</a>
+      <a href="pages/cicd.html">Automatiser tests et sécurité</a>
+      <a href="pages/mise-en-ligne.html">Mettre en ligne</a>
+      <a href="pages/kubernetes.html">Orchestrer avec Kubernetes</a>
+      <a href="pages/cloud.html">Passer au cloud</a>
+      <a href="pages/plan-campus.html">Aller manger 🍔</a>
     </nav>
   </div>
 </section>
 
-<script>
-PO.shell('accueil');
-// bandeau défilant
-const words = ['React','Expo','Node.js','Express','npm','TypeScript','Symfony','Docker','Kubernetes','GitHub Actions','SonarQube','Trivy','Playwright','Nginx','HTTPS','SQL','API REST','Microservices','DevSecOps'];
-PO.$('#tick').innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join('');
-// mini schéma du hero
-const flow = new PO.Flow(PO.$('#heroFlow'), {
-  nodes:{
-    app:{x:20,y:105,w:150,h:110,i:'📱',t:'Appli',s:['Expo · React'],c:'#AFA5D1'},
-    api:{x:205,y:105,w:150,h:110,i:'⚙️',t:'API',s:['Node.js · Express'],c:'#FBE216'},
-    db:{x:390,y:105,w:150,h:110,i:'🗄️',t:'Base',s:['SQLite'],c:'#17914f'}},
-  edges:[['app','api'],['api','db']]
-});
-(async function loop(){
-  const ms = PO.$('#liveMs'); let t0 = performance.now();
-  const tick = () => ms.textContent = Math.round((performance.now()-t0)/8) + ' ms';
-  const iv = setInterval(tick, 60);
-  await flow.hop('app','api','GET /books','#111');
-  await flow.say('api','✓ JWT valide','#111',700);
-  await flow.hop('api','db','SELECT','#526E7A');
-  await flow.hop('db','api','12 lignes','#17914f');
-  await flow.hop('api','app','200 OK · JSON','#17914f');
-  clearInterval(iv); tick();
-  await PO.sleep(1600); loop();
-})();
-</script>
 </body>
 </html>

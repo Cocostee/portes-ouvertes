@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Paquets animés (PO.domPacket, PO.lanes, PO.lanePacket)
+   ========================================================================== */
+.dpk{position:absolute;left:0;top:0;z-index:30;pointer-events:none;display:flex;align-items:center;gap:6px;will-change:transform}
+.dpk i{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 4px rgba(0,0,0,.12),0 0 16px rgba(0,0,0,.35);flex:none}
+.lane{position:absolute;border-top:2px dashed #d0d0d0;pointer-events:none;z-index:1}
+.pk{position:absolute;left:0;top:0;z-index:30;pointer-events:none;display:flex;align-items:center;gap:6px;will-change:transform}
+.pk i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 4px #fff,0 0 12px currentColor}
+.pk span{color:#fff;font:700 11.5px var(--fm);padding:3px 10px;border-radius:50px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.dpk span{position:absolute;left:0;top:-38px;transform:translateX(-50%);color:#fff;font:700 11.5px var(--fm);padding:4px 10px;border-radius:50px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2)}

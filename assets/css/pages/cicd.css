@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Page : Démo 13 · CI/CD
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.cicd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:26px}
+@media (max-width:900px){.cicd{grid-template-columns:1fr}}
+.cicd .card{padding:18px 20px}
+.cicd .big{font:400 46px/1 var(--fd)}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
+.scen button{all:unset;cursor:pointer;font:600 13px var(--fb);padding:8px 14px;border:1px solid var(--line2);border-radius:50px;background:#fff;display:inline-flex;gap:6px;align-items:center}
+.scen button:hover{border-color:var(--k)}
+.scen button.on{background:var(--k);color:var(--y);border-color:var(--k)}
+.scen button:disabled{opacity:.4;cursor:not-allowed}
+.runbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.commit{display:flex;gap:10px;align-items:center;font-size:13px;min-width:0}
+.commit .av{width:32px;height:32px;border-radius:50%;background:var(--lav);display:grid;place-items:center;font-weight:800;flex:none}
+.commit code{font:600 12px var(--fm);background:var(--soft);padding:2px 6px}
+.status{font:700 11.5px var(--fb);text-transform:uppercase;letter-spacing:.06em;padding:5px 12px;border-radius:50px;background:var(--soft);color:var(--mut)}
+.status.run{background:#fff1db;color:#9a5a00}.status.ok{background:var(--ok);color:#fff}.status.ko{background:var(--ko);color:#fff}.status.wait{background:var(--lav);color:#000}
+.timer{font:700 14px var(--fm)}
+/* pipeline */
+.pipe{display:flex;gap:30px;overflow-x:auto;padding:20px 18px 22px;scroll-behavior:smooth}
+.stg{flex:none;width:198px;display:flex;flex-direction:column;gap:9px;position:relative}
+.stg h4{margin:0 0 2px;font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);display:flex;gap:6px;align-items:center}
+.stg h4 span{background:var(--k);color:var(--y);width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:10px}
+.stg:not(:last-child)::after{content:"";position:absolute;right:-30px;top:44px;width:30px;height:2px;background:var(--line2)}
+.stg.done:not(:last-child)::after{background:var(--ok)}
+.job{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line2);padding:9px 10px;font-size:13px;position:relative;transition:border-color .2s,box-shadow .2s,opacity .2s}
+.job:hover{border-color:var(--k)}
+.job.sel{box-shadow:0 5px 0 var(--lav);border-color:var(--k)}
+.job .ic{font-size:17px;flex:none;width:22px;text-align:center}
+.job .nm{flex:1;min-width:0;line-height:1.2}
+.job .nm b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job .nm small{color:var(--mut);font:11px var(--fm)}
+.job .st{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;border:2px solid var(--line2);color:#fff}
+.job.queued .st{border-style:dashed}
+.job.running{border-color:#ef8a00}
+.job.running .st{border:2.5px solid #ef8a00;border-right-color:transparent;animation:sp .7s linear infinite}
+.job.ok .st{background:var(--ok);border-color:var(--ok)}.job.ok .st::before{content:"✓"}
+.job.ko{border-color:var(--ko);background:var(--ko2)}.job.ko .st{background:var(--ko);border-color:var(--ko)}.job.ko .st::before{content:"✕"}
+.job.skip{opacity:.45}.job.skip .st{background:var(--mut2);border-color:var(--mut2)}.job.skip .st::before{content:"–"}
+.job.wait{border-color:var(--lav);background:var(--lav2)}.job.wait .st{background:var(--lav);border-color:var(--lav)}.job.wait .st::before{content:"⏸";font-size:9px;color:#000}
+.job .bar{position:absolute;left:0;bottom:0;height:3px;background:#ef8a00;width:0}
+.job.hidden{display:none}
+.approve{display:none;flex-direction:column;gap:6px;background:var(--lav2);border:1px solid var(--lav);padding:9px}
+.approve.on{display:flex}
+.approve p{margin:0;font-size:12px}
+.below{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-top:26px}
+@media (max-width:1000px){.below{grid-template-columns:1fr}}
+#logs{height:380px;flex:none}
+#logs .j{color:#d2a8ff}
+.det{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-height:380px}
+.det h3{margin:0;font:400 24px var(--fd);text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.det dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:14px}
+.det dt{font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding-top:3px}
+.det dd{margin:0}
+.det .code{font-size:11.5px;max-height:220px}
+.fixbox{display:none}.fixbox.on{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);padding:10px 16px;border-top:1px solid var(--line)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+details.yaml summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px;font:400 20px var(--fd);text-transform:uppercase}
+details.yaml summary::-webkit-details-marker{display:none}
+details.yaml summary::after{content:"＋";margin-left:auto}
+details.yaml[open] summary::after{content:"－"}
+details.yaml .code{max-height:560px;border:0}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:900px){.lessons{grid-template-columns:1fr}}
+.lessons .card{padding:16px 18px;font-size:14px}

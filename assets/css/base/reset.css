@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Reset et styles de base
+   Normalisation minimale + respect de prefers-reduced-motion.
+   ========================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{max-width:100%}
+::selection{background:var(--y)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

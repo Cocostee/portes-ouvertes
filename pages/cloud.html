@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le cloud · Portes ouvertes CESI</title>
+  <meta name="description" content="Cloud : iaaS, PaaS, SaaS et les géants du marché. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/cloud.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/cloud.js"></script>
+</head>
+<body data-page="cloud" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">12</span>
+  <span class="kicker"><i></i>Démo 12 · Bac+4 · Cloud</span>
+  <h1 class="t"><span>Le cloud</span> et ses géants</h1>
+  <p class="lead">Le cloud, c'est louer la puissance des datacenters d'AWS, Microsoft Azure, Google Cloud ou OVHcloud au lieu d'acheter ses propres serveurs. On paie à la minute, on grandit en un clic et on peut être présent partout dans le monde.</p>
+</div></section>
+
+<section class="wrap">
+
+  <!-- 1. Modèles -->
+  <div class="sec">
+    <h2 class="s"><span>1.</span> Qui gère quoi ?</h2>
+    <p class="muted" style="margin:6px 0 14px">Choisissez un modèle : en jaune ce que <b>vous</b> gérez, en lavande ce que le <b>fournisseur</b> gère pour vous.</p>
+    <nav class="tabs" id="mtabs"></nav>
+    <div class="models">
+      <div class="card"><div class="stack" id="stack"></div><div class="legend2"><span><i style="background:var(--y)"></i>Vous gérez</span><span><i style="background:var(--lav)"></i>Le fournisseur gère</span></div></div>
+      <div class="card yt mdesc" id="mdesc"></div>
+    </div>
+  </div>
+
+  <!-- 2. Marché -->
+  <div class="sec">
+    <h2 class="s"><span>2.</span> Les géants du cloud</h2>
+    <div class="card mk reveal" id="mk">
+      <div class="muted" style="font-size:13px">Parts du marché mondial des infrastructures cloud (IaaS, PaaS, cloud privé hébergé), 3ᵉ trimestre 2026</div>
+      <div class="bars" id="bars"></div>
+      <div class="kpis">
+        <div class="kpi"><b>167,7 Md$</b>dépensés en services cloud en un seul trimestre</div>
+        <div class="kpi"><b>+55 %</b>de croissance en un an, poussée par l'IA</div>
+        <div class="kpi"><b>≈ 1/3</b>du marché est désormais lié à l'intelligence artificielle</div>
+      </div>
+      <div class="muted" style="font-size:12px;margin-top:12px">Source : Synergy Research Group (TechInsights), octobre 2026.</div>
+    </div>
+  </div>
+
+  <!-- 3. Comparateur -->
+  <div class="sec">
+    <h2 class="s"><span>3.</span> Même besoin, noms différents</h2>
+    <p class="muted" style="margin:6px 0 0">Chaque fournisseur propose les mêmes briques, sous un nom différent. Choisissez un besoin :</p>
+    <div class="needs" id="needs"></div>
+    <div class="provs" id="provs"></div>
+  </div>
+
+  <!-- 4. Architecture -->
+  <div class="sec">
+    <h2 class="s"><span>4.</span> Une appli dans le cloud</h2>
+    <p class="muted" style="margin:6px 0 14px">Une architecture classique dans une région (Paris), répartie sur deux <b>zones de disponibilité</b> : deux datacenters séparés de quelques kilomètres. Provoquez un pic de trafic ou l'incendie d'un datacenter.</p>
+    <div class="arch">
+      <div class="card">
+        <div class="toolbar" style="padding:12px 14px;border-bottom:1px solid var(--line)" id="abar">
+          <button type="button" class="btn btn-y btn-sm" data-a="normal">▶ Trafic normal</button>
+          <button type="button" class="btn btn-o btn-sm" data-a="peak">📈 Pic de trafic</button>
+          <button type="button" class="btn btn-r btn-sm" data-a="az">🔥 Panne de la zone A</button>
+          <button type="button" class="btn btn-o btn-sm" data-a="reset">↺</button>
+          <span class="sp"></span><div class="speed" data-speed></div>
+        </div>
+        <svg class="flow" id="asvg" viewBox="0 0 1000 560" role="img" aria-label="Architecture cloud animée"></svg>
+        <div class="caption"><b id="aN">Prêt</b><span id="aT">Lancez un scénario.</span></div>
+      </div>
+      <aside class="card cost">
+        <div class="hd" style="margin:-16px -18px 0;border-bottom:1px solid var(--line)">💶 Facture à l'usage</div>
+        <div><div class="muted" style="font-size:12px">Coût actuel</div><div class="big" id="cH">0,30 €/h</div></div>
+        <div class="row"><span>Serveurs actifs</span><b id="cN">3</b></div>
+        <div class="row"><span>Prix d'un serveur</span><b>0,10 €/h</b></div>
+        <div class="row"><span>Base de données</span><b id="cDb">principale A</b></div>
+        <p class="muted" style="font-size:13px;margin:0">Prix fictifs. En cloud on paie ce qu'on consomme : 3 serveurs la nuit, 6 pendant les soldes, sans rien acheter.</p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 5. Régions -->
+  <div class="sec">
+    <h2 class="s"><span>5.</span> Où sont les datacenters ?</h2>
+    <div class="reg">
+      <div class="card"><div class="hd">⏱️ Ping depuis Rouen<span class="sp"></span><button type="button" class="btn btn-y btn-sm" id="pingAll">▶ Tout mesurer</button></div><div class="pings" id="pings"></div></div>
+      <div class="card yt mdesc"><h3 style="font-size:22px">Bien choisir sa région</h3>
+        <p style="margin:0"><b>La distance compte :</b> la lumière dans la fibre ne va « que » à 200 000 km/s. Tokyo, c'est des dizaines de fois plus lent que Paris.</p>
+        <p style="margin:0"><b>La loi compte :</b> avec le RGPD, les données personnelles de clients européens restent de préférence en Europe.</p>
+        <p style="margin:0"><b>La souveraineté :</b> pour les données sensibles, des clouds français comme OVHcloud, Scaleway ou Outscale sont souvent choisis (qualification SecNumCloud de l'ANSSI pour certaines offres).</p>
+        <p class="muted" style="font-size:12px;margin:0">Temps de réponse indicatifs.</p></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

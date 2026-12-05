@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Page : Démo 06 · UML
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+svg.uml{display:block;width:100%;height:auto;font-family:var(--fb)}
+/* cas d'utilisation */
+.uc ellipse{fill:#fff;stroke:#111;stroke-width:1.6;transition:fill .3s,stroke .3s}
+.uc text{font:600 13px var(--fb);text-anchor:middle;pointer-events:none}
+.uc.on ellipse{fill:var(--y);stroke:#111;stroke-width:2.4}
+.uc.dim{opacity:.28}
+.act text{font:700 13px var(--fb);text-anchor:middle}
+.act .ic{font-size:34px}
+.act{cursor:pointer}
+.act.on .ic{filter:drop-shadow(0 0 6px var(--y))}
+.ul{fill:none;stroke:#111;stroke-width:1.5;transition:opacity .3s}
+.ul.dim{opacity:.12}
+.ul.inc{stroke-dasharray:6 5}
+.ul.draw{stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:drw .7s ease-out forwards}
+.ul.inc.draw{animation:drw .7s ease-out forwards, dsh 0s .7s forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+@keyframes dsh{to{stroke-dasharray:6 5}}
+.ster{font:italic 600 11.5px var(--fm);fill:#5d626b}
+.sysb{fill:#fafafa;stroke:#111;stroke-width:1.6}
+.sysl{font:400 18px var(--fd);text-transform:uppercase;letter-spacing:.04em}
+/* classes */
+.cls{cursor:pointer}
+.cls rect.b{fill:#fff;stroke:#111;stroke-width:1.6;transition:fill .25s}
+.cls rect.h{fill:var(--k)}
+.cls .nm{font:700 14px var(--fb);fill:var(--y);text-anchor:middle}
+.cls .st{font:italic 10.5px var(--fm);fill:#cfcfcf;text-anchor:middle}
+.cls .ln{font:12px var(--fm);fill:#111}
+.cls .ln.m{fill:#2f6fde}
+.cls line{stroke:#111;stroke-width:1.2}
+.cls:hover rect.b{fill:var(--y3)}
+.cls.on rect.b{fill:var(--y2);stroke-width:2.6}
+.cls.on{filter:drop-shadow(0 6px 0 var(--lav))}
+.rel{fill:none;stroke:#111;stroke-width:1.6}
+.rel.hot{stroke:var(--info);stroke-width:2.6}
+.mul{font:700 12px var(--fm);fill:#e0393e}
+.rlab{font:italic 600 11.5px var(--fb);fill:#5d626b}
+.clsgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:1100px){.clsgrid{grid-template-columns:1fr}}
+#code{min-height:420px;max-height:560px;font-size:12.5px;white-space:pre}
+#code .ln-in{animation:cin .35s ease-out both}
+@keyframes cin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:12px 16px;font-size:13px;border-top:1px solid var(--line)}
+.legend svg{vertical-align:middle;margin-right:6px}
+/* séquence */
+.life{stroke:#9aa0a8;stroke-width:1.5;stroke-dasharray:5 5}
+.lh rect{fill:#fff;stroke:#111;stroke-width:1.6}
+.lh text{font:700 13px var(--fb);text-anchor:start}
+.lh text.sm{font-size:12px}
+.lh .ic{font-size:20px}
+.actv{fill:var(--y);stroke:#111;stroke-width:1.2}
+.msg{fill:none;stroke:#111;stroke-width:1.7}
+.msg.ret{stroke-dasharray:6 5;stroke:#6a6f78}
+.msg.ko{stroke:var(--ko)}
+.mt{font:600 12px var(--fm);text-anchor:middle}
+.mt.ret{fill:#5d626b}.mt.ko{fill:var(--ko)}
+.mnum{font:700 10px var(--fb);fill:#fff}
+.frag rect{fill:none;stroke:#111;stroke-width:1.3}
+.frag .tg{fill:#111}
+.frag text{font:700 11px var(--fm);fill:var(--y)}
+.frag .g{font:italic 600 11.5px var(--fm);fill:#111}
+/* POO */
+.piliers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
+@media (max-width:1000px){.piliers{grid-template-columns:1fr}}
+.ptabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ptabs button{all:unset;cursor:pointer;border:1px solid var(--line);border-top:5px solid var(--line2);padding:12px 14px;background:#fff;transition:all .15s}
+.ptabs button b{display:block;font:400 19px var(--fd);text-transform:uppercase}
+.ptabs button small{color:var(--mut);font-size:13px}
+.ptabs button:hover{border-top-color:var(--k)}
+.ptabs button.on{border-top-color:var(--y);box-shadow:0 6px 0 var(--lav)}
+#pexpl{margin-top:14px}
+#pcode{max-height:330px}
+#pout{height:150px;flex:none}
+.pats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:900px){.pats{grid-template-columns:1fr}}
+.pats .card{padding:14px 16px;font-size:14px}
+.pats .card b{display:block;font:400 19px var(--fd);text-transform:uppercase;margin:4px 0}

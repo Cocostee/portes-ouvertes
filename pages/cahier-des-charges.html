@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cahier des charges · Portes ouvertes CESI</title>
+  <meta name="description" content="Cahier des charges : user stories, MoSCoW, maquette et recette. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/cahier-des-charges.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/cahier-des-charges.js"></script>
+</head>
+<body data-page="cdc" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">03</span>
+  <span class="kicker"><i></i>Démo 03 · Bac+1 · Analyse du besoin</span>
+  <h1 class="t"><span>Cahier des charges</span> : du besoin du client à l'appli</h1>
+  <p class="lead">Avant d'écrire la moindre ligne de code, le concepteur d'applications <b>écoute le client</b>, traduit ses phrases en <b>user stories</b>, les <b>priorise</b>, dessine une <b>maquette</b> et fixe des <b>critères d'acceptation</b> pour savoir quand c'est fini. Suivez le projet de la cave à vin.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Écouter le client</h2>
+  <p class="muted intro">Marc, caviste à Rouen, explique ce qu'il veut. <b>Cliquez sur les passages soulignés</b> : chacun devient une user story, une phrase courte au format « En tant que… je veux… afin de… ».</p>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="itwAuto">▶ Analyser automatiquement</button><button type="button" class="btn btn-o btn-sm" id="itwReset">↺ Recommencer</button><span class="sp"></span><span class="chip k" id="itwC">0 / 6 besoins</span></div>
+    <div class="itw">
+      <div class="client"><div class="av" aria-hidden="true">🧔</div>
+        <div class="bub" id="bub"><span class="who">Marc, caviste</span>« Mes clients m'appellent sans arrêt pour savoir si j'ai encore tel vin. J'aimerais qu'ils puissent <span class="frag" data-s="s1">voir mes bouteilles en stock</span> et <span class="frag" data-s="s2">les réserver depuis leur téléphone</span>, puis venir les chercher en boutique. Ce serait bien de pouvoir <span class="frag" data-s="s3">trier par région et par prix</span>. Moi, je veux <span class="frag" data-s="s4">être prévenu dès qu'il y a une réservation</span>. Et pourquoi pas, plus tard, <span class="frag" data-s="s5">un programme de fidélité</span>. Surtout, <span class="frag nf" data-s="s6">il faut que ce soit simple : la moitié de mes clients ont plus de 60 ans</span>. »</div>
+      </div>
+      <div><div class="stories" id="stories"><div class="ph">Les user stories apparaîtront ici 👇<br>Jaune = fonctionnalité · violet = exigence non fonctionnelle (qualité attendue)</div></div></div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="itwN">💡</b><span id="itwT">Le client parle avec ses mots. Notre travail : repérer chaque besoin et l'écrire de façon précise, sans rien inventer.</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Prioriser avec MoSCoW</h2>
+  <p class="muted intro">On ne peut pas tout faire tout de suite : la première version doit sortir dans 4 semaines, soit <b>14 points</b> d'effort. Rangez chaque besoin dans une colonne (glisser-déposer, ou cliquer pour changer de colonne).</p>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="mscCheck">✔ Vérifier avec Marc</button><button type="button" class="btn btn-o btn-sm" id="mscSol">💡 Voir une solution</button><button type="button" class="btn btn-o btn-sm" id="mscReset">↺ Recommencer</button><span class="sp"></span></div>
+    <div class="pool" id="pool"></div>
+    <div class="msc" id="msc"></div>
+    <div class="budget"><span><b>Version 1</b> (Must + Should) :</span><div class="g"><i id="bgI"></i><b style="left:100%" id="bgMark"></b></div><span class="mono" id="bgT">0 / 14 pts</span></div>
+    <div class="caption" aria-live="polite"><b id="mscN">🎯</b><span id="mscT">Must = indispensable · Should = important · Could = si on a le temps · Won't = pas dans cette version.</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> De la story à la maquette</h2>
+  <p class="muted intro">Avant de coder, on dessine l'écran. D'abord en <b>fil de fer</b> (wireframe : des boîtes grises pour placer les éléments), puis en <b>maquette</b> fidèle. Cliquez sur une story pour voir où elle se trouve à l'écran.</p>
+  <div class="card">
+    <div class="bar2"><div class="mtog" id="mtog"><button type="button" class="on" data-m="wf">✏️ Fil de fer</button><button type="button" data-m="mk">🎨 Maquette</button></div><span class="sp"></span><button type="button" class="btn btn-y btn-sm" id="mqTour">▶ Visite guidée</button></div>
+    <div class="mq">
+      <div class="slist" id="slist"></div>
+      <div class="phone"><div class="notch"></div>
+        <div class="scr wf" id="scr">
+          <div class="z hdr" data-z="s6"><span class="zt">S6</span>🍷 La Cave de Marc</div>
+          <div class="z flt" data-z="s3"><span class="zt">S3</span><span>Région ▾</span><span>Prix ▾</span></div>
+          <div class="z" data-z="s1" style="display:flex;flex-direction:column;gap:8px"><span class="zt">S1</span>
+            <div class="wine"><div class="img"><span>🍾</span></div><div class="tx"><i></i><i></i><b>Saint-Émilion 2020</b><small>Bordeaux · 24 € · 6 en stock</small></div><div class="z bt" data-z="s2"><span class="zt">S2</span>Réserver</div></div>
+            <div class="wine"><div class="img"><span>🍷</span></div><div class="tx"><i></i><i></i><b>Chablis 1er cru</b><small>Bourgogne · 31 € · 2 en stock</small></div><div class="bt">Réserver</div></div>
+            <div class="wine"><div class="img"><span>🥂</span></div><div class="tx"><i></i><i></i><b>Crémant d'Alsace</b><small>Alsace · 14 € · 12 en stock</small></div><div class="bt">Réserver</div></div>
+          </div>
+          <div class="z notif" data-z="s4"><span class="zt">S4</span><span class="tlbl"></span>🔔 Côté caviste : « Nouvelle réservation : Chablis × 1 »</div>
+        </div>
+      </div>
+      <div class="expl" id="mqExpl"><div class="note">Le <b>fil de fer</b> se dessine en quelques minutes, sur papier ou avec un outil comme Figma. On le montre au client <b>avant</b> de coder : changer une boîte grise coûte 1 minute, changer une appli finie coûte des jours.</div></div>
+    </div>
+  </div>
+
+  <h2 class="s"><span>4.</span> Critères d'acceptation et recette</h2>
+  <p class="muted intro">Comment savoir si la story « Réserver une bouteille » est vraiment terminée ? On écrit à l'avance des <b>critères d'acceptation</b> au format <b>Étant donné / Quand / Alors</b> (Given / When / Then). Puis on vérifie l'appli point par point : c'est la <b>recette</b>.</p>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="recPlay">▶ Lancer la recette</button><span class="muted" style="font-size:12.5px">Version livrée par le développeur :</span><div class="ver" id="ver"><button type="button" class="on" data-v="1">v1</button><button type="button" data-v="2">v2 corrigée</button></div><span class="sp"></span><span class="score" id="recScore"></span></div>
+    <div class="rec">
+      <div id="scns"></div>
+      <div class="proto">
+        <div class="phone"><div class="notch"></div><div class="scr">
+          <div class="pw" id="pw"><div class="row1"><span>🍷</span><div><b>Chablis 1er cru</b><br><small class="muted">Bourgogne · 31 €</small></div></div>
+            <div class="stock" id="pStock">Stock : 2</div>
+            <button type="button" id="pBtn">Réserver</button>
+            <div class="msg" id="pMsg"></div></div>
+        </div></div>
+        <div class="pmail" id="pMail">📨 <span id="pMailT">Boîte du caviste : vide</span></div>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="recN">🧪</b><span id="recT">Choisissez une version puis lancez la recette. Le client ne valide que si tous les critères passent.</span></div>
+  </div>
+
+  <h2 class="s"><span>5.</span> Ce qu'on trouve dans un cahier des charges</h2>
+  <p class="muted intro">Toutes ces étapes se retrouvent dans un document de référence, signé par le client et l'équipe. Cliquez sur une partie pour voir l'exemple de la cave.</p>
+  <div class="som" id="som"></div>
+  <div class="note" style="margin-top:22px">🧭 <b>En agile</b>, ce document ne fige pas tout pour 6 mois : les user stories vivent dans le backlog et sont affinées à chaque sprint (voir la démo Agilité). Mais le contexte, les objectifs et les contraintes restent écrits noir sur blanc.</div>
+</section>
+
+</body>
+</html>

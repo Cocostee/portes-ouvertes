@@ -1,145 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mobile & Docker · Portes ouvertes CESI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/po.css">
-<script src="assets/js/po.js"></script>
-<style>
-.pane{display:none}.pane.on{display:block}
-/* ---- A : appli mobile ---- */
-#mstage{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1.1fr);gap:46px 90px;align-items:start}
-@media (max-width:1150px){#mstage{grid-template-columns:300px minmax(0,1fr)}#codeCol{grid-column:1/-1}}
-@media (max-width:700px){#mstage{grid-template-columns:1fr}}
-.phone{width:300px;height:600px;margin:0 auto;background:#0b0b0c;border-radius:46px;padding:12px;box-shadow:0 0 0 2px #333,0 18px 40px rgba(0,0,0,.25);position:relative}
-.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:92px;height:26px;background:#000;border-radius:20px;z-index:3}
-.screen{background:#fff;border-radius:36px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
-.sbar{display:flex;justify-content:space-between;padding:16px 26px 6px;font:700 12px var(--fb)}
-.appbar{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
-.appbar h4{margin:0;font:400 22px var(--fd);text-transform:uppercase}
-.appbar small{color:var(--mut);font-size:11.5px}
-.scr{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.fld{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mut);font-weight:600}
-.fld input{all:unset;border:1px solid var(--line2);padding:9px 11px;font:14px var(--fb);color:#000}
-.fld input:focus{border-color:var(--k)}
-.mbtn{all:unset;cursor:pointer;text-align:center;background:var(--y);font:800 13px var(--fb);text-transform:uppercase;letter-spacing:.04em;padding:12px;border-radius:50px;box-shadow:0 4px 0 var(--lav)}
-.mbtn:disabled{opacity:.4;cursor:not-allowed}
-.mbtn.k{background:var(--k);color:#fff;box-shadow:none}
-.book{display:flex;gap:10px;align-items:center;border:1px solid var(--line);padding:9px 10px;font-size:13px}
-.book .cov{width:30px;height:40px;flex:none;display:grid;place-items:center;color:#fff;font:400 14px var(--fd)}
-.book small{display:block;color:var(--mut);font-size:11px}
-.book.new{animation:pop .6s}
-@keyframes pop{0%{transform:scale(.9);background:var(--y)}100%{transform:none;background:#fff}}
-.skel{height:52px;background:linear-gradient(90deg,#eee,#f7f7f7,#eee);background-size:200% 100%;animation:sk 1s infinite}
-@keyframes sk{to{background-position:-200% 0}}
-.toast{position:absolute;left:14px;right:14px;bottom:18px;background:var(--k);color:#fff;font-size:12.5px;padding:10px 12px;transform:translateY(140%);transition:transform .3s;z-index:4}
-.toast.on{transform:none}
-.srv{display:flex;flex-direction:column;gap:12px}
-.layer{border:1px solid var(--line);border-left:6px solid var(--c);padding:11px 14px;background:#fff;transition:background .3s}
-.layer b{display:block;font-size:14.5px}.layer small{color:var(--mut);font:11.5px var(--fm)}
-.layer.on{background:var(--y3)}
-.layer .st{float:right;font:700 11px var(--fm);color:var(--mut)}
-.tokbox{font:11px var(--fm);word-break:break-all;background:var(--soft);padding:8px 10px;border:1px dashed var(--line2)}
-.tokbox b{color:var(--lav)}
-#codeTabs{display:flex;gap:4px;flex-wrap:wrap;padding:8px 8px 0;background:#1a1d25}
-#codeTabs button{all:unset;cursor:pointer;font:600 11.5px var(--fm);color:#8d94a3;padding:6px 10px}
-#codeTabs button.on{background:#0d0f14;color:#fff;box-shadow:inset 0 2px 0 var(--y)}
-#code{min-height:330px;max-height:430px}
-/* ---- B : Docker ---- */
-.race{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:900px){.race{grid-template-columns:1fr}}
-.host{border:2px solid var(--k);padding:10px;display:flex;flex-direction:column-reverse;gap:6px;min-height:330px;background:#fff}
-.lyr{padding:8px 10px;font:600 12.5px var(--fb);display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line)}
-.lyr.hw{background:var(--k);color:var(--y)}
-.lyr.os{background:var(--slate);color:#fff}
-.lyr.eng{background:#2496ed;color:#fff}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:end;flex:1}
-.vm,.ct{border:2px dashed var(--line2);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:5px;min-height:60px;transition:all .3s;position:relative}
-.vm.run,.ct.run{border-style:solid;border-color:var(--ok)}
-.vm .gos{background:#6b7d86;color:#fff;font-size:10.5px;padding:3px 5px;text-align:center}
-.vm .app,.ct .app{background:var(--y);font:700 11px var(--fb);padding:5px;text-align:center}
-.vm .bar,.ct .bar{height:5px;background:var(--line)}
-.vm .bar i,.ct .bar i{display:block;height:100%;background:var(--ok);width:0}
-.meter{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:10px}
-.meter b{font:400 26px var(--fd)}
-.ram{height:10px;background:var(--line);margin-top:4px}
-.ram i{display:block;height:100%;width:0;transition:width .6s}
-.anal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media (max-width:800px){.anal{grid-template-columns:1fr}}
-.anal .card{padding:16px}
-.anal .big{font-size:34px}
-</style>
-</head>
-<body data-page="mobile">
+/**
+ * Page : Démo 11 · Mobile & Docker
+ * Appli mobile, API Node.js et conteneurs
+ */
+(function () {
+  'use strict';
 
-<section class="hero"><div class="wrap"><span class="bignum">03</span>
-  <span class="kicker"><i></i>Démo 03 · Mobile & Docker</span>
-  <h1 class="t"><span>Une appli mobile</span> de A à Z</h1>
-  <p class="lead">Une vraie appli de bibliothèque faite par des étudiants : app <b>Expo / React Native</b>, API <b>Node.js + Express</b> en <b>TypeScript</b>, base <b>SQLite</b> via <b>Drizzle</b>. Puis on voit comment <b>Docker</b> la fait tourner partout pareil.</p>
-</div></section>
-
-<section class="wrap">
-  <nav class="tabs" id="tabs">
-    <button type="button" class="on" data-p="app"><span class="tag" style="align-self:flex-start">Partie 1</span><b>📱 L'appli en action</b><small>Connexion, liste, ajout d'un livre : suivez chaque requête</small></button>
-    <button type="button" data-p="docker"><span class="tag" style="align-self:flex-start">Partie 2</span><b>🐳 Docker</b><small>Conteneurs contre machines virtuelles, et docker compose</small></button>
-  </nav>
-
-  <!-- ================= PARTIE 1 ================= -->
-  <div class="pane on" id="p-app">
-    <div class="caption" style="margin-bottom:18px"><b id="capN">Étape 1</b><span id="capT">Connectez-vous dans le téléphone (les champs sont déjà remplis).</span><span style="flex:1"></span><span style="color:#aaa;font-size:12px">Vitesse</span><div class="speed" data-speed style="border-color:#444"></div><button type="button" class="btn btn-y btn-sm" id="resetApp">↺ Recommencer</button></div>
-    <div id="mstage">
-      <div class="phone"><div class="screen" id="screen"></div></div>
-      <div class="srv">
-        <h3 class="s" style="margin:0">Le serveur</h3>
-        <div class="layer" id="L-api" style="--c:#FBE216"><span class="st">:3000</span><b>⚡ API Node.js · Express</b><small>TypeScript · routes /auth et /books</small></div>
-        <div class="layer" id="L-guard" style="--c:#AFA5D1"><span class="st">JWT</span><b>🔐 Vérification du jeton</b><small>middleware → 401 si absent</small></div>
-        <div class="layer" id="L-svc" style="--c:#526E7A"><b>🧠 Service métier</b><small>AuthService · BookService</small></div>
-        <div class="layer" id="L-orm" style="--c:#2f6fde"><b>🧩 Drizzle ORM</b><small>TypeScript → SQL</small></div>
-        <div class="layer" id="L-db" style="--c:#17914f"><span class="st" id="dbRows">2 livres</span><b>🗄️ SQLite</b><small>fichier sqlite.db</small></div>
-        <div><div class="muted" style="font-size:12px;margin:2px 0 4px">Jeton stocké dans SecureStore</div><div class="tokbox" id="tok">aucun : pas connecté</div></div>
-      </div>
-      <div id="codeCol">
-        <div class="term" style="border:0"><div id="codeTabs"></div><pre class="code" id="code" style="border:0"></pre></div>
-        <div class="note info" style="margin-top:12px;font-size:13px" id="codeNote">Le code affiché est celui qui s'exécute à l'étape en cours (extrait simplifié du vrai projet).</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= PARTIE 2 ================= -->
-  <div class="pane" id="p-docker">
-    <div class="grid2" style="margin-bottom:22px">
-      <div><h2 class="s"><span>Conteneur</span> ou machine virtuelle ?</h2><p class="muted" style="margin:6px 0 0">Lancez 3 applis (API, base, front) des deux façons. Une VM embarque un système d'exploitation complet ; un conteneur partage le noyau de la machine. Chiffres indicatifs.</p></div>
-      <div style="display:flex;gap:10px;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn btn-y" id="race">▶ Lancer les 3 applis</button><button type="button" class="btn btn-o" id="raceReset">↺</button></div>
-    </div>
-    <div class="race">
-      <div><h3 class="s">🖥️ Machines virtuelles</h3>
-        <div class="host" id="hostVM"><div class="lyr hw">Matériel · 16 Go RAM</div><div class="lyr os">OS hôte + hyperviseur</div><div class="slots" id="vms"></div></div>
-        <div class="meter"><div>Démarrage<br><b id="tVM">0,0 s</b></div><div style="flex:1">RAM utilisée <span id="rVM">0 Go</span><div class="ram"><i id="rbVM" style="background:var(--ko)"></i></div></div></div></div>
-      <div><h3 class="s">🐳 Conteneurs Docker</h3>
-        <div class="host" id="hostCT"><div class="lyr hw">Matériel · 16 Go RAM</div><div class="lyr os">OS hôte (noyau Linux partagé)</div><div class="lyr eng">Docker Engine</div><div class="slots" id="cts"></div></div>
-        <div class="meter"><div>Démarrage<br><b id="tCT">0,0 s</b></div><div style="flex:1">RAM utilisée <span id="rCT">0 Go</span><div class="ram"><i id="rbCT" style="background:var(--ok)"></i></div></div></div></div>
-    </div>
-
-    <h2 class="s" style="margin-top:34px"><span>docker compose up</span></h2>
-    <p class="muted" style="margin:6px 0 14px">Le vrai fichier du projet Symfony : deux conteneurs (PHP et Nginx) décrits dans un seul fichier, lancés en une commande.</p>
-    <div class="grid2">
-      <pre class="code" id="compose"></pre>
-      <div class="term" style="min-height:330px"><div class="bar"><i></i><i></i><i></i><span>~/projet-symfony</span><span class="sp"></span><button type="button" class="btn btn-y btn-sm" id="up">▶ docker compose up</button></div><div class="out" id="tout"><span class="m">Cliquez sur ▶ pour lancer.</span></div></div>
-    </div>
-
-    <h2 class="s" style="margin-top:34px"><span>Image</span>, conteneur, Dockerfile</h2>
-    <div class="anal" style="margin-top:12px">
-      <div class="card yt"><div class="big">📄</div><h3 class="s" style="margin:6px 0">Dockerfile</h3><p class="muted" style="margin:0">La <b>recette</b> : partir de PHP 8.3, installer les extensions, copier le code.</p></div>
-      <div class="card yt"><div class="big">📦</div><h3 class="s" style="margin:6px 0">Image</h3><p class="muted" style="margin:0">Le <b>plat surgelé</b> : la recette cuisinée une fois, figée, partageable (Docker Hub, GHCR).</p></div>
-      <div class="card yt"><div class="big">🍽️</div><h3 class="s" style="margin:6px 0">Conteneur</h3><p class="muted" style="margin:0">L'<b>assiette servie</b> : une image qui tourne. On peut en lancer 10 à partir de la même image.</p></div>
-    </div>
-  </div>
-</section>
-
-<script>
 PO.shell('mobile');
 PO.speedControl(PO.$('[data-speed]'));
 const {$, $$, esc} = PO;
@@ -380,6 +245,4 @@ $('#up').addEventListener('click', async () => { if (upping) return; upping = tr
     {t:'# ✓ Le site Symfony tourne, identique sur tous les PC de l\'équipe.', c:'yy'},
   ]);
   upping = false; $('#up').disabled = false; });
-</script>
-</body>
-</html>
+})();

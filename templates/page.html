@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__TITRE__ · Portes ouvertes CESI</title>
+  <meta name="description" content="__DESCRIPTION__. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/__SLUG__.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/__SLUG__.js"></script>
+</head>
+<body data-page="__ID__" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">__NN__</span>
+  <span class="kicker"><i></i>Démo __NN__ · __NIVEAU__ · __THEME__</span>
+  <h1 class="t"><span>__TITRE__</span> : __ACCROCHE__</h1>
+  <p class="lead">__INTRODUCTION__</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> __SECTION__</h2>
+  <p class="muted intro">__SOUS_TITRE__</p>
+  <div class="card">
+    <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="play">▶ Lancer</button><span class="sp"></span></div>
+    <!-- contenu de la démo -->
+  </div>
+</section>
+
+</body>
+</html>

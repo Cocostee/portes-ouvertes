@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mettre un site en ligne · Portes ouvertes CESI</title>
+  <meta name="description" content="Mise en ligne : du serveur au cadenas HTTPS. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/mise-en-ligne.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/mise-en-ligne.js"></script>
+</head>
+<body data-page="deploy" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">10</span>
+  <span class="kicker"><i></i>Démo 10 · Bac+3 · Mise en ligne</span>
+  <h1 class="t"><span>Mettre un site</span> en ligne</h1>
+  <p class="lead">Du serveur tout neuf au site accessible en HTTPS : les 10 étapes qu'un administrateur système ou un développeur suit vraiment. Avancez étape par étape et regardez le serveur se construire.</p>
+</div></section>
+
+<section class="wrap">
+  <div class="lab">
+    <aside class="card"><div class="hd">Les étapes<span class="sp"></span><span id="cnt" class="muted" style="font:600 12px var(--fb)">0/10</span></div><ol id="stepList"></ol></aside>
+
+    <div class="mid">
+      <div class="card yt expl" id="expl"></div>
+      <div class="term"><div class="bar"><i></i><i></i><i></i><span id="prompt">ordinateur-de-léa</span><span class="sp"></span><button type="button" class="copy" id="copy">Copier</button></div><div class="out" id="out"></div></div>
+      <div class="nav2">
+        <button type="button" class="btn btn-y" id="next">▶ Exécuter l'étape 1</button>
+        <button type="button" class="btn btn-k btn-sm" id="all">⏩ Tout faire d'un coup</button>
+        <button type="button" class="btn btn-o btn-sm" id="resetS">↺ Recommencer</button>
+        <span style="flex:1"></span><span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div>
+      </div>
+    </div>
+
+    <div class="srvcol">
+      <div class="browser"><div class="tb"><i></i><i></i><i></i><div class="url" id="url"><span id="lock">⚠️</span><span id="urlT">boutique.example</span></div></div><div class="pg err" id="pg">Ce site est inaccessible<br><small>DNS_PROBE_FINISHED_NXDOMAIN</small></div></div>
+      <div class="dnsbox"><div class="muted" style="font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Zone DNS · registrar</div>
+        <div class="row" id="dnsA"><span>boutique.example</span><span>A</span><span class="off">(aucun)</span></div>
+        <div class="row" id="dnsW"><span>www</span><span>CNAME</span><span class="off">(aucun)</span></div></div>
+      <div class="server" id="server">
+        <div class="ly" id="ly-os" style="--c:#E95420">🐧 Ubuntu 24.04 LTS<small>2 vCPU · 4 Go</small></div>
+        <div class="ly" id="ly-user" style="--c:#526E7A">👤 Utilisateur deploy + clé SSH<small>ed25519</small></div>
+        <div class="ly" id="ly-fw" style="--c:#e0393e">🧱 Pare-feu ufw + fail2ban<small>22 · 80 · 443</small></div>
+        <div class="ly" id="ly-docker" style="--c:#2496ed">🐳 Docker Engine + Compose<small>v27</small></div>
+        <div class="ly" id="ly-app" style="--c:#7d70b5">📁 Code de l'appli<small>/srv/boutique</small></div>
+        <div class="ly" id="ly-ct" style="--c:#17914f">📦 Conteneurs app + postgres<small>:3000 (privé)</small></div>
+        <div class="ly" id="ly-nginx" style="--c:#009639">🔀 Nginx reverse proxy<small>:80 → :3000</small></div>
+        <div class="ly" id="ly-tls" style="--c:#FBE216">🔒 Certificat Let's Encrypt<small>:443 · 90 j</small></div>
+        <div class="ly" id="ly-mon" style="--c:#ef8a00">📈 Supervision + sauvegardes<small>uptime · cron</small></div>
+      </div>
+      <div><div class="muted" style="font-size:12px;margin-bottom:4px">Ports ouverts sur Internet</div><div class="ports" id="ports"></div></div>
+    </div>
+  </div>
+
+  <!-- ================= PARTIE 2 ================= -->
+  <h2 class="s"><span>Et quand un visiteur</span> tape l'adresse ?</h2>
+  <p class="muted" style="margin:6px 0 16px">En une fraction de seconde, la requête traverse tout ce que vous venez d'installer. Lancez le trajet normal, puis provoquez des pannes classiques.</p>
+  <div class="p2">
+    <div class="card">
+      <div class="toolbar" style="padding:12px 14px;border-bottom:1px solid var(--line)" id="jbar">
+        <button type="button" class="btn btn-y btn-sm" data-j="ok">▶ Trajet normal</button>
+        <button type="button" class="btn btn-o btn-sm" data-j="dns">💥 DNS pas encore propagé</button>
+        <button type="button" class="btn btn-o btn-sm" data-j="fw">💥 Port 443 fermé</button>
+        <button type="button" class="btn btn-o btn-sm" data-j="app">💥 Appli plantée</button>
+      </div>
+      <svg class="flow" id="jsvg" viewBox="0 0 1000 470" role="img" aria-label="Trajet d'une requête HTTPS"></svg>
+      <div class="caption"><b id="jN">Prêt</b><span id="jT">Choisissez un trajet.</span><span style="flex:1"></span><span class="mono" id="jMs" style="color:var(--y)"></span></div>
+    </div>
+    <aside class="card"><div class="hd">Ce qui se passe</div><ol id="journeyTxt"></ol></aside>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,130 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mettre un site en ligne · Portes ouvertes CESI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/po.css">
-<script src="assets/js/po.js"></script>
-<style>
-.lab{display:grid;grid-template-columns:300px minmax(0,1fr) 330px;gap:18px;align-items:start}
-@media (max-width:1200px){.lab{grid-template-columns:280px minmax(0,1fr)}.lab .srvcol{grid-column:1/-1}}
-@media (max-width:760px){.lab{grid-template-columns:1fr}}
-#stepList{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:3px}
-#stepList li{display:flex;gap:10px;align-items:center;padding:8px 10px;cursor:pointer;font-size:14px;border-left:4px solid transparent}
-#stepList li:hover{background:var(--soft)}
-#stepList li .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line2);font:700 12px var(--fb)}
-#stepList li.cur{background:var(--y3);border-left-color:var(--y);font-weight:700}
-#stepList li.cur .n{background:var(--k);color:var(--y);border-color:var(--k)}
-#stepList li.done .n{background:var(--ok);color:#fff;border-color:var(--ok);font-size:0}
-#stepList li.done .n::before{content:"✓";font-size:12px}
-.mid{display:flex;flex-direction:column;gap:14px;min-width:0}
-.expl{padding:16px 18px}
-.expl h3{margin:0 0 6px;font:400 26px var(--fd);text-transform:uppercase}
-.expl p{margin:0 0 8px}
-.expl .why{font-size:13.5px;color:var(--mut)}
-.term .out{height:300px;flex:none}
-.copy{all:unset;cursor:pointer;font:700 11px var(--fb);text-transform:uppercase;color:#cfd3da;border:1px solid #3a3f4b;border-radius:50px;padding:3px 10px}
-.copy:hover{border-color:var(--y);color:var(--y)}
-.nav2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-/* serveur */
-.srvcol{display:flex;flex-direction:column;gap:14px}
-.browser{border:1px solid var(--line2);background:#fff}
-.browser .tb{display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--soft);border-bottom:1px solid var(--line)}
-.browser .tb i{width:9px;height:9px;border-radius:50%;background:#d4d4d4}
-.url{flex:1;display:flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:50px;padding:4px 10px;font:12px var(--fm);min-width:0;overflow:hidden;white-space:nowrap}
-.browser .pg{height:118px;display:grid;place-items:center;text-align:center;font-size:13px;padding:10px;transition:background .3s}
-.browser .pg.err{color:var(--mut)}
-.browser .pg.live{background:var(--y)}
-.browser .pg.live b{font:400 24px var(--fd);text-transform:uppercase}
-.dnsbox{border:1px solid var(--line2);padding:10px 12px;font:12px var(--fm);background:#fff}
-.dnsbox .row{display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;align-items:center}
-.dnsbox .off{color:var(--mut2)}
-.server{border:3px solid var(--k);background:#fff;padding:10px;display:flex;flex-direction:column-reverse;gap:6px;min-height:380px;position:relative}
-.server::before{content:"VPS · 203.0.113.42";position:absolute;top:-12px;left:12px;background:var(--k);color:var(--y);font:700 11px var(--fb);letter-spacing:.06em;padding:3px 10px}
-.ly{display:flex;align-items:center;gap:8px;padding:8px 10px;font:600 12.5px var(--fb);border:1px solid var(--line);border-left:6px solid var(--c);opacity:0;transform:translateY(-14px);transition:opacity .5s,transform .5s;max-height:0;padding-top:0;padding-bottom:0;overflow:hidden}
-.ly.on{opacity:1;transform:none;max-height:60px;padding-top:8px;padding-bottom:8px}
-.ly small{margin-left:auto;font:11px var(--fm);color:var(--mut)}
-.ly.flash{animation:fl 1.3s}
-@keyframes fl{0%{background:var(--y)}100%{background:#fff}}
-.ports{display:flex;gap:6px;flex-wrap:wrap;font:600 11px var(--fm)}
-.ports span{padding:3px 8px;border:1px solid var(--line2)}
-.ports span.open{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
-.ports span.closed{background:var(--ko2);border-color:var(--ko);color:var(--ko);text-decoration:line-through}
-/* partie 2 */
-.p2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}
-@media (max-width:1050px){.p2{grid-template-columns:1fr}}
-#journeyTxt{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
-#journeyTxt li{padding:7px 10px;border-left:4px solid transparent;color:var(--mut)}
-#journeyTxt li.cur{border-left-color:var(--y);background:var(--y3);color:#000;font-weight:600}
-#journeyTxt li.done{color:#000}
-#journeyTxt li.bad{border-left-color:var(--ko);background:var(--ko2);color:#000;font-weight:600}
-</style>
-</head>
-<body data-page="deploy">
+/**
+ * Page : Démo 10 · Mise en ligne
+ * Du serveur au cadenas HTTPS
+ */
+(function () {
+  'use strict';
 
-<section class="hero"><div class="wrap"><span class="bignum">05</span>
-  <span class="kicker"><i></i>Démo 05 · Mise en ligne</span>
-  <h1 class="t"><span>Mettre un site</span> en ligne</h1>
-  <p class="lead">Du serveur tout neuf au site accessible en HTTPS : les 10 étapes qu'un administrateur système ou un développeur suit vraiment. Avancez étape par étape et regardez le serveur se construire.</p>
-</div></section>
-
-<section class="wrap">
-  <div class="lab">
-    <aside class="card"><div class="hd">Les étapes<span class="sp"></span><span id="cnt" class="muted" style="font:600 12px var(--fb)">0/10</span></div><ol id="stepList"></ol></aside>
-
-    <div class="mid">
-      <div class="card yt expl" id="expl"></div>
-      <div class="term"><div class="bar"><i></i><i></i><i></i><span id="prompt">ordinateur-de-léa</span><span class="sp"></span><button type="button" class="copy" id="copy">Copier</button></div><div class="out" id="out"></div></div>
-      <div class="nav2">
-        <button type="button" class="btn btn-y" id="next">▶ Exécuter l'étape 1</button>
-        <button type="button" class="btn btn-k btn-sm" id="all">⏩ Tout faire d'un coup</button>
-        <button type="button" class="btn btn-o btn-sm" id="resetS">↺ Recommencer</button>
-        <span style="flex:1"></span><span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div>
-      </div>
-    </div>
-
-    <div class="srvcol">
-      <div class="browser"><div class="tb"><i></i><i></i><i></i><div class="url" id="url"><span id="lock">⚠️</span><span id="urlT">boutique.example</span></div></div><div class="pg err" id="pg">Ce site est inaccessible<br><small>DNS_PROBE_FINISHED_NXDOMAIN</small></div></div>
-      <div class="dnsbox"><div class="muted" style="font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Zone DNS · registrar</div>
-        <div class="row" id="dnsA"><span>boutique.example</span><span>A</span><span class="off">(aucun)</span></div>
-        <div class="row" id="dnsW"><span>www</span><span>CNAME</span><span class="off">(aucun)</span></div></div>
-      <div class="server" id="server">
-        <div class="ly" id="ly-os" style="--c:#E95420">🐧 Ubuntu 24.04 LTS<small>2 vCPU · 4 Go</small></div>
-        <div class="ly" id="ly-user" style="--c:#526E7A">👤 Utilisateur deploy + clé SSH<small>ed25519</small></div>
-        <div class="ly" id="ly-fw" style="--c:#e0393e">🧱 Pare-feu ufw + fail2ban<small>22 · 80 · 443</small></div>
-        <div class="ly" id="ly-docker" style="--c:#2496ed">🐳 Docker Engine + Compose<small>v27</small></div>
-        <div class="ly" id="ly-app" style="--c:#7d70b5">📁 Code de l'appli<small>/srv/boutique</small></div>
-        <div class="ly" id="ly-ct" style="--c:#17914f">📦 Conteneurs app + postgres<small>:3000 (privé)</small></div>
-        <div class="ly" id="ly-nginx" style="--c:#009639">🔀 Nginx reverse proxy<small>:80 → :3000</small></div>
-        <div class="ly" id="ly-tls" style="--c:#FBE216">🔒 Certificat Let's Encrypt<small>:443 · 90 j</small></div>
-        <div class="ly" id="ly-mon" style="--c:#ef8a00">📈 Supervision + sauvegardes<small>uptime · cron</small></div>
-      </div>
-      <div><div class="muted" style="font-size:12px;margin-bottom:4px">Ports ouverts sur Internet</div><div class="ports" id="ports"></div></div>
-    </div>
-  </div>
-
-  <!-- ================= PARTIE 2 ================= -->
-  <h2 class="s" style="margin-top:44px"><span>Et quand un visiteur</span> tape l'adresse ?</h2>
-  <p class="muted" style="margin:6px 0 16px">En une fraction de seconde, la requête traverse tout ce que vous venez d'installer. Lancez le trajet normal, puis provoquez des pannes classiques.</p>
-  <div class="p2">
-    <div class="card">
-      <div class="toolbar" style="padding:12px 14px;border-bottom:1px solid var(--line)" id="jbar">
-        <button type="button" class="btn btn-y btn-sm" data-j="ok">▶ Trajet normal</button>
-        <button type="button" class="btn btn-o btn-sm" data-j="dns">💥 DNS pas encore propagé</button>
-        <button type="button" class="btn btn-o btn-sm" data-j="fw">💥 Port 443 fermé</button>
-        <button type="button" class="btn btn-o btn-sm" data-j="app">💥 Appli plantée</button>
-      </div>
-      <svg class="flow" id="jsvg" viewBox="0 0 1000 470" role="img" aria-label="Trajet d'une requête HTTPS"></svg>
-      <div class="caption"><b id="jN">Prêt</b><span id="jT">Choisissez un trajet.</span><span style="flex:1"></span><span class="mono" id="jMs" style="color:var(--y)"></span></div>
-    </div>
-    <aside class="card"><div class="hd">Ce qui se passe</div><ol id="journeyTxt"></ol></aside>
-  </div>
-</section>
-
-<script>
 PO.shell('deploy');
 PO.speedControl(PO.$('[data-speed]'));
 const {$, $$, esc} = PO;
@@ -275,6 +155,4 @@ $('#jbar').addEventListener('click', async e => { const b = e.target.closest('bu
   jBusy = false; $$('#jbar button').forEach(x => x.disabled = false);
 });
 $('#journeyTxt').innerHTML = '<li>Choisissez un trajet pour voir chaque étape expliquée.</li>';
-</script>
-</body>
-</html>
+})();

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Page : Démo 11 · Mobile & Docker
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.pane{display:none;margin-top:30px}.pane.on{display:block}
+/* ---- A : appli mobile ---- */
+#mstage{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1.1fr);gap:46px 90px;align-items:start}
+@media (max-width:1150px){#mstage{grid-template-columns:300px minmax(0,1fr)}#codeCol{grid-column:1/-1}}
+@media (max-width:700px){#mstage{grid-template-columns:1fr}}
+.phone{width:300px;height:600px;margin:0 auto;background:#0b0b0c;border-radius:46px;padding:12px;box-shadow:0 0 0 2px #333,0 18px 40px rgba(0,0,0,.25);position:relative}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:92px;height:26px;background:#000;border-radius:20px;z-index:3}
+.screen{background:#fff;border-radius:36px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sbar{display:flex;justify-content:space-between;padding:16px 26px 6px;font:700 12px var(--fb)}
+.appbar{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.appbar h4{margin:0;font:400 22px var(--fd);text-transform:uppercase}
+.appbar small{color:var(--mut);font-size:11.5px}
+.scr{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mut);font-weight:600}
+.fld input{all:unset;border:1px solid var(--line2);padding:9px 11px;font:14px var(--fb);color:#000}
+.fld input:focus{border-color:var(--k)}
+.mbtn{all:unset;cursor:pointer;text-align:center;background:var(--y);font:800 13px var(--fb);text-transform:uppercase;letter-spacing:.04em;padding:12px;border-radius:50px;box-shadow:0 4px 0 var(--lav)}
+.mbtn:disabled{opacity:.4;cursor:not-allowed}
+.mbtn.k{background:var(--k);color:#fff;box-shadow:none}
+.book{display:flex;gap:10px;align-items:center;border:1px solid var(--line);padding:9px 10px;font-size:13px}
+.book .cov{width:30px;height:40px;flex:none;display:grid;place-items:center;color:#fff;font:400 14px var(--fd)}
+.book small{display:block;color:var(--mut);font-size:11px}
+.book.new{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.9);background:var(--y)}100%{transform:none;background:#fff}}
+.skel{height:52px;background:linear-gradient(90deg,#eee,#f7f7f7,#eee);background-size:200% 100%;animation:sk 1s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.toast{position:absolute;left:14px;right:14px;bottom:18px;background:var(--k);color:#fff;font-size:12.5px;padding:10px 12px;transform:translateY(140%);transition:transform .3s;z-index:4}
+.toast.on{transform:none}
+.srv{display:flex;flex-direction:column;gap:12px}
+.layer{border:1px solid var(--line);border-left:6px solid var(--c);padding:11px 14px;background:#fff;transition:background .3s}
+.layer b{display:block;font-size:14.5px}.layer small{color:var(--mut);font:11.5px var(--fm)}
+.layer.on{background:var(--y3)}
+.layer .st{float:right;font:700 11px var(--fm);color:var(--mut)}
+.tokbox{font:11px var(--fm);word-break:break-all;background:var(--soft);padding:8px 10px;border:1px dashed var(--line2)}
+.tokbox b{color:var(--lav)}
+#codeTabs{display:flex;gap:4px;flex-wrap:wrap;padding:8px 8px 0;background:#1a1d25}
+#codeTabs button{all:unset;cursor:pointer;font:600 11.5px var(--fm);color:#8d94a3;padding:6px 10px}
+#codeTabs button.on{background:#0d0f14;color:#fff;box-shadow:inset 0 2px 0 var(--y)}
+#code{min-height:330px;max-height:430px}
+/* ---- B : Docker ---- */
+.race{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:900px){.race{grid-template-columns:1fr}}
+.host{border:2px solid var(--k);padding:10px;display:flex;flex-direction:column-reverse;gap:6px;min-height:330px;background:#fff}
+.lyr{padding:8px 10px;font:600 12.5px var(--fb);display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line)}
+.lyr.hw{background:var(--k);color:var(--y)}
+.lyr.os{background:var(--slate);color:#fff}
+.lyr.eng{background:#2496ed;color:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:end;flex:1}
+.vm,.ct{border:2px dashed var(--line2);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:5px;min-height:60px;transition:all .3s;position:relative}
+.vm.run,.ct.run{border-style:solid;border-color:var(--ok)}
+.vm .gos{background:#6b7d86;color:#fff;font-size:10.5px;padding:3px 5px;text-align:center}
+.vm .app,.ct .app{background:var(--y);font:700 11px var(--fb);padding:5px;text-align:center}
+.vm .bar,.ct .bar{height:5px;background:var(--line)}
+.vm .bar i,.ct .bar i{display:block;height:100%;background:var(--ok);width:0}
+.meter{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:10px}
+.meter b{font:400 26px var(--fd)}
+.ram{height:10px;background:var(--line);margin-top:4px}
+.ram i{display:block;height:100%;width:0;transition:width .6s}
+.anal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:800px){.anal{grid-template-columns:1fr}}
+.anal .card{padding:16px}
+.anal .big{font-size:34px}

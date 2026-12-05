@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes · Portes ouvertes CESI</title>
+  <meta name="description" content="Kubernetes : un cluster qui se répare tout seul. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/kubernetes.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/kubernetes.js"></script>
+</head>
+<body data-page="k8s" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">14</span>
+  <span class="kicker"><i></i>Démo 14 · Bac+5 · Orchestration</span>
+  <h1 class="t"><span>Kubernetes</span> le chef d'orchestre</h1>
+  <p class="lead">Docker lance des conteneurs sur UNE machine. Kubernetes (K8s) en gère des centaines sur PLUSIEURS machines : il les place, les redémarre quand ils plantent, les multiplie quand le trafic monte et les met à jour sans coupure. Essayez de tout casser, il répare tout seul.</p>
+</div></section>
+
+<section class="wrap">
+  <div class="card">
+    <div class="acts" id="acts">
+      <div class="grp"><button type="button" class="btn btn-y btn-sm" id="apply">▶ kubectl apply</button></div>
+      <div class="grp"><span class="muted" style="font-size:12px">Réplicas</span><div class="rep"><button type="button" id="minus" aria-label="Moins">−</button><output id="repN">0 pod</output><button type="button" id="plus" aria-label="Plus">+</button></div></div>
+      <div class="grp"><button type="button" class="btn btn-o btn-sm" id="traffic">🌍 Envoyer du trafic</button><button type="button" class="btn btn-o btn-sm" id="hpa">📈 Pic de trafic</button></div>
+      <div class="grp"><button type="button" class="btn btn-o btn-sm" id="update">⬆️ Mettre à jour en v2</button><button type="button" class="btn btn-r btn-sm" id="crash">💥 Panne du node-2</button></div>
+      <span style="flex:1"></span><span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div>
+    </div>
+    <svg class="k8s" id="svg" viewBox="0 0 1100 700" role="img" aria-label="Cluster Kubernetes animé"></svg>
+    <div class="caption" aria-live="polite"><b id="capN">Prêt</b><span id="capT">Cliquez sur « kubectl apply » pour déployer l'application dans le cluster.</span></div>
+    <div class="stat"><span>Souhaité<b id="sDes">0</b></span><span>Prêts<b id="sRdy" style="color:var(--ok)">0</b></span><span>Version<b id="sVer">v1</b></span>
+      <span class="cpu">CPU moyen <span class="g"><i id="cpuBar"></i></span><span id="cpuTxt" class="mono" style="font-size:12px">20 %</span><span class="muted" style="font-size:11.5px">(seuil d'autoscaling 70 %)</span></span>
+      <span style="flex:1"></span><span class="muted" style="font-size:12px">💡 Cliquez sur un pod pour le supprimer</span></div>
+  </div>
+
+  <div class="below">
+    <div class="term"><div class="bar"><i></i><i></i><i></i><span>kubectl · cluster cesi-prod</span></div><div class="out" id="klog"><span class="m">$ kubectl get pods
+No resources found in default namespace.</span></div></div>
+    <pre class="code" id="yaml"></pre>
+  </div>
+
+  <h2 class="s"><span>Le vocabulaire</span> de Kubernetes</h2>
+  <div class="gl">
+    <div class="card yt"><span class="ic">🫛</span><b>Pod</b>La plus petite unité : un (ou plusieurs) conteneur(s) qui tournent ensemble. Un pod est jetable : on le remplace, on ne le répare pas.</div>
+    <div class="card yt"><span class="ic">📋</span><b>Deployment</b>Décrit l'état voulu : « je veux 3 pods de web:v1 ». Kubernetes fait tout pour que la réalité colle à cette description.</div>
+    <div class="card yt"><span class="ic">🔀</span><b>Service</b>Une adresse fixe qui répartit le trafic entre les pods, même quand ils changent sans arrêt.</div>
+    <div class="card yt"><span class="ic">🚪</span><b>Gateway / Ingress</b>La porte d'entrée HTTP(S) depuis Internet. Depuis mars 2026, le projet Ingress NGINX est retiré : on passe à la Gateway API.</div>
+    <div class="card yt"><span class="ic">🖥️</span><b>Node</b>Une machine (physique ou virtuelle) du cluster. Le kubelet y lance les pods demandés.</div>
+    <div class="card yt"><span class="ic">🧠</span><b>Control plane</b>Le cerveau : API server (la porte d'entrée), etcd (la mémoire), scheduler (qui place) et controllers (qui surveillent).</div>
+    <div class="card yt"><span class="ic">📈</span><b>HPA</b>Horizontal Pod Autoscaler : ajoute ou retire des pods selon la charge (CPU, requêtes…).</div>
+    <div class="card yt"><span class="ic">☁️</span><b>K8s managé</b>Dans le cloud, le control plane est géré pour vous : EKS (AWS), AKS (Azure), GKE (Google), ou chez OVHcloud et Scaleway.</div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Page : Démo 04 · Simulateur
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+#stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);gap:84px}
+@media (max-width:1100px){#stage{grid-template-columns:1fr;gap:40px}}
+.pan{display:flex;flex-direction:column}
+.pan .hd .who{font:700 11px var(--fb);letter-spacing:.06em;color:var(--mut)}
+.pan .body{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+/* boutique */
+.wine{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);transition:border-color .2s}
+.wine:hover{border-color:var(--k)}
+.wine .n{flex:1;min-width:0}.wine .n b{display:block;font-size:14px}.wine .n span{font-size:12px;color:var(--mut)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);font-weight:800;font-size:16px}
+.qty button:hover:not(:disabled){background:var(--y);border-color:var(--y)}
+.qty button:disabled{opacity:.3;cursor:not-allowed}
+.qty output{min-width:18px;text-align:center;font-weight:800}
+.qty button.hint{animation:hint 1.4s infinite}
+@keyframes hint{0%,100%{box-shadow:0 0 0 0 rgba(251,226,22,.9)}60%{box-shadow:0 0 0 9px rgba(251,226,22,0)}}
+.cart{display:flex;align-items:center;gap:12px;background:var(--soft);padding:12px 14px}
+.cart b{font:400 22px var(--fd)}
+.cart .sp{flex:1}
+#cmd.hint{animation:hint 1.4s infinite}
+.ord{border:1px solid var(--line);padding:10px 12px;font-size:13px}
+.ord .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.badge{color:#fff;font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:50px;margin-left:auto}
+.track{display:flex;align-items:center;gap:0;margin:8px 0 2px}
+.track i{width:12px;height:12px;border-radius:50%;background:var(--line2);flex:none;transition:background .3s}
+.track s{flex:1;height:3px;background:var(--line2);transition:background .3s}
+.track .on{background:var(--ok)}
+.tl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)}
+.empty{color:var(--mut2);font-size:13px;text-align:center;padding:16px;border:1px dashed var(--line2)}
+.ord.new{border-color:var(--y);box-shadow:inset 5px 0 0 var(--y)}
+.acts{display:flex;gap:8px;margin-top:8px}
+.acts .btn.hint{animation:hint 1.4s infinite}
+/* API */
+.eps{display:flex;flex-direction:column;gap:5px}
+.ep{display:flex;gap:8px;align-items:center;font:600 12px var(--fm);padding:6px 9px;border:1px solid var(--line);transition:background .2s,border-color .2s}
+.ep em{font-style:normal;color:#fff;padding:1px 6px;font-size:10.5px;border-radius:3px;min-width:46px;text-align:center}
+.ep.on{background:var(--y3);border-color:var(--y)}
+.ep .d{margin-left:auto;color:var(--mut2);font-weight:400;font-family:var(--fb);font-size:11.5px}
+.ep.on .d::before{content:"● ";color:var(--ok)}
+.tbl{width:100%;border-collapse:collapse;font:11.5px var(--fm)}
+.tbl th{background:var(--k);color:var(--y);text-align:left;padding:5px 8px;font-weight:600}
+.tbl td{border-bottom:1px solid var(--line);padding:5px 8px}
+.tbl tr.flash td{animation:fl 1.4s}
+@keyframes fl{0%{background:var(--y)}100%{background:transparent}}
+.log{background:#0d0f14;color:#d8dde6;font:11.5px/1.6 var(--fm);padding:10px 12px;height:150px;overflow:auto;border:1px solid #000}
+.log .t{color:#6e7681}
+/* fournisseur */
+.stockrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12.5px;align-items:center}
+.stockrow .bar{grid-column:1/-1;height:6px;background:var(--line)}
+.stockrow .bar i{display:block;height:100%;background:var(--ok);transition:width .5s}
+.guide{position:sticky;top:calc(var(--top) + 8px);z-index:20;margin-bottom:18px}
+.guide .caption{border-left:6px solid var(--y)}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan du campus · Portes ouvertes CESI</title>
+  <meta name="description" content="Campus : le plan du campus et où manger. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Bibliothèques externes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/plan-campus.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/plan-campus.js"></script>
+</head>
+<body data-page="plan" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">15</span>
+  <span class="kicker"><i></i>Démo 15 · Le campus</span>
+  <h1 class="t"><span>Où manger</span> autour du CESI ?</h1>
+  <p class="lead">Campus CESI Rouen · 80 avenue Edmund Halley, Technopôle du Madrillet, Saint-Étienne-du-Rouvray. Cliquez sur un lieu pour voir où il se trouve et combien de temps il faut à pied.</p>
+  <div class="park"><div class="p">P</div><div><b>⚠ Le parking du CESI est limité</b><br>Les places partent vite le matin : venez tôt, faites du covoiturage ou prenez les transports en commun.</div></div>
+</div></section>
+
+<main class="wrap main">
+  <section class="card">
+    <div class="mapbar">
+      <button type="button" data-v="sat" class="on">🛰️ Vue du dessus</button>
+      <button type="button" data-v="plan">🗺️ Plan</button>
+      <button type="button" data-v="schema">📐 Schéma</button>
+      <button type="button" data-edit="1">✏️ Ajuster les repères</button>
+      <span class="note" id="note">Distances à vol d'oiseau depuis le CESI</span>
+    </div>
+    <div id="editbar"><b>Mode réglage :</b> glissez les repères à la bonne place. C'est enregistré dans ce navigateur. <span style="flex:1"></span><button type="button" id="copyPos">📋 Copier les positions</button><button type="button" id="resetPos">↺ Positions d'origine</button><button type="button" id="doneEdit">✓ Terminé</button></div>
+    <div id="map"></div>
+    <svg id="schema" viewBox="0 0 900 620" role="img" aria-label="Schéma des lieux autour du CESI"></svg>
+  </section>
+  <aside id="list"></aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+</body>
+</html>

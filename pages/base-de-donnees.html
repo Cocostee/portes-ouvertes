@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Base de données · Portes ouvertes CESI</title>
+  <meta name="description" content="Base de données : merise et requêtes SQL à exécuter. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/base-de-donnees.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/base-de-donnees.js"></script>
+</head>
+<body data-page="bdd" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum">05</span>
+  <span class="kicker"><i></i>Démo 05 · Bac+2 · Base de données</span>
+  <h1 class="t"><span>Concevoir</span> et interroger une base</h1>
+  <p class="lead">Toute appli garde ses données dans une base. D'abord on la <b>conçoit</b> avec la méthode <b>Merise</b> (MCD → MLD → SQL), puis on l'<b>interroge</b> en SQL. La base de la cave à vin tourne ici, dans votre navigateur : à vous d'écrire des requêtes !</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Merise : du schéma aux tables</h2>
+  <p class="muted" style="margin:6px 0 14px">Une cave à vin : des clients passent des commandes, une commande contient des vins, chaque vin est produit par un domaine. Avancez étape par étape.</p>
+  <div class="mer">
+    <div class="card">
+      <div class="toolbar" style="padding:12px 14px;border-bottom:1px solid var(--line)">
+        <button type="button" class="btn btn-y btn-sm" id="mNext">▶ Étape suivante</button>
+        <button type="button" class="btn btn-o btn-sm" id="mReset">↺ Revenir au MCD</button>
+        <span class="sp"></span><span class="tag" id="mTag">MCD</span>
+      </div>
+      <svg class="mcd" id="mcd" viewBox="0 0 1000 500" role="img" aria-label="Modèle Merise de la cave à vin"></svg>
+      <pre class="code" id="mpd" style="border:0"></pre>
+    </div>
+    <aside class="card rules" id="rules"></aside>
+  </div>
+
+  <h2 class="s"><span>2.</span> À vous : des requêtes SQL</h2>
+  <p class="muted" style="margin:10px 0 24px">Choisissez une requête toute faite ou écrivez la vôtre (uniquement des <b>SELECT</b> : on lit, on ne casse rien). Cliquez sur un nom de table ou de colonne pour l'ajouter.</p>
+  <div class="lab">
+    <aside class="card schema" id="schema"></aside>
+    <div>
+      <div class="presets" id="presets"></div>
+      <div class="ed"><div class="bar"><span>cave.db · SQLite</span><span class="sp"></span><span>Ctrl + Entrée</span><button type="button" class="btn btn-y btn-sm" id="run">▶ Exécuter</button></div>
+        <textarea id="sql" spellcheck="false" aria-label="Requête SQL"></textarea></div>
+      <p class="expl" id="expl"></p>
+      <div class="muted" style="font-size:12px;margin-top:12px">Ordre dans lequel la base exécute vraiment la requête :</div>
+      <div class="pipe" id="pipe"></div>
+      <div class="res" id="res"><div class="empty">Le résultat s'affichera ici.</div></div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.17.0/sql-wasm.js"></script>
+
+</body>
+</html>

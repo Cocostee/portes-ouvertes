@@ -1,130 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CI/CD · Portes ouvertes CESI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/po.css">
-<script src="assets/js/po.js"></script>
-<style>
-.cicd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:26px}
-@media (max-width:900px){.cicd{grid-template-columns:1fr}}
-.cicd .card{padding:18px 20px}
-.cicd .big{font:400 46px/1 var(--fd)}
-.scen{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.scen button{all:unset;cursor:pointer;font:600 13px var(--fb);padding:8px 14px;border:1px solid var(--line2);border-radius:50px;background:#fff;display:inline-flex;gap:6px;align-items:center}
-.scen button:hover{border-color:var(--k)}
-.scen button.on{background:var(--k);color:var(--y);border-color:var(--k)}
-.scen button:disabled{opacity:.4;cursor:not-allowed}
-.runbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
-.commit{display:flex;gap:10px;align-items:center;font-size:13px;min-width:0}
-.commit .av{width:32px;height:32px;border-radius:50%;background:var(--lav);display:grid;place-items:center;font-weight:800;flex:none}
-.commit code{font:600 12px var(--fm);background:var(--soft);padding:2px 6px}
-.status{font:700 11.5px var(--fb);text-transform:uppercase;letter-spacing:.06em;padding:5px 12px;border-radius:50px;background:var(--soft);color:var(--mut)}
-.status.run{background:#fff1db;color:#9a5a00}.status.ok{background:var(--ok);color:#fff}.status.ko{background:var(--ko);color:#fff}.status.wait{background:var(--lav);color:#000}
-.timer{font:700 14px var(--fm)}
-/* pipeline */
-.pipe{display:flex;gap:30px;overflow-x:auto;padding:20px 18px 22px;scroll-behavior:smooth}
-.stg{flex:none;width:198px;display:flex;flex-direction:column;gap:9px;position:relative}
-.stg h4{margin:0 0 2px;font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);display:flex;gap:6px;align-items:center}
-.stg h4 span{background:var(--k);color:var(--y);width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:10px}
-.stg:not(:last-child)::after{content:"";position:absolute;right:-30px;top:44px;width:30px;height:2px;background:var(--line2)}
-.stg.done:not(:last-child)::after{background:var(--ok)}
-.job{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line2);padding:9px 10px;font-size:13px;position:relative;transition:border-color .2s,box-shadow .2s,opacity .2s}
-.job:hover{border-color:var(--k)}
-.job.sel{box-shadow:0 5px 0 var(--lav);border-color:var(--k)}
-.job .ic{font-size:17px;flex:none;width:22px;text-align:center}
-.job .nm{flex:1;min-width:0;line-height:1.2}
-.job .nm b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.job .nm small{color:var(--mut);font:11px var(--fm)}
-.job .st{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;border:2px solid var(--line2);color:#fff}
-.job.queued .st{border-style:dashed}
-.job.running{border-color:#ef8a00}
-.job.running .st{border:2.5px solid #ef8a00;border-right-color:transparent;animation:sp .7s linear infinite}
-.job.ok .st{background:var(--ok);border-color:var(--ok)}.job.ok .st::before{content:"✓"}
-.job.ko{border-color:var(--ko);background:var(--ko2)}.job.ko .st{background:var(--ko);border-color:var(--ko)}.job.ko .st::before{content:"✕"}
-.job.skip{opacity:.45}.job.skip .st{background:var(--mut2);border-color:var(--mut2)}.job.skip .st::before{content:"–"}
-.job.wait{border-color:var(--lav);background:var(--lav2)}.job.wait .st{background:var(--lav);border-color:var(--lav)}.job.wait .st::before{content:"⏸";font-size:9px;color:#000}
-.job .bar{position:absolute;left:0;bottom:0;height:3px;background:#ef8a00;width:0}
-.job.hidden{display:none}
-.approve{display:none;flex-direction:column;gap:6px;background:var(--lav2);border:1px solid var(--lav);padding:9px}
-.approve.on{display:flex}
-.approve p{margin:0;font-size:12px}
-.below{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-top:18px}
-@media (max-width:1000px){.below{grid-template-columns:1fr}}
-#logs{height:380px;flex:none}
-#logs .j{color:#d2a8ff}
-.det{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-height:380px}
-.det h3{margin:0;font:400 24px var(--fd);text-transform:uppercase;display:flex;gap:10px;align-items:center}
-.det dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:14px}
-.det dt{font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding-top:3px}
-.det dd{margin:0}
-.det .code{font-size:11.5px;max-height:220px}
-.fixbox{display:none}.fixbox.on{display:block}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);padding:10px 16px;border-top:1px solid var(--line)}
-.legend span{display:inline-flex;gap:6px;align-items:center}
-.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
-details.yaml summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px;font:400 20px var(--fd);text-transform:uppercase}
-details.yaml summary::-webkit-details-marker{display:none}
-details.yaml summary::after{content:"＋";margin-left:auto}
-details.yaml[open] summary::after{content:"－"}
-details.yaml .code{max-height:560px;border:0}
-.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-@media (max-width:900px){.lessons{grid-template-columns:1fr}}
-.lessons .card{padding:16px 18px;font-size:14px}
-</style>
-</head>
-<body data-page="cicd">
+/**
+ * Page : Démo 13 · CI/CD
+ * Tests, sécurité et déploiement automatiques
+ */
+(function () {
+  'use strict';
 
-<section class="hero"><div class="wrap"><span class="bignum">04</span>
-  <span class="kicker"><i></i>Démo 04 · DevOps</span>
-  <h1 class="t"><span>La pipeline</span> CI/CD complète</h1>
-  <p class="lead">Chaque <b>git push</b> déclenche une chaîne automatique : qualité, tests, sécurité, analyse Sonar, image Docker scannée par Trivy, déploiement en préproduction, tests de bout en bout, puis production. Choisissez un scénario, lancez, et cliquez sur n'importe quelle étape.</p>
-</div></section>
-
-<section class="wrap">
-  <div class="cicd">
-    <div class="card yt"><div class="big">CI</div><h3 class="s" style="margin:6px 0 4px">Intégration continue</h3><p class="muted" style="margin:0">À chaque modification du code, on vérifie automatiquement qu'il compile, qu'il passe les tests et qu'il est sûr. Un problème est détecté en minutes, pas en semaines.</p></div>
-    <div class="card yt"><div class="big">CD</div><h3 class="s" style="margin:6px 0 4px">Déploiement continu</h3><p class="muted" style="margin:0">Si tout est vert, l'application est empaquetée (image Docker), testée en préproduction puis mise en ligne, avec retour arrière automatique si ça casse.</p></div>
-  </div>
-
-  <h2 class="s"><span>1.</span> Choisissez un scénario</h2>
-  <div class="scen" id="scen"></div>
-
-  <div class="card">
-    <div class="runbar">
-      <div class="commit"><div class="av">LM</div><div><b id="cmsg">feat: ajout du panier</b><div class="muted" style="font-size:12px">Léa M. · branche <code>main</code> · commit <code id="csha">a3f9c21</code></div></div></div>
-      <span style="flex:1"></span>
-      <span class="timer" id="timer">00:00</span>
-      <span class="status" id="status">Prêt</span>
-      <div class="speed" data-speed></div>
-      <button type="button" class="btn btn-y" id="run">▶ git push</button>
-      <button type="button" class="btn btn-k btn-sm" id="fix" style="display:none">🔧 Corriger et relancer</button>
-    </div>
-    <div class="pipe" id="pipe"></div>
-    <div class="legend"><span><i style="border:2px dashed #ccc"></i>en attente</span><span><i style="background:#ef8a00"></i>en cours</span><span><i style="background:var(--ok)"></i>réussi</span><span><i style="background:var(--ko)"></i>échec (bloque la suite)</span><span><i style="background:var(--lav)"></i>attend une validation humaine</span><span style="margin-left:auto">Durées simulées (en vrai : 8 à 15 min)</span></div>
-  </div>
-
-  <div class="below">
-    <div class="term"><div class="bar"><i></i><i></i><i></i><span>Journal de la pipeline · GitHub Actions</span></div><div class="out" id="logs"><span class="m">Cliquez sur « git push » pour lancer la pipeline.</span></div></div>
-    <div class="card"><div class="det" id="det"></div></div>
-  </div>
-
-  <h2 class="s" style="margin-top:34px"><span>2.</span> Ce qu'il faut retenir</h2>
-  <div class="lessons">
-    <div class="card yt"><h3 class="s">🧱 Échouer tôt</h3>Les étapes rapides (lint, tests unitaires) passent en premier. Plus un bug est trouvé tard, plus il coûte cher : en production, c'est un client qui le trouve.</div>
-    <div class="card yt"><h3 class="s">🛡️ La sécurité partout</h3>Secrets (Gitleaks), code (SAST), dépendances (SCA), image (Trivy), appli en marche (ZAP). C'est le <b>DevSecOps</b> : la sécurité intégrée à chaque étape.</div>
-    <div class="card yt"><h3 class="s">🔁 Toujours un plan B</h3>Déploiement progressif, tests de fumée après la mise en ligne, et retour automatique à la version précédente si quelque chose ne va pas.</div>
-  </div>
-
-  <div class="note ko" style="margin-top:18px"><b>Cas réel · mars 2026 :</b> la GitHub Action officielle de Trivy a elle-même été piratée : des attaquants ont réécrit la plupart de ses tags de version (CVE-2026-33634) pour voler les secrets des pipelines qui l'utilisaient. Les projets qui « épinglaient » l'action sur un <b>SHA de commit complet</b> plutôt que sur un tag comme <code class="mono">@v0</code> n'ont pas été touchés. Leçon : même l'outil de sécurité fait partie de la chaîne d'approvisionnement ; on épingle par SHA, on donne le minimum de permissions et on préfère les jetons temporaires (OIDC) aux secrets permanents.</div>
-
-  <details class="card yaml" style="margin-top:18px"><summary>📄 Voir le fichier .github/workflows/ci-cd.yml complet</summary><pre class="code" id="yaml"></pre></details>
-</section>
-
-<script>
 PO.shell('cicd');
 PO.speedControl(PO.$('[data-speed]'));
 const {$, $$, esc} = PO;
@@ -398,6 +278,4 @@ const Y = `<span class="c"># .github/workflows/ci-cd.yml : version pédagogique 
 $('#yaml').innerHTML = Y;
 
 renderScen(); reset();
-</script>
-</body>
-</html>
+})();

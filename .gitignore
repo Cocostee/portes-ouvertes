@@ -1,0 +1,16 @@
+# Systèmes
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Node (outils de dev uniquement, aucune dépendance)
+node_modules/
+npm-debug.log*
+
+# Divers
+*.bundle
+_to_delete/

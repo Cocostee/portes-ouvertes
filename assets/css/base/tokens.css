@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Design tokens
+   Charte inspirée de cesi.fr : jaune #FBE216, noir, lavande #AFA5D1.
+   Polices libres proches de la charte : Anton (titres), Outfit (texte), JetBrains Mono (code).
+   ========================================================================== */
+:root{
+  --y:#FBE216; --y2:#fff7b0; --y3:#fffbe0;
+  --k:#0b0b0c; --ink:#111214; --mut:#5d626b; --mut2:#8b9099;
+  --line:#e6e6e6; --line2:#d6d6d6; --soft:#f5f5f5; --bg:#ffffff;
+  --lav:#AFA5D1; --lav2:#ece9f7; --pink:#F0869D; --slate:#526E7A;
+  --ok:#17914f; --ok2:#e3f5ea; --ko:#e0393e; --ko2:#fde8e8; --info:#2f6fde; --info2:#e6eefc; --warn:#ef8a00; --warn2:#fff1db;
+  --fd:"Anton",Impact,"Arial Narrow",sans-serif;
+  --fb:"Outfit",Arial,Helvetica,sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --top:64px;
+  color-scheme:light;
+}

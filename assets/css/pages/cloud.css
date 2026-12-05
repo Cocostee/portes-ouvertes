@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Page : Démo 12 · Cloud
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.sec{margin-top:88px}
+.sec:first-of-type{margin-top:14px}
+.sec:first-of-type{margin-top:0}
+/* 1. modèles de service */
+.models{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px}
+@media (max-width:1000px){.models{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column-reverse;gap:5px;padding:16px}
+.lay{display:flex;align-items:center;gap:10px;padding:10px 14px;font:600 14px var(--fb);border:1px solid var(--line);position:relative;overflow:hidden;transition:color .35s}
+.lay::before{content:"";position:absolute;inset:0;background:var(--y);transform:scaleX(1);transform-origin:left;transition:transform .45s,background .45s;z-index:0}
+.lay.prov::before{background:var(--lav)}
+.lay > *{position:relative;z-index:1}
+.lay .who{margin-left:auto;font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:50px;background:#fff}
+.legend2{display:flex;gap:16px;padding:0 16px 14px;font-size:13px}
+.legend2 i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.mdesc{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mdesc h3{margin:0;font:400 28px var(--fd);text-transform:uppercase}
+.mdesc .pz{font-size:42px}
+/* 2. parts de marché */
+.mk{padding:18px 20px}
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.br{display:grid;grid-template-columns:170px minmax(0,1fr) 60px;gap:12px;align-items:center;font-weight:700}
+.br .t{height:34px;background:var(--soft);position:relative}
+.br .t i{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.br .v{font:400 26px var(--fd);text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (max-width:800px){.kpis{grid-template-columns:1fr}}
+.kpi{border:1px solid var(--line);padding:14px 16px}
+.kpi b{display:block;font:400 34px var(--fd)}
+/* 3. comparateur */
+.needs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.needs button{all:unset;cursor:pointer;font:600 13.5px var(--fb);padding:9px 15px;border:1px solid var(--line2);border-radius:50px;background:#fff}
+.needs button:hover{border-color:var(--k)}
+.needs button.on{background:var(--k);color:var(--y);border-color:var(--k)}
+.provs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.provs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.provs{grid-template-columns:1fr 1fr}}
+.pv{border:1px solid var(--line);border-top:6px solid var(--c);padding:14px;min-height:150px;display:flex;flex-direction:column;gap:6px;background:#fff;perspective:600px}
+.pv .nm{font:700 12px var(--fb);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.pv .sv{font:400 22px/1.15 var(--fd);text-transform:uppercase}
+.pv .fr{align-self:flex-start;font:700 10px var(--fb);background:var(--k);color:var(--y);padding:2px 8px;border-radius:50px}
+.pv.flip{animation:flip .55s}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg);opacity:.2}100%{transform:none}}
+.pv small{color:var(--mut);font-size:12.5px;margin-top:auto}
+/* 4. architecture */
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+@media (max-width:1050px){.arch{grid-template-columns:1fr}}
+.cost{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.cost .big{font:400 46px/1 var(--fd)}
+.cost .row{display:flex;justify-content:space-between;font-size:14px;border-bottom:1px solid var(--line);padding:6px 0}
+/* 5. régions */
+.reg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}
+@media (max-width:1000px){.reg{grid-template-columns:1fr}}
+.pings{display:flex;flex-direction:column;gap:9px;padding:16px}
+.pg{display:grid;grid-template-columns:180px minmax(0,1fr) 80px;gap:12px;align-items:center;font-size:14px;cursor:pointer}
+.pg .t{height:24px;background:var(--soft);position:relative;overflow:hidden}
+.pg .t i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--k)}
+.pg .t s{position:absolute;top:6px;width:12px;height:12px;border-radius:50%;background:var(--y);left:-14px}
+.pg .ms{font:700 14px var(--fm);text-align:right}
+.pg:hover b{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px}

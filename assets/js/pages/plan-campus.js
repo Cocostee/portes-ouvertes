@@ -1,87 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plan du campus · Portes ouvertes CESI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/css/po.css">
-<script src="assets/js/po.js"></script>
-<style>
-.park{display:flex;gap:16px;align-items:center;background:var(--k);color:#fff;padding:14px 18px;margin-top:18px;max-width:820px}
-.park .p{flex:none;width:48px;height:48px;background:var(--y);color:#000;font:400 32px/48px var(--fd);text-align:center}
-.park b{color:var(--y);font:400 19px var(--fd);text-transform:uppercase;letter-spacing:.03em}
-.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px}
-@media (max-width:950px){.main{grid-template-columns:1fr}}
-.mapbar{display:flex;gap:8px;padding:12px 14px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
-.mapbar button{all:unset;cursor:pointer;font:700 11.5px var(--fb);text-transform:uppercase;letter-spacing:.04em;padding:8px 14px;border:1px solid var(--line2);border-radius:50px}
-.mapbar button:hover{border-color:var(--k)}
-.mapbar button.on{background:var(--y);border-color:var(--y);box-shadow:0 4px 0 var(--lav)}
-.mapbar .note{margin-left:auto;font-size:12px;color:var(--mut);background:none;border:0;padding:0}
-#map,#schema{height:640px;width:100%}
-#schema{display:none;background:var(--soft)}
-.pin{position:relative;width:0;height:0}
-.pin i{position:absolute;left:-20px;top:-20px;font-style:normal;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--c);display:grid;place-items:center;font-size:20px;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .2s}
-.pin span{position:absolute;top:24px;left:0;transform:translateX(-50%);background:var(--c);color:#fff;font:700 11.5px var(--fb);padding:2px 9px;border-radius:50px;box-shadow:0 2px 6px rgba(0,0,0,.3);white-space:nowrap}
-.pin.sel i{transform:scale(1.3)}
-.pin.big i{width:52px;height:52px;font-size:26px;left:-26px;top:-26px;border-width:4px}.pin.big span{top:31px;font-size:13px;color:#000}
-.pin.small i{width:32px;height:32px;font-size:16px;left:-16px;top:-16px}
-.pin.lr span{left:22px;top:-11px;transform:none}.pin.ll span{left:auto;right:22px;top:-11px;transform:none}
-.edit .pin i{cursor:grab;outline:3px dashed #fff;outline-offset:2px}
-#editbar{display:none;gap:8px;align-items:center;padding:10px 14px;background:var(--y3);border-bottom:1px solid var(--line);font-size:13px}
-#editbar.on{display:flex;flex-wrap:wrap}
-#editbar button{all:unset;cursor:pointer;font:700 11px var(--fb);text-transform:uppercase;padding:6px 12px;border:1px solid var(--line2);border-radius:50px;background:#fff}
-#editbar #doneEdit{background:var(--y);border-color:var(--y)}
-#map.z16 .pin.small,#map.z17 .pin.small{display:none}
-#map.z16 .pin.minor span{display:none}
-#map.z16 .pin.minor i{width:30px;height:30px;font-size:15px;left:-15px;top:-15px}
-.leaflet-container{font-family:var(--fb)}
-.leaflet-popup-content{font:13px/1.45 var(--fb);margin:10px 14px}
-.leaflet-popup-content b{font-size:14px}
-.leaflet-popup-content-wrapper{border-radius:0}
-aside{display:flex;flex-direction:column;gap:10px;min-width:0}
-.pl{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);padding:12px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.pl:hover,.pl.sel{transform:translateX(-3px);box-shadow:0 5px 0 var(--lav)}
-.pl .top{display:flex;gap:10px;align-items:center}
-.pl .em{font-size:24px}
-.pl b{display:block;font-size:14.5px}
-.pl .d{font-size:12px;color:var(--mut)}
-.pl .km{margin-left:auto;text-align:right;font-weight:800;font-size:13px;white-space:nowrap}
-.pl .km small{display:block;font-weight:500;color:var(--mut);font-size:11px}
-.pl .info{font-size:12.5px;color:var(--mut);margin-top:6px}
-.pl a{font-size:12px;font-weight:700;color:#000;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:3px;margin-right:12px}
-.src{font-size:11px;color:var(--mut);padding:4px 2px}
-</style>
-</head>
-<body data-page="plan">
+/**
+ * Page : Démo 15 · Campus
+ * Le plan du campus et où manger
+ */
+(function () {
+  'use strict';
 
-<section class="hero"><div class="wrap"><span class="bignum">06</span>
-  <span class="kicker"><i></i>Démo 06 · Le campus</span>
-  <h1 class="t"><span>Où manger</span> autour du CESI ?</h1>
-  <p class="lead">Campus CESI Rouen · 80 avenue Edmund Halley, Technopôle du Madrillet, Saint-Étienne-du-Rouvray. Cliquez sur un lieu pour voir où il se trouve et combien de temps il faut à pied.</p>
-  <div class="park"><div class="p">P</div><div><b>⚠ Le parking du CESI est limité</b><br>Les places partent vite le matin : venez tôt, faites du covoiturage ou prenez les transports en commun.</div></div>
-</div></section>
-
-<main class="wrap main">
-  <section class="card">
-    <div class="mapbar">
-      <button type="button" data-v="sat" class="on">🛰️ Vue du dessus</button>
-      <button type="button" data-v="plan">🗺️ Plan</button>
-      <button type="button" data-v="schema">📐 Schéma</button>
-      <button type="button" data-edit="1">✏️ Ajuster les repères</button>
-      <span class="note" id="note">Distances à vol d'oiseau depuis le CESI</span>
-    </div>
-    <div id="editbar"><b>Mode réglage :</b> glissez les repères à la bonne place. C'est enregistré dans ce navigateur. <span style="flex:1"></span><button type="button" id="copyPos">📋 Copier les positions</button><button type="button" id="resetPos">↺ Positions d'origine</button><button type="button" id="doneEdit">✓ Terminé</button></div>
-    <div id="map"></div>
-    <svg id="schema" viewBox="0 0 900 620" role="img" aria-label="Schéma des lieux autour du CESI"></svg>
-  </section>
-  <aside id="list"></aside>
-</main>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script>
 PO.shell('plan');
 // Emplacements récupérés sur Google Maps (déc. 2026). Horaires indicatifs, à vérifier.
 let CESI = [49.38264, 1.07486];
@@ -214,6 +137,4 @@ $('#copyPos').addEventListener('click', async e => {
 });
 drawSchema();
 if (!initMap()){ show('schema'); $('#note').textContent = 'Carte indisponible ici : schéma affiché.'; }
-</script>
-</body>
-</html>
+})();

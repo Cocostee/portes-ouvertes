@@ -1,0 +1,7 @@
+/* ==========================================================================
+   Pied de page (composant Footer)
+   Mentions + lien vers la démo suivante.
+   ========================================================================== */
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 34px;color:var(--mut);font-size:13px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.foot b{color:var(--k)}

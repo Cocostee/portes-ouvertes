@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Page : Démo 07 · Agilité
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+svg.sc{display:block;width:100%;height:auto;font-family:var(--fb)}
+.st rect{fill:#fff;stroke:#111;stroke-width:1.6;transition:fill .3s}
+.st .t{font:700 14px var(--fb);text-anchor:middle}
+.st .s{font:11px var(--fm);fill:#6a6f78;text-anchor:middle}
+.st .i{font-size:22px;text-anchor:middle}
+.st.on rect,.st.on circle.c{fill:var(--y)}
+.st circle.c{fill:#fff;stroke:#111;stroke-width:1.8;transition:fill .3s}
+.rail{fill:none;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 6}
+.flowl{fill:none;stroke:#111;stroke-width:3.5;stroke-linecap:round}
+.flowl.done{stroke:#FBE216;transition:stroke .4s}
+.orbit{fill:none;stroke:#e0e0e0;stroke-width:1.5;stroke-dasharray:3 5}
+.day{font:400 30px var(--fd);text-anchor:middle}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:900px){.roles{grid-template-columns:1fr}}
+.roles .card{padding:14px 16px;font-size:14px}
+.roles .card b{display:block;font:400 19px var(--fd);text-transform:uppercase;margin:4px 0}
+/* kanban */
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px}
+@media (max-width:1000px){.kb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.col{background:var(--soft);border:1px solid var(--line);min-height:320px;display:flex;flex-direction:column;transition:background .2s,box-shadow .2s}
+.col.over{background:var(--y3);box-shadow:inset 0 0 0 2px var(--y)}
+.col.full{box-shadow:inset 0 0 0 2px var(--ko)}
+.col h4{margin:0;padding:10px 12px;font:400 16px var(--fd);text-transform:uppercase;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#fff}
+.col h4 small{font:700 11px var(--fb);color:var(--mut)}
+.col h4 small.ko{color:var(--ko)}
+.col .lst{padding:8px;display:flex;flex-direction:column;gap:8px;flex:1}
+.us{background:#fff;border:1px solid var(--line2);border-left:5px solid var(--info);padding:8px 10px;font-size:13px;cursor:grab;position:relative;user-select:none}
+.us:active{cursor:grabbing}
+.us.bug{border-left-color:var(--ko)}
+.us.blk{background:#fff5f5}
+.us.blk::after{content:"⛔ bloqué";position:absolute;right:6px;top:6px;font:700 10px var(--fb);color:var(--ko)}
+.us .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.us .pts{font:700 11px var(--fm);background:var(--k);color:var(--y);padding:1px 7px;border-radius:50px}
+.us .who{font-size:16px}
+.us .prog{height:4px;background:var(--line);margin-top:6px}
+.us .prog i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.us.moved{animation:mv .5s ease-out}
+@keyframes mv{from{transform:scale(.92);background:var(--y)}to{transform:none}}
+.shake{animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:26px}
+@media (max-width:1000px){.below{grid-template-columns:1fr}}
+.bd .ax{stroke:#111;stroke-width:1.2}
+.bd .gr{stroke:#eee}
+.bd text{font:11px var(--fm);fill:#6a6f78}
+.bd .ideal{fill:none;stroke:#9aa0a8;stroke-width:2;stroke-dasharray:6 5}
+.bd .real{fill:none;stroke:var(--info);stroke-width:3;stroke-linejoin:round}
+.bd .dot{fill:var(--info);stroke:#fff;stroke-width:2}
+.stand{display:flex;flex-direction:column;gap:8px;padding:14px;max-height:300px;overflow:auto}
+.bub{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;animation:bin .4s ease-out both}
+.bub .a{font-size:22px;line-height:1}
+.bub div{background:var(--soft);border:1px solid var(--line);padding:7px 11px;border-radius:0 12px 12px 12px}
+.bub.ev div{background:var(--ko2);border-color:#f3b4b6}
+.bub.ok div{background:var(--ok2);border-color:#a9dcbc}
+@keyframes bin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* cascade vs agile */
+.cmp{padding:16px 18px}
+.row{display:grid;grid-template-columns:120px repeat(12,minmax(0,1fr));gap:3px;align-items:center;margin-bottom:6px}
+.row>span:first-child{font:400 16px var(--fd);text-transform:uppercase}
+.row .cell{height:38px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font:700 10.5px var(--fb);text-align:center;overflow:hidden;transition:background .3s,color .3s;position:relative}
+.row .cell.ph{grid-column:span var(--n)}
+.row .cell.on{background:var(--k);color:var(--y)}
+.row .cell.ag.on{background:var(--y);color:#000}
+.row .cell.chg{background:var(--ko)!important;color:#fff!important}
+.months{display:grid;grid-template-columns:120px repeat(12,minmax(0,1fr));gap:3px;font:11px var(--fm);color:var(--mut);margin-bottom:6px}
+.months span{text-align:center}
+.cur{position:relative;height:0}
+.val{display:grid;grid-template-columns:120px minmax(0,1fr) 60px;gap:10px;align-items:center;margin-top:8px;font-size:13px}
+.val .g{height:14px;background:var(--line);position:relative}
+.val .g i{position:absolute;left:0;top:0;bottom:0;width:0;transition:width .4s}

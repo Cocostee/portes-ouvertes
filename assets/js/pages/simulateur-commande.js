@@ -1,121 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulateur de commande · Portes ouvertes CESI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/po.css">
-<script src="assets/js/po.js"></script>
-<style>
-#stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);gap:84px}
-@media (max-width:1100px){#stage{grid-template-columns:1fr;gap:40px}}
-.pan{display:flex;flex-direction:column}
-.pan .hd .who{font:700 11px var(--fb);letter-spacing:.06em;color:var(--mut)}
-.pan .body{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
-/* boutique */
-.wine{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);transition:border-color .2s}
-.wine:hover{border-color:var(--k)}
-.wine .n{flex:1;min-width:0}.wine .n b{display:block;font-size:14px}.wine .n span{font-size:12px;color:var(--mut)}
-.qty{display:flex;align-items:center;gap:6px}
-.qty button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);font-weight:800;font-size:16px}
-.qty button:hover:not(:disabled){background:var(--y);border-color:var(--y)}
-.qty button:disabled{opacity:.3;cursor:not-allowed}
-.qty output{min-width:18px;text-align:center;font-weight:800}
-.qty button.hint{animation:hint 1.4s infinite}
-@keyframes hint{0%,100%{box-shadow:0 0 0 0 rgba(251,226,22,.9)}60%{box-shadow:0 0 0 9px rgba(251,226,22,0)}}
-.cart{display:flex;align-items:center;gap:12px;background:var(--soft);padding:12px 14px}
-.cart b{font:400 22px var(--fd)}
-.cart .sp{flex:1}
-#cmd.hint{animation:hint 1.4s infinite}
-.ord{border:1px solid var(--line);padding:10px 12px;font-size:13px}
-.ord .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.badge{color:#fff;font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:50px;margin-left:auto}
-.track{display:flex;align-items:center;gap:0;margin:8px 0 2px}
-.track i{width:12px;height:12px;border-radius:50%;background:var(--line2);flex:none;transition:background .3s}
-.track s{flex:1;height:3px;background:var(--line2);transition:background .3s}
-.track .on{background:var(--ok)}
-.tl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)}
-.empty{color:var(--mut2);font-size:13px;text-align:center;padding:16px;border:1px dashed var(--line2)}
-.ord.new{border-color:var(--y);box-shadow:inset 5px 0 0 var(--y)}
-.acts{display:flex;gap:8px;margin-top:8px}
-.acts .btn.hint{animation:hint 1.4s infinite}
-/* API */
-.eps{display:flex;flex-direction:column;gap:5px}
-.ep{display:flex;gap:8px;align-items:center;font:600 12px var(--fm);padding:6px 9px;border:1px solid var(--line);transition:background .2s,border-color .2s}
-.ep em{font-style:normal;color:#fff;padding:1px 6px;font-size:10.5px;border-radius:3px;min-width:46px;text-align:center}
-.ep.on{background:var(--y3);border-color:var(--y)}
-.ep .d{margin-left:auto;color:var(--mut2);font-weight:400;font-family:var(--fb);font-size:11.5px}
-.ep.on .d::before{content:"● ";color:var(--ok)}
-.tbl{width:100%;border-collapse:collapse;font:11.5px var(--fm)}
-.tbl th{background:var(--k);color:var(--y);text-align:left;padding:5px 8px;font-weight:600}
-.tbl td{border-bottom:1px solid var(--line);padding:5px 8px}
-.tbl tr.flash td{animation:fl 1.4s}
-@keyframes fl{0%{background:var(--y)}100%{background:transparent}}
-.log{background:#0d0f14;color:#d8dde6;font:11.5px/1.6 var(--fm);padding:10px 12px;height:150px;overflow:auto;border:1px solid #000}
-.log .t{color:#6e7681}
-/* fournisseur */
-.stockrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12.5px;align-items:center}
-.stockrow .bar{grid-column:1/-1;height:6px;background:var(--line)}
-.stockrow .bar i{display:block;height:100%;background:var(--ok);transition:width .5s}
-.guide{position:sticky;top:calc(var(--top) + 8px);z-index:20;margin-bottom:18px}
-.guide .caption{border-left:6px solid var(--y)}
-</style>
-</head>
-<body data-page="simu">
+/**
+ * Page : Démo 04 · Simulateur
+ * Une commande traverse l'API en direct
+ */
+(function () {
+  'use strict';
 
-<section class="hero"><div class="wrap"><span class="bignum">02</span>
-  <span class="kicker"><i></i>Démo 02 · Simulateur</span>
-  <h1 class="t"><span>Commandez</span> du vin, suivez l'API</h1>
-  <p class="lead">Trois applications qui communiquent : la boutique du client, l'API qui gère les commandes et l'interface du fournisseur. À vous de jouer : chaque clic envoie une vraie requête animée.</p>
-</div></section>
-
-<section class="wrap">
-  <div class="guide"><div class="caption"><b>À faire</b><span id="guideTxt"></span><span style="flex:1"></span><span class="muted" style="color:#aaa;font-size:12px">Vitesse</span><div class="speed" data-speed style="border-color:#444"></div><button class="btn btn-y btn-sm" id="reset" type="button">↺ Réinitialiser</button></div></div>
-
-  <div id="stage">
-    <!-- CLIENT -->
-    <article class="card pan" id="pClient">
-      <div class="hd">🛒 Boutique<span class="sp"></span><span class="who">INTERFACE CLIENT</span></div>
-      <div class="body">
-        <div id="catalog"></div>
-        <div class="cart"><div><div id="cartTxt" class="muted" style="font-size:13px">Panier vide</div><b id="cartTot">0,00 €</b></div><span class="sp"></span><button class="btn btn-y" id="cmd" type="button" disabled>Commander</button></div>
-        <h3 class="s" style="margin:6px 0 0">Mes commandes</h3>
-        <div id="myOrders"></div>
-      </div>
-    </article>
-
-    <!-- API -->
-    <article class="card pan" id="pApi" style="border-top:6px solid var(--k)">
-      <div class="hd">⚙️ API Commandes<span class="sp"></span><span class="spin" id="spin" style="display:none"></span><span class="who">SERVEUR</span></div>
-      <div class="body">
-        <div class="eps">
-          <div class="ep" id="epPost"><em style="background:var(--ok)">POST</em>/commandes<span class="d">créer</span></div>
-          <div class="ep" id="epHook"><em style="background:var(--info)">HOOK</em>→ fournisseur<span class="d">prévenir</span></div>
-          <div class="ep" id="epPatch"><em style="background:var(--warn)">PATCH</em>/commandes/:id<span class="d">changer le statut</span></div>
-        </div>
-        <div><div class="muted" style="font-size:12px;margin-bottom:4px">Table <b class="mono">commandes</b> (base de données)</div>
-          <table class="tbl"><thead><tr><th>id</th><th>total</th><th>statut</th></tr></thead><tbody id="db"><tr><td colspan="3" style="color:var(--mut2)">vide</td></tr></tbody></table></div>
-        <div class="log" id="log" aria-live="polite"></div>
-      </div>
-    </article>
-
-    <!-- FOURNISSEUR -->
-    <article class="card pan" id="pSup">
-      <div class="hd">🏭 Fournisseur<span class="sp"></span><span class="who">BACK-OFFICE</span></div>
-      <div class="body">
-        <div class="muted" style="font-size:12px">Domaine des Coteaux · espace pro</div>
-        <h3 class="s" style="margin:0">Commandes reçues</h3>
-        <div id="supOrders"></div>
-        <h3 class="s" style="margin:6px 0 0">Stock</h3>
-        <div id="stock" style="display:flex;flex-direction:column;gap:8px"></div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<script>
 PO.shell('simu');
 PO.speedControl(PO.$('[data-speed]'));
 const {$, $$} = PO;
@@ -254,6 +143,4 @@ function guide(){
 }
 $('#reset').addEventListener('click', () => { if (!busy) init(); });
 init();
-</script>
-</body>
-</html>
+})();

@@ -78,7 +78,7 @@
 <section class="hero"><div class="wrap"><span class="bignum">03</span>
   <span class="kicker"><i></i>Démo 03 · Mobile & Docker</span>
   <h1 class="t"><span>Une appli mobile</span> de A à Z</h1>
-  <p class="lead">Une vraie appli de bibliothèque faite par des étudiants : app <b>Expo / React Native</b>, API <b>Bun + Elysia</b>, base <b>SQLite</b> via <b>Drizzle</b>. Puis on voit comment <b>Docker</b> la fait tourner partout pareil.</p>
+  <p class="lead">Une vraie appli de bibliothèque faite par des étudiants : app <b>Expo / React Native</b>, API <b>Node.js + Express</b> en <b>TypeScript</b>, base <b>SQLite</b> via <b>Drizzle</b>. Puis on voit comment <b>Docker</b> la fait tourner partout pareil.</p>
 </div></section>
 
 <section class="wrap">
@@ -94,8 +94,8 @@
       <div class="phone"><div class="screen" id="screen"></div></div>
       <div class="srv">
         <h3 class="s" style="margin:0">Le serveur</h3>
-        <div class="layer" id="L-api" style="--c:#FBE216"><span class="st">:3000</span><b>⚡ API Elysia (Bun)</b><small>routes /auth et /books · swagger</small></div>
-        <div class="layer" id="L-guard" style="--c:#AFA5D1"><span class="st">JWT</span><b>🔐 Vérification du jeton</b><small>onBeforeHandle → 401 si absent</small></div>
+        <div class="layer" id="L-api" style="--c:#FBE216"><span class="st">:3000</span><b>⚡ API Node.js · Express</b><small>TypeScript · routes /auth et /books</small></div>
+        <div class="layer" id="L-guard" style="--c:#AFA5D1"><span class="st">JWT</span><b>🔐 Vérification du jeton</b><small>middleware → 401 si absent</small></div>
         <div class="layer" id="L-svc" style="--c:#526E7A"><b>🧠 Service métier</b><small>AuthService · BookService</small></div>
         <div class="layer" id="L-orm" style="--c:#2f6fde"><b>🧩 Drizzle ORM</b><small>TypeScript → SQL</small></div>
         <div class="layer" id="L-db" style="--c:#17914f"><span class="st" id="dbRows">2 livres</span><b>🗄️ SQLite</b><small>fichier sqlite.db</small></div>
@@ -154,15 +154,18 @@ const CODE = {
 <span class="hl">  <span class="k">await</span> SecureStore.<span class="f">setItemAsync</span>(<span class="s">"token"</span>, data.token);</span>
   router.<span class="f">replace</span>(<span class="s">"/books"</span>);
 };`,
- 'auth.routes.ts': `<span class="c">// src/routes/auth.routes.ts : API Elysia</span>
-<span class="k">export const</span> authRoutes = <span class="k">new</span> <span class="f">Elysia</span>({ prefix: <span class="s">"/auth"</span> })
-  .<span class="f">use</span>(<span class="f">jwt</span>({ secret: Bun.env.JWT_SECRET }))
-<span class="hl">  .<span class="f">post</span>(<span class="s">"/login"</span>, <span class="k">async</span> ({ body, jwt }) => {</span>
-<span class="hl">    <span class="k">const</span> user = <span class="k">await</span> AuthService.<span class="f">findByEmail</span>(body.email);</span>
-<span class="hl">    <span class="k">const</span> ok = <span class="k">await</span> Bun.password.<span class="f">verify</span>(body.password, user.hash); <span class="c">// argon2</span></span>
-    <span class="k">if</span> (!ok) <span class="k">return</span> <span class="f">error</span>(<span class="n">401</span>);
-<span class="hl">    <span class="k">return</span> { token: <span class="k">await</span> jwt.<span class="f">sign</span>({ sub: user.id }) };</span>
-  });`,
+ 'auth.routes.ts': `<span class="c">// src/routes/auth.routes.ts : API Node.js + Express</span>
+<span class="k">import</span> { Router } <span class="k">from</span> <span class="s">"express"</span>;
+<span class="k">import</span> jwt <span class="k">from</span> <span class="s">"jsonwebtoken"</span>;
+<span class="k">import</span> argon2 <span class="k">from</span> <span class="s">"argon2"</span>;
+
+<span class="k">export const</span> authRoutes = <span class="f">Router</span>();
+<span class="hl">authRoutes.<span class="f">post</span>(<span class="s">"/login"</span>, <span class="k">async</span> (req, res) => {</span>
+<span class="hl">  <span class="k">const</span> user = <span class="k">await</span> AuthService.<span class="f">findByEmail</span>(req.body.email);</span>
+<span class="hl">  <span class="k">const</span> ok = user && <span class="k">await</span> argon2.<span class="f">verify</span>(user.hash, req.body.password);</span>
+  <span class="k">if</span> (!ok) <span class="k">return</span> res.<span class="f">status</span>(<span class="n">401</span>).<span class="f">json</span>({ error: <span class="s">"Identifiants invalides"</span> });
+<span class="hl">  res.<span class="f">json</span>({ token: jwt.<span class="f">sign</span>({ sub: user.id }, process.env.JWT_SECRET) });</span>
+});`,
  'api.ts': `<span class="c">// lib/api.ts : client HTTP de l'appli</span>
 <span class="k">export const</span> api = axios.<span class="f">create</span>({ baseURL: API_URL });
 
@@ -182,19 +185,22 @@ api.interceptors.request.<span class="f">use</span>(<span class="k">async</span>
   mutationFn: (b) => api.<span class="f">post</span>(<span class="s">"/books"</span>, b),
   onSuccess: () => qc.<span class="f">invalidateQueries</span>({ queryKey: [<span class="s">"books"</span>] }),
 });`,
- 'books.routes.ts': `<span class="c">// src/routes/books.routes.ts</span>
-<span class="k">export const</span> booksRoutes = <span class="k">new</span> <span class="f">Elysia</span>({ prefix: <span class="s">"/books"</span> })
-<span class="hl">  .<span class="f">onBeforeHandle</span>(({ user, set }) => {</span>
-<span class="hl">    <span class="k">if</span> (!user) { set.status = <span class="n">401</span>; <span class="k">return</span> <span class="s">"Non autorisé"</span>; }</span>
-  })
-  .<span class="f">get</span>(<span class="s">"/"</span>, bookController.index)
-  .<span class="f">post</span>(<span class="s">"/"</span>, bookController.store, {
-    body: t.<span class="f">Object</span>({
-      title: t.<span class="f">String</span>(),
-      publishedYear: t.<span class="f">Optional</span>(t.<span class="f">Numeric</span>()),
-      authorId: t.<span class="f">Numeric</span>(),
-    }),
-  });`,
+ 'books.routes.ts': `<span class="c">// src/routes/books.routes.ts : Express + TypeScript</span>
+<span class="k">export const</span> booksRoutes = <span class="f">Router</span>();
+
+<span class="c">// middleware : s'exécute avant chaque route /books</span>
+<span class="hl">booksRoutes.<span class="f">use</span>((req, res, next) => {</span>
+<span class="hl">  <span class="k">const</span> token = req.headers.authorization?.<span class="f">split</span>(<span class="s">" "</span>)[<span class="n">1</span>];</span>
+<span class="hl">  <span class="k">try</span> { req.user = jwt.<span class="f">verify</span>(token, process.env.JWT_SECRET); <span class="f">next</span>(); }</span>
+<span class="hl">  <span class="k">catch</span> { res.<span class="f">status</span>(<span class="n">401</span>).<span class="f">json</span>({ error: <span class="s">"Non autorisé"</span> }); }</span>
+});
+
+booksRoutes.<span class="f">get</span>(<span class="s">"/"</span>, bookController.index);
+booksRoutes.<span class="f">post</span>(<span class="s">"/"</span>, <span class="f">validate</span>(z.<span class="f">object</span>({
+  title: z.<span class="f">string</span>(),
+  publishedYear: z.<span class="f">number</span>().<span class="f">optional</span>(),
+  authorId: z.<span class="f">number</span>(),
+})), bookController.store);`,
  'book.service.ts': `<span class="c">// src/services/book.service.ts : Drizzle ORM</span>
 <span class="k">export const</span> BookService = {
   <span class="f">list</span>: (userId) =>
@@ -271,7 +277,7 @@ async function loadBooks(){
   cap('Liste', 'React Query appelle GET /books. L\'intercepteur axios ajoute « Authorization: Bearer … ».');
   await PO.sleep(400); showCode('api.ts');
   lit('L-api'); await pk('.phone', '#L-api', 'GET /books + Bearer', '#2f6fde', -40);
-  showCode('books.routes.ts', '<b>onBeforeHandle</b> s\'exécute avant chaque route /books : pas de jeton valide, pas de données.');
+  showCode('books.routes.ts', 'Le <b>middleware</b> s\'exécute avant chaque route /books : pas de jeton valide, pas de données.');
   lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', -1);
   cap('Jeton valide', 'Le jeton est vérifié : on sait que c\'est Léa (sub = 42). On lit SES livres.');
   await down(['L-guard','L-svc','L-orm','L-db'], '#526E7A');
@@ -284,7 +290,7 @@ const addBook = () => guard(async () => {
   showCode('books.tsx', '<b>useMutation</b> envoie le livre ; en cas de succès on invalide le cache « books » pour recharger la liste.');
   cap('Ajout', `POST /books avec { title: "${title}", authorId: 3 } et le jeton.`);
   lit('L-api'); await pk('.phone', '#L-api', 'POST /books', '#2f6fde', -40);
-  showCode('books.routes.ts', 'Elysia <b>valide le corps</b> de la requête avec t.Object : un titre manquant donnerait une erreur 422.');
+  showCode('books.routes.ts', 'L\'API <b>valide le corps</b> de la requête avec zod : un titre manquant donnerait une erreur 400.');
   lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', -1);
   showCode('book.service.ts', 'Drizzle traduit l\'appel TypeScript en requête SQL <b>INSERT … RETURNING</b>.');
   cap('Insertion', 'Le service insère le livre via Drizzle dans SQLite.');
@@ -299,7 +305,7 @@ const addBook = () => guard(async () => {
   cap('Étape 3', 'Le livre apparaît. Essayez maintenant « Tester sans jeton ».');
 });
 const noToken = () => guard(async () => {
-  showCode('books.routes.ts', 'Sans jeton, <b>onBeforeHandle</b> coupe la requête avant même d\'appeler le service : la base n\'est jamais touchée.');
+  showCode('books.routes.ts', 'Sans jeton, le <b>middleware</b> coupe la requête avant même d\'appeler le service : la base n\'est jamais touchée.');
   cap('Sans jeton', 'On envoie GET /books SANS l\'en-tête Authorization…');
   lit('L-api'); await pk('.phone', '#L-api', 'GET /books (sans jeton)', '#8b9099', -40);
   lit('L-guard'); await pk('#L-api', '#L-guard', '', '#7d70b5', -1);

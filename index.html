@@ -99,7 +99,7 @@
       <a class="demo reveal" href="simulateur_commande_vin.html"><div class="vis v-cart"><span>🍷</span><span>⚙️</span><span>📦</span></div><span class="num">02</span>
         <div class="bd"><span class="chips"><span class="tag">Interactif</span></span><b>Simulateur de commande</b><p>Vous êtes le client puis le fournisseur : chaque clic part vers l'API, en direct.</p><span class="go">Ouvrir →</span></div></a>
       <a class="demo reveal" href="mobile_docker.html"><div class="vis v-phone"><i></i></div><span class="num">03</span>
-        <div class="bd"><span class="chips"><span class="tag">Expo</span><span class="tag">Bun</span><span class="tag">Docker</span></span><b>Mobile &amp; Docker</b><p>Une vraie appli mobile et son API, puis la différence entre machines virtuelles et conteneurs.</p><span class="go">Ouvrir →</span></div></a>
+        <div class="bd"><span class="chips"><span class="tag">Expo</span><span class="tag">Node.js</span><span class="tag">Docker</span></span><b>Mobile &amp; Docker</b><p>Une vraie appli mobile et son API, puis la différence entre machines virtuelles et conteneurs.</p><span class="go">Ouvrir →</span></div></a>
       <a class="demo reveal" href="cicd.html"><div class="vis v-pipe"><i></i><em></em><i style="animation-delay:.5s"></i><em></em><i style="animation-delay:1s"></i><em></em><i style="animation-delay:1.5s"></i><em></em><i style="animation-delay:2s"></i><em></em><i style="animation-delay:2.5s"></i></div><span class="num">04</span>
         <div class="bd"><span class="chips"><span class="tag">DevSecOps</span></span><b>Pipeline CI/CD</b><p>Tests, SonarQube, Trivy, image Docker, déploiement… Lancez la pipeline et provoquez des erreurs.</p><span class="go">Ouvrir →</span></div></a>
       <a class="demo reveal" href="mise_en_ligne.html"><div class="vis v-srv"><i></i><i></i><i></i><i></i><i></i></div><span class="num">05</span>
@@ -124,13 +124,13 @@
 <script>
 PO.shell('accueil');
 // bandeau défilant
-const words = ['React','Expo','Bun','Elysia','TypeScript','Symfony','Docker','Kubernetes','GitHub Actions','SonarQube','Trivy','Playwright','Nginx','HTTPS','SQL','API REST','Microservices','DevSecOps'];
+const words = ['React','Expo','Node.js','Express','npm','TypeScript','Symfony','Docker','Kubernetes','GitHub Actions','SonarQube','Trivy','Playwright','Nginx','HTTPS','SQL','API REST','Microservices','DevSecOps'];
 PO.$('#tick').innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join('');
 // mini schéma du hero
 const flow = new PO.Flow(PO.$('#heroFlow'), {
   nodes:{
     app:{x:20,y:105,w:150,h:110,i:'📱',t:'Appli',s:['Expo · React'],c:'#AFA5D1'},
-    api:{x:205,y:105,w:150,h:110,i:'⚙️',t:'API',s:['Bun · Elysia'],c:'#FBE216'},
+    api:{x:205,y:105,w:150,h:110,i:'⚙️',t:'API',s:['Node.js · Express'],c:'#FBE216'},
     db:{x:390,y:105,w:150,h:110,i:'🗄️',t:'Base',s:['SQLite'],c:'#17914f'}},
   edges:[['app','api'],['api','db']]
 });

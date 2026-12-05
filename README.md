@@ -10,7 +10,7 @@ Design inspiré de cesi.fr (jaune #FBE216, noir, lavande, titres condensés), po
 | – | [Accueil](index.html) | Menu des démos et parcours conseillé |
 | 01 | [Architectures logicielles](architectures_logicielles.html) | Bac+2 (front + API), Bac+5 (microservices, panne d'un service), client lourd (2-tiers, 3-tiers, mises à jour) |
 | 02 | [Simulateur de commande](simulateur_commande_vin.html) | Boutique ↔ API ↔ fournisseur : requêtes, JSON, base de données, erreurs 409 |
-| 03 | [Mobile & Docker](mobile_docker.html) | Appli Expo + API Bun/Elysia + Drizzle/SQLite pas à pas, JWT, conteneurs vs VM, docker compose |
+| 03 | [Mobile & Docker](mobile_docker.html) | Appli Expo + API Node.js/Express (TypeScript) + Drizzle/SQLite pas à pas, JWT, conteneurs vs VM, docker compose |
 | 04 | [CI/CD](cicd.html) | Pipeline complète interactive : lint, tests unitaires/intégration, Gitleaks, SAST, SCA, SonarQube, Docker, Trivy, SBOM, Cosign, GHCR, staging, Playwright E2E, ZAP, validation, prod, smoke tests, rollback |
 | 05 | [Mise en ligne](mise_en_ligne.html) | Les 10 étapes pour publier un site sur un VPS (DNS, SSH, ufw, Docker, Nginx, HTTPS Let's Encrypt…) et le trajet d'une requête avec pannes |
 | 06 | [Plan du campus](plan_campus.html) | Vue satellite / plan / schéma : cafétéria, food truck, resto U, Leclerc, parking limité |

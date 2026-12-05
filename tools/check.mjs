@@ -12,7 +12,7 @@
  *   4. Tous les liens locaux (href / src / @import) se résolvent.
  *   5. Aucun bloc <style> ni <script> inline (hors JSON-LD) : le code vit dans assets/.
  *   6. Les id HTML sont uniques dans chaque page.
- *   7. Les numéros de démo se suivent (01, 02, ...).
+ *   7. Les niveaux du parcours vont croissant (Bac+1 → Bac+5) et chaque démo a un héros relié au registre.
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve, relative, basename } from 'node:path';
@@ -99,9 +99,18 @@ function walkCss(dir) {
 }
 walkCss(join(ROOT, 'assets/css'));
 
-// 7. numérotation
-const nums = PAGES.filter((p) => p.n).map((p) => Number(p.n));
-nums.forEach((n, i) => { if (n !== i + 1) fail('assets/js/data/pages.js', `numéro ${String(n).padStart(2, '0')} attendu ${String(i + 1).padStart(2, '0')}`); });
+// 7. ordre des niveaux et héros relié au registre
+let lastLv = 0;
+for (const p of PAGES.filter((x) => x.lv)) {
+  const lv = Number(p.lv.replace(/\D/g, ''));
+  if (lv < lastLv) fail('assets/js/data/pages.js', `${p.id} (${p.lv}) placé après une démo de niveau Bac+${lastLv}`);
+  lastLv = Math.max(lastLv, lv);
+  for (const k of ['theme', 'pitch', 'cat']) if (!p[k]) fail('assets/js/data/pages.js', `${p.id} : champ « ${k} » manquant`);
+}
+for (const p of PAGES.filter((x) => x.n)) {
+  const file = join(ROOT, p.href);
+  if (existsSync(file) && !readFileSync(file, 'utf8').includes('data-slot="meta"')) fail(file, 'héros sans <span data-slot="meta"> (numéro et niveau doivent venir du registre)');
+}
 
 if (errors.length) {
   console.error(`✗ ${errors.length} problème(s) :\n  - ${errors.join('\n  - ')}`);

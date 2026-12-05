@@ -7,7 +7,7 @@ Compter une dizaine de minutes avant d'écrire le contenu de la démo elle-même
 ```bash
 node tools/new-demo.mjs <slug> <id> "<Titre>" <Bac+N>
 # exemple
-node tools/new-demo.mjs tests-unitaires tests "Tests unitaires" Bac+2
+node tools/new-demo.mjs design-patterns patterns "Design patterns" Bac+3
 ```
 
 Le script crée, à partir de `templates/` :
@@ -25,22 +25,24 @@ Sans Node, copier les trois fichiers de `templates/` à la main et remplacer les
 Dans `assets/js/data/pages.js`, insérer une ligne **à sa place dans le parcours** (du plus simple au plus avancé) :
 
 ```js
-{id:'tests', href:'pages/tests-unitaires.html', label:'Tests unitaires', n:'06', lv:'Bac+2', i:'🧪', d:'Écrire un test, le voir échouer, puis passer'},
+{id:'patterns', href:'pages/design-patterns.html', label:'Design patterns', lv:'Bac+3', theme:'Conception logicielle', i:'🧩',
+  d:'Des solutions éprouvées à des problèmes récurrents', tags:['Observer','Factory'],
+  pitch:'Voyez trois patrons de conception résoudre un vrai problème.'},
 ```
 
-Puis renuméroter le champ `n` des démos suivantes. L'en-tête, le menu, les flèches précédent / suivant et le pied de page se mettent à jour tout seuls.
+Il n'y a **aucun numéro à écrire ni à renuméroter** : il est déduit de la position dans le tableau. L'en-tête, le menu, les flèches, le pied de page, le héros de la page et la carte de l'accueil se mettent à jour tout seuls. Les niveaux doivent rester dans l'ordre croissant (`check.mjs` le vérifie).
 
 ## 3. Compléter la page
 
-- Remplacer les marqueurs `__…__` restants dans le HTML (numéro, accroche, introduction).
+- Écrire l'accroche et l'introduction. Le numéro et la ligne « Démo NN · niveau · thème » du héros sont remplis automatiquement (`data-slot`).
 - Réutiliser les composants existants avant d'en créer : `.card`, `.bar2`, `.btn`, `.tabs`, `.term`, `PO.type`, `PO.Flow`, `PO.lanePacket`… (voir [ARCHITECTURE.md](ARCHITECTURE.md#25-composants)).
 - Mettre les animations derrière `await PO.sleep(ms)` : la vitesse et `prefers-reduced-motion` sont alors respectées sans effort.
 - Injecter toute donnée variable avec `PO.esc()`.
 - Ajouter `aria-live="polite"` sur les zones dont le texte change pendant une animation.
 
-## 4. Ajouter la carte sur l'accueil
+## 4. La carte sur l'accueil
 
-Dans `index.html`, ajouter la carte dans la grille des démos en copiant une carte voisine du même niveau, et mettre à jour le texte d'introduction si le nombre de démos change.
+Rien à copier : la grille de l'accueil est générée depuis le registre (titre, niveau, étiquettes, `pitch`). Pour lui donner un visuel, ajouter une entrée à `VISUALS` dans `assets/js/pages/home.js` et ses styles `.v-<id>` dans `assets/css/pages/home.css` ; sans visuel, la carte s'affiche quand même. Penser aussi au « Parcours conseillé » en bas de `index.html`.
 
 ## 5. Vérifier
 
@@ -57,9 +59,9 @@ Puis ouvrir la page en double-cliquant dessus (`file://`) et vérifier :
 ## 6. Committer
 
 ```bash
-git checkout -b feat/demo-tests-unitaires
+git checkout -b feat/demo-design-patterns
 git add .
-git commit -m "feat(tests): ajoute la démo Tests unitaires (Bac+2)"
+git commit -m "feat(patterns): ajoute la démo Design patterns (Bac+3)"
 ```
 
 Voir [CONTRIBUTING.md](../CONTRIBUTING.md) pour les conventions.

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programmation · Portes ouvertes CESI</title>
+  <meta name="description" content="Variables, boucles, conditions et premier jeu en 2D. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/programmation.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/programmation.js"></script>
+</head>
+<body data-page="prog" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t"><span>Programmation</span> : penser comme une machine</h1>
+  <p class="lead">Un ordinateur ne devine rien : il exécute des instructions, une par une, exactement comme on les a écrites. Programmer, c'est découper un problème en petites étapes avec trois outils : la <b>séquence</b>, la <b>boucle</b> et la <b>condition</b>. Ici, vous les utilisez pour guider un robot, puis pour faire tourner un vrai petit jeu.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Programmez le robot</h2>
+  <p class="muted intro">Assemblez des blocs pour amener le robot jusqu'au drapeau. À droite, le code JavaScript correspondant s'écrit tout seul : chaque bloc est une vraie instruction.</p>
+
+  <div class="lvls" id="lvls" role="tablist" aria-label="Niveaux"></div>
+
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="run">▶ Exécuter</button>
+      <button type="button" class="btn btn-o btn-sm" id="reset">↺ Recommencer</button>
+      <button type="button" class="btn btn-o btn-sm" id="hint">💡 Indice</button>
+      <span class="sp"></span>
+      <span class="chip" id="budget">0 / 0 blocs</span>
+      <span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div>
+    </div>
+    <div class="robo">
+      <div class="palette">
+        <h3 class="s">Blocs</h3>
+        <div id="palette"></div>
+        <p class="muted small">Cliquez sur un bloc pour l'ajouter. Pour remplir une boucle ou une condition, cliquez d'abord sur sa zone en pointillés.</p>
+      </div>
+      <div class="prog">
+        <h3 class="s">Mon programme</h3>
+        <div class="ws" id="ws" aria-live="polite"></div>
+      </div>
+      <div class="stage">
+        <div class="board" id="board" role="img" aria-label="Plateau du robot"></div>
+        <pre class="code js" id="js" aria-label="Code JavaScript généré"></pre>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="capN">🎯</b><span id="capT">Choisissez un niveau.</span></div>
+  </div>
+
+  <div class="concepts">
+    <div class="card pad"><span class="tag">Séquence</span><h3 class="s">Dans l'ordre</h3><p>Les instructions s'exécutent l'une après l'autre. Inverser deux lignes change tout le résultat.</p></div>
+    <div class="card pad"><span class="tag">Boucle</span><h3 class="s">Répéter</h3><p><span class="mono">for</span> répète un nombre connu de fois, <span class="mono">while</span> répète tant qu'une condition est vraie. Attention à la boucle qui ne s'arrête jamais.</p></div>
+    <div class="card pad"><span class="tag">Condition</span><h3 class="s">Choisir</h3><p><span class="mono">if</span> / <span class="mono">else</span> : le programme réagit à ce qu'il rencontre au lieu de suivre un chemin écrit d'avance.</p></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Dans la tête de l'ordinateur</h2>
+  <p class="muted intro">Un programme qui calcule le total d'un panier. Avancez ligne par ligne et regardez les <b>variables</b> changer : ce sont les cases de mémoire du programme.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="stepNext">Ligne suivante ▶</button>
+      <button type="button" class="btn btn-o btn-sm" id="stepAuto">⏩ Tout exécuter</button>
+      <button type="button" class="btn btn-o btn-sm" id="stepReset">↺ Revenir au début</button>
+      <span class="sp"></span>
+      <label class="chip"><input type="checkbox" id="promo"> Code promo « CESI »</label>
+    </div>
+    <div class="trace">
+      <pre class="code tcode" id="tcode"></pre>
+      <div class="mem">
+        <h3 class="s">Variables <small class="muted">(la mémoire)</small></h3>
+        <table class="vars" id="vars"><thead><tr><th>Nom</th><th>Valeur</th></tr></thead><tbody></tbody></table>
+        <h3 class="s" style="margin-top:18px">Console</h3>
+        <pre class="code out" id="tout"></pre>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="trN">1</b><span id="trT">Le programme n'a pas encore démarré.</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Votre premier jeu en 2D</h2>
+  <p class="muted intro">Un jeu vidéo, c'est une boucle qui tourne 60 fois par seconde : lire les touches, déplacer les objets, tester les collisions, redessiner. Jouez, puis modifiez les règles en direct.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="gPlay">▶ Jouer</button>
+      <span class="chip">⌨️ ← → ou souris / doigt</span>
+      <span class="sp"></span>
+      <span class="chip k" id="gScore">Score 0</span>
+      <span class="chip" id="gLives">❤️❤️❤️</span>
+    </div>
+    <div class="game">
+      <div class="gw"><canvas id="cv" width="640" height="400" aria-label="Jeu : attrapez les raisins, évitez les bombes"></canvas></div>
+      <div class="gside">
+        <h3 class="s">Les règles du jeu</h3>
+        <label class="rng">Gravité <input type="range" id="gGrav" min="0" max="3" step="0.1" value="1"><output id="gGravV">1</output></label>
+        <label class="rng">Objets par seconde <input type="range" id="gRate" min="0.3" max="4" step="0.1" value="1.2"><output id="gRateV">1.2</output></label>
+        <label class="rng">Vitesse du panier <input type="range" id="gSpd" min="2" max="16" step="1" value="8"><output id="gSpdV">8</output></label>
+        <label class="chk"><input type="checkbox" id="gCol" checked> Détection des collisions</label>
+        <label class="chk"><input type="checkbox" id="gBox"> Afficher les boîtes de collision</label>
+        <pre class="code loop" id="gCode"></pre>
+        <p class="muted small" id="gFps">— images / seconde</p>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>🎮</b><span id="gCap">Décochez « Détection des collisions » : les objets traversent le panier. Sans ce test, le jeu ne sait pas qu'ils se touchent.</span></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Ces trois briques se retrouvent dans tous les langages : Python, Java, C#… Pour mettre le code en page, direction les <a href="bases-du-web.html">bases du web</a> ; pour le garder lisible, la démo <a href="clean-code.html">Clean code</a>.</div>
+</section>
+
+</body>
+</html>

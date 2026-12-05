@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big Data · Portes ouvertes CESI</title>
+  <meta name="description" content="MapReduce, streaming et partitionnement de 200 000 ventes. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/big-data.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/big-data.js"></script>
+</head>
+<body data-page="bigdata" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t"><span>Big Data</span> : quand une machine ne suffit plus</h1>
+  <p class="lead">Des millions de ventes, de clics, de capteurs… Trop pour un seul ordinateur. L'idée du Big Data : <b>découper</b> les données, les faire traiter <b>en parallèle</b> par plusieurs machines, puis <b>rassembler</b> les résultats. Ici, 200 000 ventes générées dans votre navigateur.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Diviser pour régner : MapReduce</h2>
+  <p class="muted intro">Question : quel chiffre d'affaires par région ? Les ventes sont découpées en 12 paquets. Chaque machine prend un paquet, compte (<b>map</b>), puis on additionne tout (<b>reduce</b>). Changez le nombre de machines, et faites-en tomber une.</p>
+  <div class="card">
+    <div class="bar2">
+      <label class="lb" for="workers">Machines</label><input type="range" id="workers" min="1" max="8" value="4"><output id="workersO">4</output>
+      <label class="chip"><input type="checkbox" id="crash"> faire tomber la machine 3</label>
+      <span class="sp"></span>
+      <span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div>
+      <button type="button" class="btn btn-y btn-sm" id="mrGo">▶ Lancer le calcul</button>
+    </div>
+    <div class="mr">
+      <div class="mrLeft">
+        <span class="pl">Les 12 paquets de données</span>
+        <div class="chunks" id="chunks"></div>
+        <span class="pl">Les machines</span>
+        <div class="workers" id="wk"></div>
+      </div>
+      <div class="mrRight">
+        <span class="pl">Résultat (reduce) : chiffre d'affaires par région</span>
+        <div class="bars" id="mrBars"></div>
+        <div class="mrStats"><div class="met"><span>Temps de calcul</span><b id="mrTime">—</b></div><div class="met"><span>Sur 1 seule machine</span><b id="mrRef">—</b></div><div class="met"><span>Accélération</span><b id="mrGain">—</b></div></div>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>🐘</b><span id="mrT">Choisissez le nombre de machines, puis lancez le calcul.</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Par lots ou en continu ?</h2>
+  <p class="muted intro">Les ventes arrivent en permanence. Un traitement <b>par lots</b> (batch) recalcule le tableau de bord toutes les 10 secondes. Un traitement <b>en flux</b> (streaming, avec Kafka ou Spark Streaming) le met à jour à chaque vente. Lancez une vente flash.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="stGo">▶ Ouvrir la boutique</button>
+      <button type="button" class="btn btn-o btn-sm" id="stFlash" disabled>⚡ Vente flash</button>
+      <span class="sp"></span><span class="lb">Flux entrant</span><b class="mono" id="stRate">0 vente/s</b>
+    </div>
+    <div class="stream">
+      <div class="ingest" aria-hidden="true"><div class="evts" id="evts"></div><span>file d'événements (Kafka)</span></div>
+      <div class="dash" id="dBatch"><h3 class="s">Par lots</h3><small class="when" id="bWhen">pas encore calculé</small><div class="big" id="bN">—</div><span>ventes depuis l'ouverture</span><div class="spark" id="bSpark"></div><div class="alert" id="bAlert" hidden>⚠ Pic détecté</div></div>
+      <div class="dash" id="dStream"><h3 class="s">En flux</h3><small class="when">à jour en continu</small><div class="big" id="sN">—</div><span>ventes depuis l'ouverture</span><div class="spark" id="sSpark"></div><div class="alert" id="sAlert" hidden>⚠ Pic détecté</div></div>
+    </div>
+    <div class="caption" aria-live="polite"><b>⏱️</b><span id="stT">Ouvrez la boutique : les ventes commencent à arriver.</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Bien ranger : le partitionnement</h2>
+  <p class="muted intro">Pour répartir 200 000 ventes sur 6 machines, il faut une règle : la <b>clé de partition</b>. Mauvaise clé, une machine croule pendant que les autres attendent. Essayez les trois, et regardez aussi combien de machines doivent travailler pour la question « ventes en Normandie ».</p>
+  <div class="card">
+    <div class="tabs ptabs" id="pkeys" role="tablist" aria-label="Clé de partition"></div>
+    <div class="parts" id="parts"></div>
+    <div class="pinfo">
+      <div class="met"><span>Machine la plus chargée</span><b id="pMax">—</b></div>
+      <div class="met"><span>Déséquilibre</span><b id="pSkew">—</b></div>
+      <div class="met"><span>Machines lues pour « Normandie »</span><b id="pRead">—</b></div>
+    </div>
+    <div class="caption" aria-live="polite"><b>🧩</b><span id="pT"></span></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Ces machines qui travaillent ensemble doivent se parler sans se perdre : c'est la <a href="communication-services.html">communication entre services</a>. Et pour d'autres façons de ranger les données : <a href="nosql.html">NoSQL</a>.</div>
+</section>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 /**
- * Page : Démo 02 · Git
+ * Page : Git
  * Commits, branches et travail en équipe
  */
 (function () {

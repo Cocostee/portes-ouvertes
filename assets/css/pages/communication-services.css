@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Page : Communication entre services
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.pl{font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);display:block;padding:0 0 8px}
+.card>.tabs.mtabs{margin:0;padding:14px 14px 0}
+.card>.tabs.mtabs button{min-width:180px}
+.met{border:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0;background:#fff}
+.met span{font:700 10px var(--fb);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.met b{font:400 26px/1 var(--fd)}
+.met b.ok{color:var(--ok)}.met b.ko{color:var(--ko)}.met b.warn{color:var(--warn)}
+
+/* nœuds communs */
+.mnode{all:unset;box-sizing:border-box;background:#fff;border:2px solid var(--k);padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:4px;min-width:0;transition:opacity .25s,background .25s}
+.mnode b{font-size:14.5px}
+.mnode small{font:12px var(--fm);color:var(--mut);overflow-wrap:anywhere}
+.mnode.main{border-width:3px;background:var(--y3)}
+.mnode.broker{border-color:var(--info);border-style:solid}
+.mnode.broker.off{opacity:.3;border-style:dashed}
+
+/* 1. synchrone / asynchrone */
+.mstage{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;align-items:center;padding:34px 28px;background:var(--soft);border-top:1px solid var(--line)}
+@media (max-width:700px){.mstage{grid-template-columns:1fr;gap:28px;padding:26px 14px}}
+.mcol{display:flex;flex-direction:column;gap:28px;min-width:0}
+.mcol.svcs{gap:12px}
+.mnode.svc{cursor:pointer}
+.mnode.svc:hover{background:var(--y3)}
+.mnode.svc:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+.mnode.svc.down{border-style:dashed;border-color:var(--ko);background:var(--ko2)}
+.mnode.svc.down b{color:var(--ko)}
+.queues{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.q{font:700 12px var(--fm);background:var(--ko);color:#fff;padding:2px 8px;border-radius:50px}
+.q.empty{background:transparent;color:var(--mut2);font-weight:400}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 16px}
+@media (max-width:700px){.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 2. disjoncteur */
+.cb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;padding:18px 16px;border-top:1px solid var(--line)}
+@media (max-width:860px){.cb{grid-template-columns:1fr}}
+.fsm{display:flex;flex-direction:column;gap:10px;transition:opacity .25s}
+.fsm.off{opacity:.3}
+.st{border:2px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:3px;background:#fff;transition:all .25s}
+.st b{font:400 22px var(--fd);text-transform:uppercase}
+.st small{color:var(--mut);font-size:12.5px}
+.st.on[data-s=closed]{border-color:var(--ok);background:var(--ok2)}
+.st.on[data-s=open]{border-color:var(--ko);background:var(--ko2)}
+.st.on[data-s=half]{border-color:var(--warn);background:var(--warn2)}
+.st.on b::before{content:'● ';font-size:16px}
+.cbside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cbmet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.cbmet{grid-template-columns:1fr}}
+.cbmet .met b{font-size:22px}
+.cblog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;min-height:200px;font:12.5px var(--fm)}
+.cblog li{padding:6px 10px;border-left:4px solid var(--line);background:#fff;overflow-wrap:anywhere}
+.cblog li.ok{border-color:var(--ok)}
+.cblog li.ko{border-color:var(--ko);background:var(--ko2)}
+.cblog li.fb{border-color:var(--warn);background:var(--warn2)}
+.cblog li.wait{border-color:var(--info)}
+
+/* 3. idempotence */
+.idem{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-top:1px solid var(--line)}
+@media (max-width:860px){.idem{grid-template-columns:1fr}}
+.istage{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:center;padding:60px 22px;background:var(--soft)}
+@media (max-width:560px){.istage{gap:14px;padding:50px 10px}}
+.iside{display:flex;flex-direction:column;gap:14px;padding:16px;min-width:0}
+.bank ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:#fff}
+.bank li{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px}
+.bank li.dup{background:var(--ko2);color:var(--ko)}
+.bank li.empty{color:var(--mut2)}
+.btot{text-align:right;padding-top:6px;font-size:13px}
+.btot b{font:400 22px var(--fd)}
+.btot b.ok{color:var(--ok)}.btot b.ko{color:var(--ko)}
+.keys .code{margin:0;min-height:44px;white-space:pre-wrap}

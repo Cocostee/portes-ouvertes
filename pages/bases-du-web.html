@@ -20,9 +20,14 @@
   <script defer src="../assets/js/core/po.js"></script>
   <script defer src="../assets/js/core/enhance.js"></script>
   <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
   <script defer src="../assets/js/components/header.js"></script>
   <script defer src="../assets/js/components/mega-menu.js"></script>
   <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
   <script defer src="../assets/js/components/speed-control.js"></script>
   <script defer src="../assets/js/components/terminal.js"></script>
   <script defer src="../assets/js/components/flow.js"></script>
@@ -32,8 +37,8 @@
 </head>
 <body data-page="web" data-root="..">
 
-<section class="hero"><div class="wrap"><span class="bignum">01</span>
-  <span class="kicker"><i></i>Démo 01 · Bac+1 · Développement web</span>
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
   <h1 class="t"><span>Bases du web</span> : HTML, CSS et JavaScript</h1>
   <p class="lead">Chaque page web, de Wikipédia à Netflix, repose sur trois langages. Le <b>HTML</b> pose la structure, le <b>CSS</b> s'occupe de l'apparence et le <b>JavaScript</b> la rend interactive. Ici, vous voyez comment ils s'assemblent, puis vous codez vous-même.</p>
 </div></section>
@@ -97,6 +102,36 @@
         <div class="bsum" id="bSum"></div></div>
     </div>
   </div>
+
+  <h2 class="s"><span>5.</span> Une page pour tout le monde</h2>
+  <p class="muted intro">Une personne sur six vit avec un handicap : vue faible, daltonisme, pas de souris, lecteur d'écran… Cette fiche produit a l'air correcte, mais elle cache <b>4 défauts d'accessibilité</b>. Testez-la comme ces utilisateurs, puis corrigez-la.</p>
+  <div class="card">
+    <div class="a11yFix" id="a11yFix" role="group" aria-label="Défauts à corriger"></div>
+    <div class="a11y">
+      <div class="a11yL">
+        <div class="bar2">
+          <label class="lb" for="vision">Vue</label>
+          <select id="vision"><option value="">normale</option><option value="blur">floue (myopie)</option><option value="deut">daltonisme (rouge-vert)</option><option value="gray">niveaux de gris</option></select>
+          <span class="sp"></span>
+          <span class="score" id="a11yScore" aria-live="polite"></span>
+        </div>
+        <div class="prodStage" id="prodStage"></div>
+        <div class="bar2 kb">
+          <button type="button" class="btn btn-o btn-sm" id="kbTab">⇥ Tab</button>
+          <button type="button" class="btn btn-o btn-sm" id="kbEnter">↵ Entrée</button>
+          <span class="kbInfo" id="kbInfo" aria-live="polite">Pas de souris : naviguez avec Tab, validez avec Entrée.</span>
+        </div>
+        <div class="contrast" id="contrast"></div>
+      </div>
+      <div class="a11yR">
+        <span class="pl">Le code HTML</span>
+        <pre class="code hx" id="a11yCode"></pre>
+        <div class="term"><div class="bar"><i></i><i></i><i></i><span>lecteur d'écran</span><span class="sp"></span><label class="voice"><input type="checkbox" id="srVoice"> 🔊 voix</label><button type="button" class="btn btn-y btn-sm" id="srPlay">▶ Écouter la page</button></div><div class="out" id="srOut"></div></div>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>♿</b><span id="a11yT">Lancez le lecteur d'écran ou naviguez au clavier : qu'est-ce qui coince ?</span></div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="f-deut"><feColorMatrix type="matrix" values="0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0"/></filter></svg>
 </section>
 
 </body>

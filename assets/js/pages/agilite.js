@@ -1,5 +1,5 @@
 /**
- * Page : Démo 07 · Agilité
+ * Page : Agilité
  * Scrum, Kanban et sprint simulé
  */
 (function () {

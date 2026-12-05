@@ -20,9 +20,14 @@
   <script defer src="../assets/js/core/po.js"></script>
   <script defer src="../assets/js/core/enhance.js"></script>
   <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
   <script defer src="../assets/js/components/header.js"></script>
   <script defer src="../assets/js/components/mega-menu.js"></script>
   <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
   <script defer src="../assets/js/components/speed-control.js"></script>
   <script defer src="../assets/js/components/terminal.js"></script>
   <script defer src="../assets/js/components/flow.js"></script>
@@ -32,8 +37,8 @@
 </head>
 <body data-page="__ID__" data-root="..">
 
-<section class="hero"><div class="wrap"><span class="bignum">__NN__</span>
-  <span class="kicker"><i></i>Démo __NN__ · __NIVEAU__ · __THEME__</span>
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
   <h1 class="t"><span>__TITRE__</span> : __ACCROCHE__</h1>
   <p class="lead">__INTRODUCTION__</p>
 </div></section>

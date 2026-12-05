@@ -23,9 +23,14 @@
   <script defer src="../assets/js/core/po.js"></script>
   <script defer src="../assets/js/core/enhance.js"></script>
   <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
   <script defer src="../assets/js/components/header.js"></script>
   <script defer src="../assets/js/components/mega-menu.js"></script>
   <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
   <script defer src="../assets/js/components/speed-control.js"></script>
   <script defer src="../assets/js/components/terminal.js"></script>
   <script defer src="../assets/js/components/flow.js"></script>
@@ -35,8 +40,8 @@
 </head>
 <body data-page="plan" data-root="..">
 
-<section class="hero"><div class="wrap"><span class="bignum">15</span>
-  <span class="kicker"><i></i>Démo 15 · Le campus</span>
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
   <h1 class="t"><span>Où manger</span> autour du CESI ?</h1>
   <p class="lead">Campus CESI Rouen · 80 avenue Edmund Halley, Technopôle du Madrillet, Saint-Étienne-du-Rouvray. Cliquez sur un lieu pour voir où il se trouve et combien de temps il faut à pied.</p>
   <div class="park"><div class="p">P</div><div><b>⚠ Le parking du CESI est limité</b><br>Les places partent vite le matin : venez tôt, faites du covoiturage ou prenez les transports en commun.</div></div>

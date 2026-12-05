@@ -1,5 +1,5 @@
 /**
- * Page : Démo 03 · Cahier des charges
+ * Page : Cahier des charges
  * User stories, MoSCoW, maquette et recette
  */
 (function () {

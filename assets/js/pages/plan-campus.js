@@ -1,5 +1,5 @@
 /**
- * Page : Démo 15 · Campus
+ * Page : Campus
  * Le plan du campus et où manger
  */
 (function () {

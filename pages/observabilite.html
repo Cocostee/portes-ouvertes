@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observabilité · Portes ouvertes CESI</title>
+  <meta name="description" content="Métriques, traces et logs : un tableau de bord en direct avec incidents, une trace distribuée et des logs structurés.. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/observabilite.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/observabilite.js"></script>
+</head>
+<body data-page="obs" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t"><span>Observabilité</span> : voir la prod</h1>
+  <p class="lead">Le site est en ligne, des milliers de clients l'utilisent. Comment savoir qu'il va mal <b>avant</b> que les clients appellent ? Trois outils : les <b>métriques</b> (des chiffres dans le temps), les <b>traces</b> (le trajet d'une requête) et les <b>logs</b> (le journal de bord).</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Le tableau de bord en direct</h2>
+  <p class="muted intro">Voici les métriques de la boutique, mises à jour en continu. L'équipe s'est fixé un objectif (<b>SLO</b>) : 95 % des pages en moins de 500 ms, et moins de 1 % d'erreurs. Déclenchez un incident et regardez qui le voit en premier.</p>
+  <div class="card">
+    <div class="bar2">
+      <span class="lb">Incident :</span>
+      <button type="button" class="btn btn-o btn-sm" data-inc="leak">🧠 Fuite mémoire</button>
+      <button type="button" class="btn btn-o btn-sm" data-inc="db">🐢 Base lente</button>
+      <button type="button" class="btn btn-o btn-sm" data-inc="bug">🐛 Déploiement bogué</button>
+      <button type="button" class="btn btn-o btn-sm" data-inc="peak">🛍️ Black Friday</button>
+      <button type="button" class="btn btn-y btn-sm" id="fix">🔧 Réparer</button>
+      <span class="sp"></span>
+      <span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div>
+    </div>
+    <div class="alert" id="alert" role="status" aria-live="polite"></div>
+    <div class="dash" id="dash"></div>
+    <div class="caption" aria-live="polite"><b>📈</b><span id="dashT">Tout est vert. Le site tourne normalement.</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Une trace : le trajet d'une requête</h2>
+  <p class="muted intro">Un client clique sur « Valider ma commande ». Sa requête traverse cinq services. La trace enregistre chaque étape (un <i>span</i>) avec son début et sa durée. Choisissez un scénario, puis cliquez sur une barre pour voir le détail.</p>
+  <div class="card">
+    <div class="tabs otabs" id="scen" role="tablist" aria-label="Scénario de trace"></div>
+    <div class="trace">
+      <div class="wf" id="wf"></div>
+      <aside class="span" id="span" aria-live="polite"></aside>
+    </div>
+    <div class="caption" aria-live="polite"><b>🧵</b><span id="traceT"></span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Les logs : retrouver l'aiguille</h2>
+  <p class="muted intro">Chaque service écrit son journal. En production, ce sont des millions de lignes. Avec des logs <b>structurés</b> (des champs, pas juste du texte) et un <b>identifiant de trace</b> commun, on retrouve en deux clics ce qui est arrivé à un client.</p>
+  <div class="card">
+    <div class="bar2 lfil">
+      <span class="lb">Niveau</span><span class="lvls" id="lvls"></span>
+      <label class="lsel"><span class="lb">Service</span><select id="lsvc"></select></label>
+      <label class="lsel grow"><span class="lb">Rechercher</span><input type="search" id="lq" placeholder="trace=…, texte…"></label>
+      <button type="button" class="btn btn-y btn-sm" id="lfollow">Suivre la commande qui a échoué</button>
+      <label class="chip"><input type="checkbox" id="ljson"> format JSON</label>
+    </div>
+    <div class="logs" id="logs" tabindex="0" aria-label="Journal des services"></div>
+    <div class="caption" aria-live="polite"><b>🔎</b><span id="logT"></span></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Les services observés ici tournent sur <a href="kubernetes.html">Kubernetes</a> et se parlent comme dans <a href="communication-services.html">communication entre services</a>. Quand une alerte tombe, on corrige et on redéploie avec le <a href="cicd.html">pipeline CI/CD</a>.</div>
+</section>
+
+</body>
+</html>

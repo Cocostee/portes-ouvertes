@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilotage de projets · Portes ouvertes CESI</title>
+  <meta name="description" content="Arbitrer un portefeuille de projets, suivre la météo d'un projet avec SPI et CPI, et valider un fichier clients au regard du RGPD.. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/pilotage-projets.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/pilotage-projets.js"></script>
+</head>
+<body data-page="pilotage" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t">Piloter <span>les projets</span></h1>
+  <p class="lead">Au niveau Bac+5, on ne code plus seulement : on décide quels projets lancer, on les suit avec des indicateurs et on arbitre quand ça dérape. Et on vérifie que tout reste dans les clous de la loi, à commencer par le <b>RGPD</b>.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Le portefeuille : 8 idées, 500 k€</h2>
+  <p class="muted intro">Le comité de direction a 500 k€ pour l'année. Chaque bulle est un projet : plus elle est <b>haute</b>, plus il rapporte ; plus elle est à <b>droite</b>, plus il est risqué ; plus elle est <b>grosse</b>, plus il coûte. Cliquez pour composer votre portefeuille.</p>
+  <div class="card">
+    <div class="pf">
+      <div class="pchart"><svg id="bubbles" viewBox="0 0 560 400" role="group" aria-label="Projets : valeur selon le risque"></svg></div>
+      <div class="plist" id="plist"></div>
+    </div>
+    <div class="psum">
+      <div class="budget"><span class="lb">Budget engagé</span><div class="bbar"><i id="pFill"></i></div><b id="pTxt">0 k€ / 500 k€</b></div>
+      <div class="met"><span>Valeur créée</span><b id="pVal">0</b></div>
+      <div class="met"><span>Risque moyen</span><b id="pRisk">—</b></div>
+      <div class="pbtns"><button type="button" class="btn btn-y btn-sm" id="pAuto">Proposition automatique</button><button type="button" class="btn btn-k btn-sm" id="pClear">Tout vider</button></div>
+    </div>
+    <div class="caption" aria-live="polite"><b>💼</b><span id="pfT">Le projet RGPD est obligatoire : la loi ne se négocie pas. À vous de choisir les autres.</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> La météo du projet</h2>
+  <p class="muted intro">Le comité a lancé la migration de l'AS/400 : <b>120 k€, 10 semaines</b>. Chaque semaine, le chef de projet compare le <b>prévu</b>, l'<b>avancement réel</b> et le <b>coût réel</b>. Des imprévus vont arriver : à vous de trancher.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="wNext">▶ Semaine suivante</button>
+      <button type="button" class="btn btn-k btn-sm" id="wReset">Recommencer</button>
+      <span class="sp"></span>
+      <span class="wk" id="wk">Semaine 0</span>
+    </div>
+    <div class="meteo">
+      <div class="mchart"><svg id="evm" viewBox="0 0 560 280" role="img" aria-label="Courbes prévu, réalisé et coût"></svg>
+        <div class="mleg"><span class="pv">Prévu</span><span class="ev">Avancement réel (valeur acquise)</span><span class="ac">Coût réel</span></div></div>
+      <div class="mside">
+        <div class="weather" id="weather"><span id="wIcon">☀️</span><b id="wLbl">Grand beau</b></div>
+        <div class="kpis">
+          <div class="met"><span>Délai (SPI)</span><b id="spi">1,00</b><small>avancement ÷ prévu</small></div>
+          <div class="met"><span>Coût (CPI)</span><b id="cpi">1,00</b><small>avancement ÷ dépensé</small></div>
+          <div class="met"><span>Avancement</span><b id="prog">0 %</b><small id="progS">0 k€ dépensés</small></div>
+        </div>
+        <div class="event" id="event" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>🌦️</b><span id="mT">Un indicateur à 1 : on est pile dans les clous. En dessous de 1 : en retard (SPI) ou trop cher (CPI).</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> RGPD : le fichier newsletter</h2>
+  <p class="muted intro">Le service marketing a préparé son fichier clients pour la newsletter. En tant que futur responsable de projet, vous devez le valider. Pour chaque point : conforme, ou problème ?</p>
+  <div class="card">
+    <div class="rq" id="rgpd"></div>
+    <div class="caption" aria-live="polite"><b id="rScore">0 / 8</b><span id="rT">Répondez aux 8 points. Rappel : une amende RGPD peut atteindre 4 % du chiffre d'affaires mondial.</span></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Le projet de migration vient de la <a href="cartographie-si.html">cartographie du SI</a>. Pour la méthode au quotidien : <a href="agilite.html">agilité</a> et <a href="cahier-des-charges.html">cahier des charges</a>. Et pour la sécurité des données : <a href="securite.html">sécurité</a>.</div>
+</section>
+
+</body>
+</html>

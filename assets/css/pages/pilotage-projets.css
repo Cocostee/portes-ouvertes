@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Page : Pilotage de projets
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.lb{font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.met{border:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0;background:#fff}
+.met span{font:700 10px var(--fb);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.met b{font:400 26px/1 var(--fd)}
+.met b.ok{color:var(--ok)}.met b.ko{color:var(--ko)}.met b.warn{color:#b07400}
+.met small{color:var(--mut2);font-size:11px}
+.budget{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.bbar{height:14px;background:var(--soft);border:1px solid #111}
+.bbar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.bbar.over i{background:var(--ko)}
+.budget b{font:400 22px/1 var(--fd)}
+.budget b.ko{color:var(--ko)}
+svg .ax{stroke:#111;stroke-width:1.5}
+svg .at{font:11px var(--fm);fill:var(--mut)}
+
+/* 1. portefeuille */
+.pf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media (max-width:960px){.pf{grid-template-columns:1fr}}
+.pchart{background:var(--soft);padding:12px;min-width:0}
+.pchart svg{display:block;width:100%;height:auto}
+.zone{fill:var(--ok2);opacity:.6}
+.zt{font:700 11px var(--fb);fill:var(--ok)}
+.bub{cursor:pointer;outline:none}
+.bub circle{fill:#fff;stroke:#111;stroke-width:2;fill-opacity:.85;transition:fill .2s}
+.bub.on circle{fill:var(--y);fill-opacity:.95}
+.bub.must circle{stroke-dasharray:4 3}
+.bub:hover circle,.bub:focus-visible circle{stroke-width:4}
+.bub text{font:700 12px var(--fm);text-anchor:middle;pointer-events:none}
+.plist{display:flex;flex-direction:column;padding:8px 12px;gap:2px;border-left:1px solid var(--line);min-width:0}
+@media (max-width:960px){.plist{border-left:0;border-top:1px solid var(--line)}}
+.pi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:7px 8px;cursor:pointer;border:2px solid transparent}
+.pi:hover{background:var(--soft)}
+.pi.on{background:var(--y3);border-color:var(--y)}
+.pi input{grid-row:span 2;width:18px;height:18px;accent-color:#111}
+.pn{font-weight:700;font-size:14px}
+.pn em{font:700 10px var(--fb);text-transform:uppercase;font-style:normal;background:#111;color:var(--y);padding:1px 6px;margin-left:4px}
+.pc{font:700 13px var(--fm);grid-row:span 2}
+.pv{font-size:12px;color:var(--mut)}
+.psum{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.7fr)) auto;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+@media (max-width:960px){.psum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.psum{grid-template-columns:1fr}}
+.pbtns{display:flex;flex-direction:column;gap:6px;justify-content:center}
+
+/* 2. météo */
+.wk{font:400 22px var(--fd);text-transform:uppercase}
+.meteo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-top:1px solid var(--line)}
+@media (max-width:960px){.meteo{grid-template-columns:1fr}}
+.mchart{background:var(--soft);padding:12px;min-width:0}
+.mchart svg{display:block;width:100%;height:auto}
+.mchart .bac{stroke:var(--mut2);stroke-dasharray:3 4}
+.mchart .dl{stroke:var(--ko);stroke-dasharray:6 4}
+.mchart polyline{fill:none;stroke-width:3;stroke-linejoin:round}
+.mchart .pv{stroke:#888;stroke-dasharray:8 5;stroke-width:2}
+.mchart .ev{stroke:var(--ok)}
+.mchart .ac{stroke:var(--ko)}
+.mchart .evd{fill:var(--ok);stroke:#111;stroke-width:2}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;padding:8px 4px 0}
+.mleg span::before{content:'';display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.mleg .pv::before{border-color:#888;border-top-style:dashed}
+.mleg .ev::before{border-color:var(--ok)}
+.mleg .ac::before{border-color:var(--ko)}
+.mside{display:flex;flex-direction:column;gap:12px;padding:16px;min-width:0}
+.weather{display:flex;align-items:center;gap:14px;padding:10px 14px;border:2px solid #111;transition:background .3s}
+.weather span{font-size:44px;line-height:1}
+.weather b{font:400 30px var(--fd);text-transform:uppercase}
+.weather.sun{background:var(--y3)}.weather.cloud{background:var(--soft)}.weather.rain{background:var(--info2)}.weather.storm{background:var(--ko2)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:420px){.kpis{grid-template-columns:1fr}}
+.event{border:2px dashed var(--line2);padding:12px;min-height:110px}
+.event p{margin:0 0 10px;font-size:14px}
+.event p.muted{color:var(--mut);margin:0}
+.event p.bug{color:var(--ko);font-weight:700}
+.event .opts{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.event .opts .btn{text-align:left;white-space:normal}
+.event:has(.opts){border-color:var(--warn);background:var(--warn2)}
+
+/* 3. RGPD */
+.rq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+@media (max-width:760px){.rq{grid-template-columns:1fr}}
+.rqi{border:2px solid var(--line);padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,background .2s}
+.rqi>p{margin:0;font-size:14px}
+.rb{display:flex;gap:8px;flex-wrap:wrap}
+.rb .btn{background:#fff;border:2px solid var(--line2);color:#111}
+.rb .btn[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.re{font-size:13px;color:var(--mut)}
+.re:empty{display:none}
+.rqi.good{border-color:var(--ok);background:var(--ok2)}
+.rqi.bad{border-color:var(--ko);background:var(--ko2)}

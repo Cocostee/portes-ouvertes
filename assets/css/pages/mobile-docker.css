@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Page : Démo 11 · Mobile & Docker
+   Page : Mobile & Docker
    Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
    ========================================================================== */
 .pane{display:none;margin-top:30px}.pane.on{display:block}
@@ -10,7 +10,15 @@
 .phone{width:300px;height:600px;margin:0 auto;background:#0b0b0c;border-radius:46px;padding:12px;box-shadow:0 0 0 2px #333,0 18px 40px rgba(0,0,0,.25);position:relative}
 .phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:92px;height:26px;background:#000;border-radius:20px;z-index:3}
 .screen{background:#fff;border-radius:36px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
-.sbar{display:flex;justify-content:space-between;padding:16px 26px 6px;font:700 12px var(--fb)}
+.sbar{display:flex;justify-content:space-between;padding:16px 26px 6px;font:700 12px var(--fb);align-items:center}
+.sicons{display:flex;align-items:center;gap:5px}
+.sig{display:flex;align-items:flex-end;gap:1.5px;height:10px}
+.sig i{width:3px;background:currentColor;border-radius:1px}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:10px}
+.wifi{width:14px;height:10px;background:currentColor;clip-path:polygon(50% 100%,0 30%,10% 18%,30% 6%,50% 2%,70% 6%,90% 18%,100% 30%)}
+.bat{width:21px;height:10px;border:1.5px solid currentColor;border-radius:3px;padding:1px;position:relative;opacity:.95}
+.bat::after{content:"";position:absolute;right:-4px;top:2.5px;width:2px;height:3px;background:currentColor;border-radius:0 1px 1px 0}
+.bat i{display:block;height:100%;width:78%;background:currentColor;border-radius:1px}
 .appbar{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
 .appbar h4{margin:0;font:400 22px var(--fd);text-transform:uppercase}
 .appbar small{color:var(--mut);font-size:11.5px}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IA générative · Portes ouvertes CESI</title>
+  <meta name="description" content="Comment une IA écrit, comment bien lui parler et vérifier son code. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/ia-generative.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/ia-generative.js"></script>
+</head>
+<body data-page="ia" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t"><span>IA générative</span> : un super-assistant, pas un pilote</h1>
+  <p class="lead">ChatGPT, Claude, Copilot… Les développeurs s'en servent tous les jours pour écrire, expliquer ou corriger du code. Encore faut-il comprendre <b>comment elles fonctionnent</b>, savoir <b>bien leur parler</b> et surtout <b>vérifier ce qu'elles produisent</b>.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Un mot après l'autre</h2>
+  <p class="muted intro">Une IA générative ne « réfléchit » pas comme nous : à chaque étape, elle calcule la probabilité de chaque mot possible, puis en choisit un. Choisissez vous-même, ou laissez-la tirer au sort.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="genAuto">✨ Laisser l'IA écrire</button>
+      <button type="button" class="btn btn-o btn-sm" id="genReset">↺ Recommencer</button>
+      <span class="sp"></span>
+      <label class="temp">Température <input type="range" id="temp" min="0" max="2" step="0.1" value="0.7"><output id="tempV">0,7</output></label>
+    </div>
+    <div class="gen">
+      <div class="sent" id="sent" aria-live="polite"></div>
+      <div class="probs" id="probs"></div>
+    </div>
+    <div class="caption" aria-live="polite"><b>🎲</b><span id="genT">Température basse : l'IA prend presque toujours le mot le plus probable. Haute : elle ose des mots improbables… parfois absurdes.</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> L'art du prompt</h2>
+  <p class="muted intro">La même demande, plus ou moins bien formulée. Cochez les ingrédients d'un bon prompt et regardez la réponse s'améliorer.</p>
+  <div class="card">
+    <div class="pr">
+      <div class="ing" id="ing"></div>
+      <div class="chat">
+        <div class="msg user"><span class="who">Vous</span><div id="prompt"></div></div>
+        <div class="msg bot"><span class="who">IA</span><pre class="code" id="answer"></pre></div>
+        <div class="meter"><span>Qualité de la réponse</span><i><b id="qBar"></b></i><em id="qV">1/5</em></div>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>✍️</b><span id="prT">Un prompt vague donne une réponse vague. Plus vous donnez de contexte, plus la réponse colle à votre besoin.</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Trouvez l'erreur de l'IA</h2>
+  <p class="muted intro">L'IA a écrit ces trois morceaux de code. Ils ont l'air corrects… mais chacun cache un problème. Cliquez sur la ligne fautive.</p>
+  <div class="card">
+    <div class="bar2" id="bugTabs"></div>
+    <div class="bug">
+      <div class="bugL">
+        <p class="ask" id="bugAsk"></p>
+        <pre class="code lines" id="bugCode"></pre>
+      </div>
+      <div class="bugR" id="bugR"><p class="muted">Cliquez sur une ligne du code.</p></div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="bugN">🔍</b><span id="bugT">Lisez le code comme un relecteur : l'IA écrit vite, mais c'est vous qui êtes responsable de ce qui part en production.</span></div>
+  </div>
+
+  <h2 class="s"><span>4.</span> Les bons réflexes</h2>
+  <div class="rules">
+    <div class="card pad"><span class="ic">🧠</span><h3 class="s">Comprendre avant de coller</h3><p>Si vous ne pouvez pas expliquer une ligne, ne la gardez pas. Demandez à l'IA de l'expliquer, puis vérifiez.</p></div>
+    <div class="card pad"><span class="ic">🧪</span><h3 class="s">Tester ce qu'elle écrit</h3><p>Un code généré se teste comme n'importe quel code : cas normaux, cas limites, entrées invalides.</p></div>
+    <div class="card pad"><span class="ic">🔒</span><h3 class="s">Rien de confidentiel</h3><p>Pas de mots de passe, de clés d'API ni de données clients dans un prompt : ce que vous tapez sort de l'entreprise.</p></div>
+    <div class="card pad"><span class="ic">📚</span><h3 class="s">Vérifier les sources</h3><p>Une IA peut inventer une bibliothèque, une option ou une loi avec un aplomb parfait. On vérifie dans la documentation officielle.</p></div>
+    <div class="card pad"><span class="ic">🌱</span><h3 class="s">Penser sobriété</h3><p>Chaque requête consomme de l'énergie dans un datacenter. Une question simple mérite parfois juste la documentation.</p></div>
+    <div class="card pad"><span class="ic">🎓</span><h3 class="s">Apprendre, pas déléguer</h3><p>L'IA accélère ceux qui savent déjà coder. Pour progresser, utilisez-la comme un tuteur, pas comme un copier-coller.</p></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Le meilleur filet de sécurité contre le code faux, généré ou non, ce sont les <a href="tests.html">tests automatisés</a>.</div>
+</section>
+
+</body>
+</html>

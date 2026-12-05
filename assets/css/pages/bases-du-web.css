@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Page : Démo 01 · Bases du web
+   Page : Bases du web
    Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
    ========================================================================== */
 .hx .t{color:#7ee787}.hx .a{color:#79c0ff}.hx .s{color:#a5d6ff}.hx .k{color:#ff7b72}.hx .p{color:#79c0ff}.hx .c{color:#6e7681}.hx .f{color:#d2a8ff}.hx .n{color:#f2cc60}
@@ -92,3 +92,50 @@ textarea.src:focus-visible{box-shadow:inset 0 0 0 2px var(--y)}
 .bsz{display:inline-flex;border:1px solid var(--line2);border-radius:50px;overflow:hidden}
 .bsz button{all:unset;cursor:pointer;padding:6px 12px;font:700 11.5px var(--fm)}
 .bsz button.on{background:var(--k);color:var(--y)}
+
+/* 5. accessibilité */
+.a11yFix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+@media (max-width:1000px){.a11yFix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.a11yFix{grid-template-columns:1fr}}
+.fx{border:1px solid var(--warn);background:var(--warn2);padding:9px 11px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;transition:background .25s,border-color .25s}
+.fx b{font-size:13.5px}
+.fx span{font-size:12.5px;color:var(--mut);flex:1}
+.fx.done{border-color:var(--ok);background:var(--ok2)}
+.a11y{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+@media (max-width:960px){.a11y{grid-template-columns:1fr}}
+.a11yL{min-width:0;display:flex;flex-direction:column}
+.a11yL .lb{font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.score{font:600 13px var(--fb)}
+.score b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:3px solid;margin-left:6px;font:800 14px var(--fb)}
+.score b.ok{color:var(--ok)}.score b.mid{color:var(--warn)}.score b.ko{color:var(--ko)}
+.prodStage{padding:22px;display:grid;place-items:center;background:var(--soft);flex:1;transition:filter .3s}
+.prodStage[data-v="blur"]{filter:blur(2.2px)}
+.prodStage[data-v="deut"]{filter:url(#f-deut)}
+.prodStage[data-v="gray"]{filter:grayscale(1)}
+.prod{background:#fff;border:1px solid var(--line);padding:16px;width:min(260px,100%);display:flex;flex-direction:column;gap:8px;font-family:Georgia,serif}
+.prod.added{animation:addok .7s}
+@keyframes addok{30%{box-shadow:0 0 0 6px var(--ok2)}}
+.prod img{width:100%;height:150px;object-fit:contain;background:#f4efe6}
+.prod h3{margin:0;font-size:19px}
+.prod .prix{margin:0;font:700 22px var(--fb)}
+.prod label{font:600 13px var(--fb)}
+.prod input{font:15px var(--fb);padding:6px 8px;border:1px solid var(--line2);width:80px}
+.prod .panier{font:700 14px var(--fb);padding:10px;text-align:center;background:#6b1d2e;color:#fff;border:0;cursor:pointer;border-radius:4px}
+.prod input:focus,.prod button:focus{outline:3px solid var(--info);outline-offset:2px}
+.prod .sr-on{outline:3px dashed var(--y3,#e0b400);outline-offset:3px;background-color:rgba(255,230,0,.15)}
+.kb{border-top:1px solid var(--line)}
+.kbInfo{font-size:13px;color:var(--mut);min-width:0}
+.kbInfo .ko{color:var(--ko)}
+.contrast{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 14px;border-top:1px solid var(--line);font-size:13px}
+.contrast b{font:800 18px var(--fm)}
+.contrast b.ok{color:var(--ok)}.contrast b.ko{color:var(--ko)}
+.contrast small{color:var(--mut2)}
+.a11yR{min-width:0;display:flex;flex-direction:column;border-left:1px solid var(--line);background:#0d0f14}
+@media (max-width:960px){.a11yR{border-left:0;border-top:1px solid var(--line)}}
+.a11yR .pl{font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.07em;color:#8d94a3;padding:10px 14px 0}
+.a11yR .code{border:0;margin:0;white-space:pre-wrap;font-size:12.5px}
+.a11yR .term{border:0;border-top:1px solid #222;flex:1}
+.a11yR .term .out{min-height:170px}
+.voice{display:flex;gap:5px;align-items:center;color:#c9d1d9;font-size:12px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.prod.added{animation:none}.prodStage{transition:none}}
+@media (max-width:520px){.a11yR .term .bar>span:not(.sp){display:none}}

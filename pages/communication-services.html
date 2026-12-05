@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Communication entre services · Portes ouvertes CESI</title>
+  <meta name="description" content="Synchrone ou asynchrone, disjoncteur et idempotence : comment des microservices se parlent sans tout faire tomber.. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/communication-services.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/communication-services.js"></script>
+</head>
+<body data-page="messaging" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t"><span>Communication</span> entre services</h1>
+  <p class="lead">Dans une architecture en microservices, la commande, le paiement, le stock et l'e-mail sont des programmes séparés qui se parlent par le réseau. Et le réseau, ça tombe. Comment faire pour qu'une panne de l'e-mail n'empêche pas de vendre du vin ?</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Appeler ou poster un message ?</h2>
+  <p class="muted intro">En <b>synchrone</b>, la commande appelle chaque service et attend sa réponse, comme un coup de fil. En <b>asynchrone</b>, elle dépose un message dans une boîte aux lettres (le <i>broker</i>) et continue. Cliquez sur un service pour le faire tomber en panne, puis passez une commande.</p>
+  <div class="card">
+    <div class="tabs mtabs" id="mode" role="tablist" aria-label="Mode de communication"></div>
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="order">🛒 Passer une commande</button>
+      <span class="sp"></span>
+      <span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div>
+    </div>
+    <div class="mstage" id="mstage">
+      <div class="mcol">
+        <div class="mnode" id="nClient"><b>👤 Cliente</b><small id="clientMsg">attend…</small></div>
+        <div class="mnode main" id="nOrder"><b>🛒 Service commande</b><small>POST /commandes</small></div>
+      </div>
+      <div class="mcol mid">
+        <div class="mnode broker" id="nBroker"><b>📬 Broker</b><small>RabbitMQ / Kafka</small><div class="queues" id="queues"></div></div>
+      </div>
+      <div class="mcol svcs" id="svcs"></div>
+    </div>
+    <div class="mstats">
+      <div class="met"><span>Temps d'attente de la cliente</span><b id="mWait">—</b></div>
+      <div class="met"><span>Commandes réussies</span><b id="mOk" class="ok">0</b></div>
+      <div class="met"><span>Commandes perdues</span><b id="mKo" class="ko">0</b></div>
+      <div class="met"><span>Messages en attente</span><b id="mQ">0</b></div>
+    </div>
+    <div class="caption" aria-live="polite"><b>📡</b><span id="mT">Tous les services fonctionnent. Passez une commande.</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Le disjoncteur (circuit breaker)</h2>
+  <p class="muted intro">Quand le stock ne répond plus, chaque appel attend 3 secondes avant d'abandonner. Avec 100 clients, tout le site se bloque. Le <b>disjoncteur</b> coupe le courant après 3 échecs : on renvoie tout de suite une réponse de secours, puis on réessaie prudemment.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="cbOne">Envoyer une requête</button>
+      <button type="button" class="btn btn-o btn-sm" id="cbAuto" aria-pressed="false">▶ Trafic continu</button>
+      <label class="chip"><input type="checkbox" id="cbDown"> le stock est en panne</label>
+      <label class="chip"><input type="checkbox" id="cbOn" checked> disjoncteur activé</label>
+    </div>
+    <div class="cb">
+      <div class="fsm" id="fsm">
+        <div class="st" data-s="closed"><b>Fermé</b><small>le courant passe : on appelle le stock</small></div>
+        <div class="st" data-s="open"><b>Ouvert</b><small>on n'appelle plus : réponse de secours immédiate</small></div>
+        <div class="st" data-s="half"><b>Semi-ouvert</b><small>une seule requête test pour voir si ça va mieux</small></div>
+      </div>
+      <div class="cbside">
+        <div class="cbmet">
+          <div class="met"><span>Échecs d'affilée</span><b id="cbFail">0 / 3</b></div>
+          <div class="met"><span>Temps total perdu à attendre</span><b id="cbLost">0 s</b></div>
+          <div class="met"><span>Prochain essai</span><b id="cbNext">—</b></div>
+        </div>
+        <ol class="cblog" id="cbLog" aria-live="polite"></ol>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>⚡</b><span id="cbT">Le disjoncteur est fermé : tout passe normalement.</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Idempotence : ne jamais payer deux fois</h2>
+  <p class="muted intro">Le service paiement débite la carte, mais son accusé de réception se perd sur le réseau. Le broker, prudent, renvoie le message. Sans précaution, la cliente est débitée deux fois. La parade : une <b>clé d'idempotence</b>. Le même message traité deux fois donne le même résultat qu'une seule fois.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="idGo">💳 Envoyer « payer la commande 501 »</button>
+      <label class="chip"><input type="checkbox" id="idLose" checked> l'accusé se perd</label>
+      <label class="chip"><input type="checkbox" id="idKey"> clé d'idempotence</label>
+      <span class="sp"></span>
+      <button type="button" class="btn btn-k btn-sm" id="idReset">Remettre à zéro</button>
+    </div>
+    <div class="idem">
+      <div class="istage" id="istage">
+        <div class="mnode broker" id="iBroker"><b>📬 Broker</b><small id="iBrokerS">message prêt</small></div>
+        <div class="mnode" id="iPay"><b>💳 Service paiement</b><small id="iPayS">en attente</small></div>
+        <div class="mnode" id="iBank"><b>🏦 Banque</b><small>compte de Léa</small></div>
+      </div>
+      <div class="iside">
+        <div class="bank"><span class="pl">Relevé de Léa</span><ul id="iStmt"></ul><div class="btot">Total débité : <b id="iTot">0,00 €</b></div></div>
+        <div class="keys"><span class="pl">Table des messages déjà traités</span><pre class="code" id="iKeys"></pre></div>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>🔁</b><span id="idT">Envoyez le paiement et regardez le relevé bancaire.</span></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Ces services tournent dans des conteneurs orchestrés par <a href="kubernetes.html">Kubernetes</a>, et on surveille leurs échanges avec l'<a href="observabilite.html">observabilité</a>. Les messages qui défilent en continu, c'est aussi la base du <a href="big-data.html">Big Data en flux</a>.</div>
+</section>
+
+</body>
+</html>

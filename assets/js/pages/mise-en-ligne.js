@@ -1,5 +1,5 @@
 /**
- * Page : Démo 10 · Mise en ligne
+ * Page : Mise en ligne
  * Du serveur au cadenas HTTPS
  */
 (function () {

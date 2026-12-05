@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean code · Portes ouvertes CESI</title>
+  <meta name="description" content="Refactoriser, réutiliser des bibliothèques et documenter. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/clean-code.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/clean-code.js"></script>
+</head>
+<body data-page="clean" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t"><span>Clean code</span> : écrire pour les humains</h1>
+  <p class="lead">Un code est lu dix fois plus souvent qu'il n'est écrit : par vos collègues, par vous dans six mois. Un code « propre » se comprend vite, se modifie sans peur et ne réinvente pas ce qui existe déjà. Voici comment on y arrive, étape par étape.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Refactoriser sans rien casser</h2>
+  <p class="muted intro">Cette fonction calcule le total d'une commande. Elle marche… mais personne n'ose y toucher. Appliquez les étapes de refactorisation : le code devient lisible et les tests prouvent qu'il fait toujours exactement la même chose.</p>
+  <div class="card">
+    <div class="bar2" id="rfSteps"></div>
+    <div class="rf">
+      <pre class="code" id="rfCode"></pre>
+      <div class="rfSide">
+        <h3 class="s">Mesures</h3>
+        <div class="metrics" id="rfMetrics"></div>
+        <h3 class="s" style="margin-top:16px">Mêmes résultats ?</h3>
+        <table class="rt" id="rfTests"></table>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="rfN">0</b><span id="rfT"></span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Ne réinventez pas la roue</h2>
+  <p class="muted intro">Afficher un prix en euros, c'est simple ? Comparez une fonction écrite à la main et la bibliothèque standard du navigateur. Essayez les cas pièges.</p>
+  <div class="card">
+    <div class="bar2">
+      <span class="lb">Montant</span><input class="num" id="amt" value="1234.5" aria-label="Montant à formater">
+      <span class="presets" id="presets"></span>
+    </div>
+    <div class="lib">
+      <div class="lc">
+        <span class="pl">Fait maison (12 lignes)</span>
+        <pre class="code" id="homeCode"></pre>
+        <div class="res" id="homeRes"></div>
+      </div>
+      <div class="lc">
+        <span class="pl">Bibliothèque standard (1 ligne)</span>
+        <pre class="code" id="libCode"></pre>
+        <div class="res ok" id="libRes"></div>
+      </div>
+    </div>
+    <div class="npm">
+      <div class="term"><div class="bar"><i></i><i></i><i></i><span>terminal</span><span class="sp"></span><button type="button" class="btn btn-y btn-sm" id="npmGo">▶ npm install</button></div><div class="out" id="npmOut"></div></div>
+      <div class="checklist">
+        <h3 class="s">Avant d'installer une bibliothèque</h3>
+        <ul id="libChecks">
+          <li data-k="dl">Est-elle beaucoup utilisée ?</li>
+          <li data-k="maint">Est-elle encore maintenue ?</li>
+          <li data-k="lic">Sa licence autorise-t-elle notre usage ?</li>
+          <li data-k="vuln">A-t-elle des failles connues ?</li>
+          <li data-k="size">Combien de dépendances embarque-t-elle ?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>📦</b><span id="libT">Tapez des montants : négatif, beaucoup de décimales, très grand… La version maison finit toujours par se tromper.</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Documenter ce qui compte</h2>
+  <p class="muted intro">Un bon commentaire explique le <b>pourquoi</b>, pas le <b>comment</b> : le code dit déjà ce qu'il fait. Triez ces commentaires.</p>
+  <div class="card">
+    <div class="bar2"><span class="chip" id="docScore">0 / 6</span><span class="sp"></span><button type="button" class="btn btn-o btn-sm" id="docReset">↺ Recommencer</button></div>
+    <div class="docs" id="docs"></div>
+    <div class="caption" aria-live="polite"><b>📝</b><span id="docT">Pour chaque commentaire : utile ou inutile ?</span></div>
+  </div>
+  <div class="readme card pad">
+    <h3 class="s">Le README : la porte d'entrée d'un projet</h3>
+    <p class="muted">Le premier fichier qu'un nouveau développeur ouvre. En quelques minutes, il doit savoir à quoi sert le projet, comment le lancer et comment contribuer. Celui de ce site en est un exemple.</p>
+    <pre class="code">
+<span class="k"># Cave de Marc · boutique en ligne</span>
+
+Vente de vins en ligne pour une cave indépendante.
+
+<span class="k">## Démarrer</span>
+npm install
+npm run dev        <span class="c"># http://localhost:3000</span>
+
+<span class="k">## Tests</span>
+npm test
+
+<span class="k">## Architecture</span>
+Front React · API Node.js · base PostgreSQL (voir docs/)</pre>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> On ne refactorise sereinement que si des <a href="tests.html">tests automatisés</a> vérifient que rien n'a changé : c'est la démo suivante.</div>
+</section>
+
+</body>
+</html>

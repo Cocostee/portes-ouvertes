@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Page : Cartographie du SI
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.pl{font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);display:block;padding:0 0 6px}
+.lb{font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.card>.tabs.ctabs{margin:0;padding:14px 14px 0}
+.card>.tabs.ctabs button{min-width:170px}
+.met{border:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0;background:#fff}
+.met span{font:700 10px var(--fb);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.met b{font:400 24px/1 var(--fd)}
+.met b.ok{color:var(--ok)}.met b.ko{color:var(--ko)}
+.hb{font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:3px}
+.hb.ok{background:var(--ok2);color:var(--ok)}.hb.warn{background:var(--warn2);color:#8a5a00}.hb.ko{background:var(--ko2);color:var(--ko)}
+
+/* carte SVG */
+.cmap{display:grid;grid-template-columns:minmax(0,1fr) 300px;border-top:1px solid var(--line);margin-top:14px}
+.cmap.audit{margin-top:0}
+@media (max-width:1000px){.cmap{grid-template-columns:1fr}}
+.cwrap{background:var(--soft);padding:12px;overflow-x:auto;min-width:0}
+.map{display:block;width:100%;min-width:640px;height:auto}
+.map .node{cursor:pointer;outline:none}
+.map .node rect{stroke:#111;stroke-width:2;transition:fill .3s}
+.map .node:hover rect,.map .node:focus-visible rect{stroke-width:4}
+.map .node.sel rect{stroke-width:5}
+.map .nn{font:700 14px var(--fb);text-anchor:middle;fill:#111;pointer-events:none}
+.map .ns{font:11.5px var(--fm);text-anchor:middle;fill:#333;pointer-events:none}
+.map .flow .ln{stroke:#111;stroke-width:1.6}
+.map .flow.manual .ln{stroke:var(--ko);stroke-dasharray:6 5;stroke-width:2}
+.map .flow .hitl{stroke:transparent;stroke-width:18}
+.map .flow .lb{fill:#fff;stroke:var(--line)}
+.map .flow.manual .lb{stroke:var(--ko)}
+.map .lt{font:11px var(--fm);text-anchor:middle;fill:#111;pointer-events:none}
+#map2 .flow{cursor:pointer;outline:none}
+#map2 .flow:hover .lb,#map2 .flow:focus-visible .lb{stroke:#111;stroke-width:2}
+.map .risk rect,.map .flow.risk .lb{fill:var(--ko)!important;stroke:#111}
+.map .node.risk .nn,.map .node.risk .ns,.map .flow.risk .lt{fill:#fff}
+.map .flow.risk .ln{stroke:var(--ko);stroke-width:3.5}
+.map .safe rect,.map .flow.safe .lb{fill:var(--ok2)}
+
+.cfiche{border-left:1px solid var(--line);padding:16px;min-width:0}
+@media (max-width:1000px){.cfiche{border-left:0;border-top:1px solid var(--line)}}
+.cfiche h3{font:400 24px var(--fd);text-transform:uppercase;margin:0 0 6px;overflow-wrap:anywhere}
+.cfiche p{margin:0 0 12px;font-size:13.5px;color:var(--mut)}
+.cfiche dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:13px}
+.cfiche dt{color:var(--mut);font-weight:700}
+.cfiche dd{margin:0}
+.cfiche small{color:var(--mut2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 16px;font-size:12.5px;border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:12px;border:1px solid #111;display:inline-block}
+.legend .man i{border:0;border-top:2px dashed var(--ko);height:0;width:22px}
+
+/* 2. audit */
+.found{font:400 22px var(--fd);text-transform:uppercase}
+.found.all{color:var(--ok)}
+.risks{list-style:none;counter-reset:r;margin:0;padding:12px;display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line);min-width:0}
+@media (max-width:1000px){.risks{border-left:0;border-top:1px solid var(--line)}}
+.risks li{border:1px dashed var(--line2);padding:10px 12px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mut2)}
+.risks li b{font-size:13.5px;color:var(--mut)}
+.risks li.on{border:2px solid var(--ko);background:var(--ko2);color:#222}
+.risks li.on b{color:var(--ko)}
+
+/* 3. TIME */
+.tgrid{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.trow{display:grid;grid-template-columns:240px auto minmax(0,1fr);gap:16px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.trow{grid-template-columns:1fr;gap:6px}}
+.trow.bad{background:var(--ko2)}
+.tname{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tname b{font-size:14px;overflow-wrap:anywhere}
+.tname small{color:var(--mut);font-size:12px}
+.topts{display:flex;gap:6px}
+.topt{all:unset;box-sizing:border-box;cursor:pointer;width:64px;display:flex;flex-direction:column;align-items:center;padding:5px 2px;border:2px solid var(--line);background:#fff}
+.topt b{font:400 20px/1 var(--fd)}
+.topt small{font:11px var(--fm);color:var(--mut)}
+.topt:hover:not(:disabled){border-color:#111}
+.topt:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+.topt:disabled{opacity:.3;cursor:not-allowed}
+.topt.on.tT{background:var(--soft);border-color:#111}
+.topt.on.tI{background:var(--info2);border-color:var(--info)}
+.topt.on.tM{background:var(--y);border-color:#111}
+.topt.on.tE{background:var(--ko2);border-color:var(--ko)}
+.tnote{font-size:12.5px;color:var(--mut)}
+.tsum{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.7fr)) auto;gap:12px;align-items:stretch;padding:14px 16px}
+@media (max-width:960px){.tsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.tsum{grid-template-columns:1fr}}
+.budget{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.bbar{height:14px;background:var(--soft);border:1px solid #111}
+.bbar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.bbar.over i{background:var(--ko)}
+.budget b{font:400 22px/1 var(--fd)}
+.budget b.ko{color:var(--ko)}
+.tbtns{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.tleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:12px 16px;font-size:12.5px;color:var(--mut);border-top:1px solid var(--line)}
+.tleg span{font:400 16px/1 var(--fd);color:#111;border:2px solid #111;padding:3px 6px;margin-left:8px}
+.tleg span:first-child{margin-left:0}
+.tleg .tT{background:var(--soft)}.tleg .tI{background:var(--info2);border-color:var(--info)}.tleg .tM{background:var(--y)}.tleg .tE{background:var(--ko2);border-color:var(--ko)}

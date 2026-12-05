@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Page : NoSQL
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.pl{font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);display:block;padding:12px 16px 8px}
+.lb{font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.card>.tabs{margin:0;padding:14px 14px 0}
+.card>.tabs button{min-width:150px}
+
+/* 1. modèles */
+.nq{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-top:14px;border-top:1px solid var(--line)}
+@media (max-width:960px){.nq{grid-template-columns:1fr}}
+.nqData{min-width:0;border-right:1px solid var(--line)}
+@media (max-width:960px){.nqData{border-right:0;border-bottom:1px solid var(--line)}}
+.dataview{padding:0 16px 16px;min-height:300px;overflow-x:auto}
+.tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:600px){.tables{grid-template-columns:1fr}}
+.dt{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+.dt caption{text-align:left;font:700 12px var(--fm);padding:0 0 4px;color:var(--k)}
+.dt th{text-align:left;background:var(--soft);font:700 11px var(--fm);padding:5px 7px;border:1px solid var(--line)}
+.dt td{padding:5px 7px;border:1px solid var(--line);font-family:var(--fm)}
+.dt.kv td:first-child{color:#8250df;white-space:nowrap}
+.code.doc{white-space:pre;font-size:12px;margin:0 0 10px;max-height:260px;overflow:auto}
+.graph{width:100%;max-width:470px;display:block;margin:0 auto}
+.graph .ge line{stroke:var(--line2);stroke-width:2}
+.graph .ge text{font:600 10px var(--fm);fill:var(--mut);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.graph .gn circle{stroke:var(--k);stroke-width:2}
+.graph .gn.cl circle{fill:var(--lav)}
+.graph .gn.vi circle{fill:var(--y)}
+.graph .gn text{font:700 11px var(--fb);fill:var(--k)}
+.nqQuery{min-width:0;display:flex;flex-direction:column;background:#0d0f14}
+.nqQuery .pl{color:#8d94a3}
+.nqQuery>.code{border:0;margin:0;white-space:pre-wrap;font-size:12.5px}
+.nqQuery .bar2{background:#1a1d25;border:0}
+.reads{font:600 12px var(--fm);color:#f2cc60}
+.code.res{flex:1;min-height:110px;color:#7ee787}
+
+/* 2. quiz */
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}
+@media (max-width:860px){.quiz{grid-template-columns:1fr}}
+.qz{border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:10px}
+.qz b{font-size:14.5px}
+.qz.ok{border-color:var(--ok);background:var(--ok2)}
+.qz.ko{border-color:var(--ko);background:var(--ko2)}
+.qz p{margin:0;font-size:13px;color:var(--mut)}
+.qopts{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 3. cache */
+.ttl{font:700 14px var(--fm);min-width:46px}
+.cache{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media (max-width:900px){.cache{grid-template-columns:1fr}}
+.cstage{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:center;padding:60px 24px;min-height:220px;background:var(--soft)}
+@media (max-width:560px){.cstage{gap:14px;padding:50px 10px}}
+.cnode{background:#fff;border:2px solid var(--k);padding:14px 10px;text-align:center;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cnode b{font-size:15px}
+.cnode small{font:12px var(--fm);color:var(--mut);overflow-wrap:anywhere}
+.cnode.redis{border-color:#c0392b}
+.cnode.redis.full{background:#fff4f2;box-shadow:0 0 0 4px rgba(192,57,43,.15)}
+.cnode.redis.off{opacity:.35}
+.cstats{padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;border-left:1px solid var(--line)}
+@media (max-width:900px){.cstats{border-left:0;border-top:1px solid var(--line)}}
+.met{border:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.met span{font:700 10px var(--fb);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.met b{font:400 26px/1 var(--fd)}
+.met b.ok{color:var(--ok)}.met b.ko{color:var(--ko)}
+.hist{grid-column:1/-1;height:110px;display:flex;align-items:flex-end;gap:2px;border-bottom:2px solid var(--k);padding-top:6px}
+.hist i{flex:1;max-width:14px;background:var(--ko);transition:height .2s}
+.hist i.hit{background:var(--ok)}

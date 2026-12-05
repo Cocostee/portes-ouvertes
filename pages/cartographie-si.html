@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartographie du SI · Portes ouvertes CESI</title>
+  <meta name="description" content="Cartographier le système d'information d'une PME : carte des applications, audit des risques et feuille de route TIME.. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/cartographie-si.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/cartographie-si.js"></script>
+</head>
+<body data-page="carto" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t">Cartographier <span>le SI</span></h1>
+  <p class="lead">Avant de transformer un système d'information, l'architecte dessine la carte de l'existant : quelles applications, qui parle à qui, combien ça coûte, qu'est-ce qui risque de casser. Voici le SI de la « Cave CESI », une PME qui a grandi pendant 25 ans… et ça se voit.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> La carte du SI</h2>
+  <p class="muted intro">Chaque boîte est une application, chaque flèche un échange de données. Changez de vue pour lire la carte autrement, et cliquez sur une application pour sa fiche.</p>
+  <div class="card">
+    <div class="tabs ctabs" id="views" role="tablist" aria-label="Vue de la carte"></div>
+    <div class="cmap">
+      <div class="cwrap"><svg class="map" id="map1" viewBox="0 0 1030 570" role="img" aria-label="Carte des applications de la Cave CESI"></svg></div>
+      <aside class="cfiche" id="fiche" aria-live="polite"></aside>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="caption" aria-live="polite"><b>🗺️</b><span id="viewT"></span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> L'audit : trouvez les 4 risques</h2>
+  <p class="muted intro">La direction veut savoir ce qui peut mettre l'entreprise à l'arrêt. Cliquez sur les applications <b>et sur les flèches</b> qui vous paraissent dangereuses. Indice : regardez les dates, les échanges faits à la main et ce qui n'a pas de remplaçant.</p>
+  <div class="card">
+    <div class="bar2"><span class="found" id="found">0 / 4 trouvés</span><span class="sp"></span><button type="button" class="btn btn-k btn-sm" id="auditHint">💡 Un indice</button><button type="button" class="btn btn-o btn-sm" id="auditShow">Tout montrer</button></div>
+    <div class="cmap audit">
+      <div class="cwrap"><svg class="map" id="map2" viewBox="0 0 1030 570" role="img" aria-label="Carte du SI à auditer"></svg></div>
+      <ol class="risks" id="risks"></ol>
+    </div>
+    <div class="caption" aria-live="polite"><b>🔍</b><span id="auditT">Cliquez sur ce qui vous semble risqué.</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> La feuille de route : Tolérer, Investir, Migrer, Éliminer</h2>
+  <p class="muted intro">Avec un budget de <b>200 k€</b> sur deux ans, que fait-on de chaque application ? C'est la méthode <b>TIME</b> utilisée par les architectes d'entreprise. On ne peut pas tout refaire : il faut choisir.</p>
+  <div class="card">
+    <div class="tleg"><span class="tT">T</span> Tolérer : on garde tel quel <span class="tI">I</span> Investir : on l'améliore <span class="tM">M</span> Migrer : on la remplace <span class="tE">E</span> Éliminer : on la supprime</div>
+    <div class="tgrid" id="time"></div>
+    <div class="tsum">
+      <div class="budget"><span class="lb">Budget utilisé</span><div class="bbar"><i id="bFill"></i></div><b id="bTxt">0 k€ / 200 k€</b></div>
+      <div class="met"><span>Coût annuel du SI</span><b id="tRun">—</b></div>
+      <div class="met"><span>Risques traités</span><b id="tRisk">0 / 4</b></div>
+      <div class="tbtns"><button type="button" class="btn btn-y btn-sm" id="tReco">Voir la proposition de l'architecte</button><button type="button" class="btn btn-k btn-sm" id="tReset">Tout remettre en « Tolérer »</button></div>
+    </div>
+    <div class="caption" aria-live="polite"><b>🧭</b><span id="timeT">Choisissez une option pour chaque application.</span></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Une fois la feuille de route décidée, il faut la mener à bien : c'est le <a href="pilotage-projets.html">pilotage de projets</a>. Et pour découper l'AS/400 en services modernes : <a href="architectures-logicielles.html">architecture logicielle</a> et <a href="communication-services.html">communication entre services</a>.</div>
+</section>
+
+</body>
+</html>

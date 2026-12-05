@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Page : Démo 06 · UML
+   Page : UML
    Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
    ========================================================================== */
 svg.uml{display:block;width:100%;height:auto;font-family:var(--fb)}

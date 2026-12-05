@@ -1,5 +1,5 @@
 /**
- * Page : Démo 11 · Mobile & Docker
+ * Page : Mobile & Docker
  * Appli mobile, API Node.js et conteneurs
  */
 (function () {
@@ -102,7 +102,7 @@ function resetApp(){
   screenLogin(); cap('Étape 1', 'Connectez-vous dans le téléphone (les champs sont déjà remplis).');
   showCode('login.tsx', 'Le code affiché est celui qui s\'exécute à l\'étape en cours (extrait simplifié du vrai projet).');
 }
-const shell = (title, sub, body) => `<div class="sbar"><span>9:41</span><span>▂▄▆ 🔋</span></div><div class="appbar"><h4>${title}</h4><small>${sub}</small></div><div class="scr">${body}</div><div class="toast" id="toast"></div>`;
+const shell = (title, sub, body) => `<div class="sbar"><span>9:41</span><span class="sicons" aria-hidden="true"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bat"><i></i></span></span></div><div class="appbar"><h4>${title}</h4><small>${sub}</small></div><div class="scr">${body}</div><div class="toast" id="toast"></div>`;
 function toast(t){ const el = $('#toast'); if (!el) return; el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
 function screenLogin(){
   $('#screen').innerHTML = shell('Ma bibliothèque', 'Connexion', `<div style="text-align:center;font-size:54px;margin:10px 0">📚</div>

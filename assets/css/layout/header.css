@@ -29,3 +29,10 @@
 .top.open .menubtn i::after{transform:translateY(-6px) rotate(-45deg)}
 @media (max-width:900px){.logo span{display:none}.menubtn span{display:none}.menubtn{padding:12px 13px}.here .of{display:none}}
 @media (max-width:560px){.top .wrap{gap:10px}.here{padding-left:10px;font-size:12px}.pn a,.pn span{width:34px;height:34px}}
+/* badge du mode présentation (cliquer pour quitter) */
+.showbadge{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:5px 10px;border:0;border-radius:999px;background:var(--k);color:#fff;font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.showbadge i{width:8px;height:8px;border-radius:50%;background:#ff5f57;box-shadow:0 0 0 3px rgba(255,95,87,.25)}
+.showbadge span{opacity:.6;font-size:14px;line-height:1}
+.showbadge:hover span{opacity:1}
+.showbadge:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+@media (max-width:700px){.showbadge{font-size:0;gap:0;padding:7px}.showbadge i{margin:0}.showbadge span{display:none}}

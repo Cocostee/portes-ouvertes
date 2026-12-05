@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Page : Démo 10 · Mise en ligne
+   Page : Mise en ligne
    Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
    ========================================================================== */
 .lab{display:grid;grid-template-columns:300px minmax(0,1fr) 330px;gap:18px;align-items:start}

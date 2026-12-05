@@ -1,6 +1,7 @@
 /**
- * Page : Démo 01 · Bases du web
- * HTML, CSS et JS dans un mini éditeur
+ * Page : Bases du web
+ * HTML, CSS et JS dans un mini éditeur, le DOM, le modèle de boîte
+ * et l'accessibilité (lecteur d'écran, clavier, contraste, vision).
  */
 (function () {
   'use strict';
@@ -204,4 +205,121 @@ function box(){
 ['#bW', '#bP', '#bB', '#bM'].forEach(s => $(s).addEventListener('input', box));
 $$('#bsz button').forEach(b => b.addEventListener('click', () => { bs = b.dataset.v; $$('#bsz button').forEach(x => x.classList.toggle('on', x === b)); box(); }));
 box();
+/* ================= 5. accessibilité ================= */
+const FIXES = [
+  { id: 'alt', t: 'Image sans texte alternatif', d: 'Le lecteur d\'écran ne peut lire que le nom du fichier.', fix: 'Ajouter alt=""' },
+  { id: 'contrast', t: 'Prix peu contrasté', d: 'Gris clair sur blanc : illisible en plein soleil ou avec une vue faible.', fix: 'Foncer la couleur' },
+  { id: 'label', t: 'Champ sans étiquette', d: 'On entend « zone d\'édition », sans savoir quoi y taper.', fix: 'Ajouter un <label>' },
+  { id: 'button', t: 'Faux bouton en <div>', d: 'Cliquable à la souris, mais impossible à atteindre au clavier.', fix: 'Utiliser <button>' },
+];
+const fx = { alt: false, contrast: false, label: false, button: false };
+const IMG = '../assets/img/photo-3482.svg';
+const ALT = 'Bouteille de Château Marc 2020, vin rouge';
+const COL = () => (fx.contrast ? '#6b6b6b' : '#c4c4c4');
+function cardHTML(forCode) {
+  const src = forCode ? 'photo-3482.svg' : IMG;
+  return [
+    `<article class="prod">`,
+    `  <img src="${src}"${fx.alt ? ` alt="${ALT}"` : ''}>`,
+    `  <h3>Château Marc 2020</h3>`,
+    `  <p class="prix" style="color:${COL()}">18,50 €</p>`,
+    ...(fx.label ? [`  <label for="qte">Quantité</label>`] : []),
+    `  <input id="qte" type="number" value="1" min="1">`,
+    fx.button ? `  <button class="panier">Ajouter au panier</button>` : `  <div class="panier" onclick="ajouter()">Ajouter au panier</div>`,
+    `</article>`,
+  ].join('\n');
+}
+/** Rapport de contraste WCAG entre deux couleurs hexadécimales. */
+function contrast(a, b) {
+  const lum = (hex) => {
+    const c = hex.match(/\w\w/g).map((x) => parseInt(x, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (l1 + 0.05) / (l2 + 0.05);
+}
+let kbIdx = -1, kbSeen = new Set(), srBusy = false;
+function renderA11y() {
+  $('#a11yFix').innerHTML = FIXES.map((f) => `<div class="fx ${fx[f.id] ? 'done' : ''}"><b>${fx[f.id] ? '✓' : '⚠'} ${esc(f.t)}</b><span>${esc(f.d)}</span><button type="button" class="btn btn-sm ${fx[f.id] ? 'btn-o' : 'btn-y'}" data-fx="${f.id}" aria-pressed="${fx[f.id]}">${fx[f.id] ? 'Annuler' : esc(f.fix)}</button></div>`).join('');
+  $('#prodStage').innerHTML = cardHTML(false);
+  $('#prodStage').querySelector('.panier').addEventListener('click', addToCart);
+  $('#a11yCode').innerHTML = HL.html(cardHTML(true));
+  const n = Object.values(fx).filter(Boolean).length;
+  const score = [52, 64, 78, 89, 100][n];
+  $('#a11yScore').innerHTML = `Score accessibilité <b class="${n === 4 ? 'ok' : n >= 2 ? 'mid' : 'ko'}">${score}</b>`;
+  const r = contrast(COL(), '#ffffff');
+  $('#contrast').innerHTML = `<span>Contraste du prix</span><b class="${r >= 4.5 ? 'ok' : 'ko'}">${r.toFixed(1).replace('.', ',')} : 1</b><small>minimum conseillé : 4,5 : 1 (norme WCAG)</small>`;
+  kbIdx = -1; kbSeen = new Set();
+  $('#kbInfo').textContent = 'Pas de souris : naviguez avec Tab, validez avec Entrée.';
+  if (n === 4) $('#a11yT').innerHTML = '<b>Fiche accessible !</b> Et pour tout le monde : un bon contraste aide au soleil, un vrai bouton marche au clavier, et Google lit aussi les textes alternatifs.';
+}
+function addToCart() {
+  const st = $('#prodStage .prod');
+  st.classList.remove('added'); void st.offsetWidth; st.classList.add('added');
+  $('#kbInfo').textContent = '✓ Ajouté au panier !';
+}
+$('#a11yFix').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-fx]'); if (!b || srBusy) return;
+  fx[b.dataset.fx] = !fx[b.dataset.fx]; renderA11y();
+  const f = FIXES.find((x) => x.id === b.dataset.fx);
+  if (Object.values(fx).filter(Boolean).length < 4) $('#a11yT').innerHTML = fx[f.id] ? `<b>Corrigé :</b> ${esc(f.t.toLowerCase())}. Relancez le lecteur d'écran ou le clavier pour voir la différence.` : 'Défaut remis. Comparez avant et après.';
+});
+$('#vision').addEventListener('change', () => { $('#prodStage').dataset.v = $('#vision').value; });
+
+/* Clavier : seuls les éléments focusables reçoivent le focus. */
+$('#kbTab').addEventListener('click', () => {
+  const list = $$('#prodStage input, #prodStage button, #prodStage a[href], #prodStage [tabindex]');
+  kbIdx++;
+  if (kbIdx >= list.length) {
+    kbIdx = -1;
+    $('#kbInfo').innerHTML = fx.button ? 'Fin de la fiche : retour au début.' : '<b class="ko">Fin de la fiche… et le bouton « Ajouter au panier » n\'a jamais reçu le focus.</b> Sans souris, impossible de commander.';
+    if (!fx.button) $('#a11yT').innerHTML = 'Un <code>&lt;div&gt;</code> n\'est pas focusable : la touche Tab le saute. Un vrai <code>&lt;button&gt;</code> est accessible au clavier sans une ligne de code en plus.';
+    document.activeElement?.blur?.();
+    return;
+  }
+  const el = list[kbIdx]; el.focus({ preventScroll: true });
+  $('#kbInfo').textContent = `Focus sur : ${el.tagName === 'BUTTON' ? 'le bouton « ' + el.textContent + ' »' : 'le champ quantité'}`;
+});
+$('#kbEnter').addEventListener('click', () => {
+  const el = $$('#prodStage input, #prodStage button')[kbIdx];
+  if (el?.tagName === 'BUTTON') { el.focus({ preventScroll: true }); addToCart(); }
+  else $('#kbInfo').textContent = kbIdx < 0 ? 'Rien n\'a le focus : appuyez d\'abord sur Tab.' : 'Entrée sur le champ quantité : rien ne se passe.';
+});
+
+/* Lecteur d'écran : on parcourt le vrai DOM de la fiche et on énonce chaque élément. */
+function announce(el) {
+  switch (el.tagName) {
+    case 'IMG': return el.alt ? { t: `image, ${el.alt}` } : { t: `image, ${el.getAttribute('src').split('/').pop()}`, bad: true, why: 'un nom de fichier, aucune description' };
+    case 'H3': return { t: `titre de niveau 3, ${el.textContent}` };
+    case 'P': return { t: el.textContent };
+    case 'LABEL': return null;
+    case 'INPUT': {
+      const lab = el.id && $(`#prodStage label[for="${el.id}"]`);
+      return lab ? { t: `${lab.textContent}, zone d'édition numérique, ${el.value}` } : { t: `zone d'édition numérique, ${el.value}`, bad: true, why: 'une quantité ? un code promo ? on ne sait pas' };
+    }
+    case 'BUTTON': return { t: `bouton, ${el.textContent}` };
+    default: return { t: `${el.textContent}`, bad: true, why: 'aucun rôle : rien n\'indique que c\'est cliquable' };
+  }
+}
+$('#srPlay').addEventListener('click', async () => {
+  if (srBusy) return;
+  srBusy = true; $('#srPlay').disabled = true;
+  const out = $('#srOut'); out.innerHTML = '';
+  const voice = $('#srVoice').checked && 'speechSynthesis' in window;
+  let bad = 0;
+  for (const el of $('#prodStage .prod').children) {
+    const a = announce(el); if (!a) continue;
+    if (a.bad) bad++;
+    el.classList.add('sr-on');
+    out.insertAdjacentHTML('beforeend', `<div class="${a.bad ? 'r' : 'g'}">🔈 « ${esc(a.t)} »${a.bad ? ` <span class="m">← ${esc(a.why || 'incompréhensible')}</span>` : ''}</div>`);
+    if (voice) { try { const u = new SpeechSynthesisUtterance(a.t); u.lang = 'fr-FR'; speechSynthesis.speak(u); } catch { /* voix indisponible */ } }
+    await PO.sleep(voice ? 1700 : 900);
+    el.classList.remove('sr-on');
+  }
+  $('#a11yT').innerHTML = bad
+    ? `<b>${bad} passage${bad > 1 ? 's' : ''} incompréhensible${bad > 1 ? 's' : ''}</b> pour une personne aveugle. Le lecteur d'écran ne voit pas la page : il lit le HTML. C'est le code qui doit tout dire.`
+    : '<b>Tout est clair à l\'oreille.</b> Chaque élément dit ce qu\'il est et ce qu\'il contient.';
+  srBusy = false; $('#srPlay').disabled = false;
+});
+renderA11y();
 })();

@@ -20,9 +20,14 @@
   <script defer src="../assets/js/core/po.js"></script>
   <script defer src="../assets/js/core/enhance.js"></script>
   <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
   <script defer src="../assets/js/components/header.js"></script>
   <script defer src="../assets/js/components/mega-menu.js"></script>
   <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
   <script defer src="../assets/js/components/speed-control.js"></script>
   <script defer src="../assets/js/components/terminal.js"></script>
   <script defer src="../assets/js/components/flow.js"></script>
@@ -32,8 +37,8 @@
 </head>
 <body data-page="cicd" data-root="..">
 
-<section class="hero"><div class="wrap"><span class="bignum">13</span>
-  <span class="kicker"><i></i>Démo 13 · Bac+4 · DevOps</span>
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
   <h1 class="t"><span>La pipeline</span> CI/CD complète</h1>
   <p class="lead">Chaque <b>git push</b> déclenche une chaîne automatique : qualité, tests, sécurité, analyse Sonar, image Docker scannée par Trivy, déploiement en préproduction, tests de bout en bout, puis production. Choisissez un scénario, lancez, et cliquez sur n'importe quelle étape.</p>
 </div></section>

@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Page : Clean code
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+/* 1. refactorisation */
+.rf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media (max-width:960px){.rf{grid-template-columns:1fr}}
+.rf>.code{border:0;min-height:520px;font-size:12.5px;white-space:pre}
+.code .ln{display:inline-block;width:100%}
+.code .ln.new{background:rgba(23,145,79,.25);box-shadow:inset 3px 0 0 #56d364}
+.rfSide{padding:16px;min-width:0;border-left:1px solid var(--line)}
+@media (max-width:960px){.rfSide{border-left:0;border-top:1px solid var(--line)}}
+.rfSide h3.s{margin:0 0 8px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.met{border:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.met span{font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.met b{font:400 30px/1 var(--fd)}
+.met b.up{color:var(--ok)}.met b.down{color:var(--ko)}
+.met small{color:var(--mut2);font-size:11px;min-height:14px}
+.rt{width:100%;border-collapse:collapse;font-size:13px}
+.rt th{text-align:left;font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:5px 6px;border-bottom:2px solid var(--k)}
+.rt td{padding:6px;border-bottom:1px solid var(--line)}
+
+/* 2. bibliothèques */
+.lb{font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.num{font:600 14px var(--fm);padding:6px 10px;border:1px solid var(--line2);border-radius:6px;width:150px}
+.num:focus{outline:3px solid var(--info);outline-offset:1px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.lib{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#0d0f14}
+@media (max-width:900px){.lib{grid-template-columns:1fr}}
+.lc{display:flex;flex-direction:column;min-width:0}
+.lc+.lc{border-left:1px solid #222}
+.pl{font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.07em;color:#8d94a3;padding:10px 16px 0}
+.lc .code{border:0;flex:1;white-space:pre-wrap;font-size:12.5px}
+.res{margin:0 14px 14px;padding:12px 14px;font:700 20px var(--fm);background:#fff;border-left:6px solid var(--line2);overflow-wrap:anywhere}
+.res.ok{border-left-color:var(--ok)}
+.res.ko{border-left-color:var(--ko);background:var(--ko2);color:var(--ko)}
+.npm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border-top:1px solid var(--line)}
+@media (max-width:900px){.npm{grid-template-columns:1fr}}
+.npm .term{border:0;min-height:230px}
+.npm .term .bar .btn{margin-left:auto}
+.npm .term .out{min-height:190px}
+.checklist{padding:16px;min-width:0}
+.checklist h3.s{margin:0 0 10px}
+.checklist ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checklist li{display:flex;gap:10px;align-items:center;font-size:14px;padding:6px 10px;border:1px solid var(--line);transition:background .3s}
+.checklist li::before{content:"";width:16px;height:16px;border:2px solid var(--line2);border-radius:4px;flex:none}
+.checklist li.ok{background:var(--ok2);border-color:var(--ok)}
+.checklist li.ok::before{content:"✓";display:grid;place-items:center;background:var(--ok);border-color:var(--ok);color:#fff;font:800 11px var(--fb)}
+
+/* 3. documentation */
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
+@media (max-width:860px){.docs{grid-template-columns:1fr}}
+.dq{border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.dq .code{white-space:pre-wrap;font-size:12.5px;border:0}
+.dq.right{border-color:var(--ok);box-shadow:0 4px 0 var(--ok2)}
+.dq.wrong{border-color:var(--ko);box-shadow:0 4px 0 var(--ko2)}
+.dqa{padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px}
+.dqa p{margin:0;flex-basis:100%;color:var(--mut)}
+.readme{margin-top:18px}
+.readme h3.s{margin:0 0 6px}
+.readme .code{white-space:pre-wrap;margin-top:10px}

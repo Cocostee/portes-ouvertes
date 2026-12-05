@@ -1,5 +1,5 @@
 /**
- * Page : Démo 04 · Simulateur
+ * Page : Simulateur
  * Une commande traverse l'API en direct
  */
 (function () {

@@ -1,5 +1,5 @@
 /**
- * Page : Démo 09 · Sécurité
+ * Page : Sécurité
  * Injection SQL, XSS et Top 10 OWASP
  */
 (function () {

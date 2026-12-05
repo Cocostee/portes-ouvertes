@@ -1,5 +1,5 @@
 /**
- * Page : Démo 06 · UML
+ * Page : UML
  * Classes, séquences et programmation objet
  */
 (function () {

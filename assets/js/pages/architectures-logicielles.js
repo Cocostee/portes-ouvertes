@@ -1,5 +1,5 @@
 /**
- * Page : Démo 08 · Architectures
+ * Page : Architectures
  * Front + API, microservices, client lourd
  */
 (function () {

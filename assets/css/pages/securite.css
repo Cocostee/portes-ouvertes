@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Page : Démo 09 · Sécurité
+   Page : Sécurité
    Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
    ========================================================================== */
 .lab2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:18px;align-items:start}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORM &amp; données · Portes ouvertes CESI</title>
+  <meta name="description" content="Des objets dans le code, des lignes dans la base : ce que l'ORM génère. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/orm.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/orm.js"></script>
+</head>
+<body data-page="orm" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t"><span>ORM</span> : des objets dans le code, des lignes dans la base</h1>
+  <p class="lead">Dans le code, on manipule des <b>objets</b> : un vin, son producteur. Dans la base, ce sont des <b>tables</b> et des <b>lignes</b>. Un ORM (Object-Relational Mapping) fait la traduction : on écrit du code, il écrit le SQL. Pratique… à condition de savoir ce qu'il fait derrière.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Vous écrivez du code, l'ORM écrit le SQL</h2>
+  <p class="muted intro">Construisez une recherche avec les menus, ou cliquez sur une ligne puis modifiez-la. Regardez la requête SQL que l'ORM envoie à la base.</p>
+  <div class="card">
+    <div class="bar2 qb" id="qb">
+      <span class="lb">Filtre</span>
+      <select id="fField" aria-label="Champ filtré"><option value="">(aucun)</option><option value="prix">prix</option><option value="annee">annee</option><option value="couleur">couleur</option></select>
+      <select id="fOp" aria-label="Opérateur"><option value="lt">&lt;</option><option value="gt">&gt;</option><option value="equals">=</option></select>
+      <input id="fVal" value="15" aria-label="Valeur" size="8">
+      <span class="lb">Tri</span>
+      <select id="oField" aria-label="Trier par"><option value="">(aucun)</option><option value="prix">prix</option><option value="annee">annee</option><option value="nom">nom</option></select>
+      <select id="oDir" aria-label="Sens du tri"><option value="asc">croissant</option><option value="desc">décroissant</option></select>
+      <span class="lb">Max</span><input id="take" type="number" min="1" max="20" placeholder="—" aria-label="Nombre maximum de résultats" style="width:64px">
+      <label class="chip"><input type="checkbox" id="inc"> avec le producteur</label>
+      <span class="sp"></span>
+      <button type="button" class="btn btn-y btn-sm" id="runQ">▶ Exécuter</button>
+    </div>
+    <div class="orm">
+      <div class="pane"><span class="pl">Code JavaScript (ORM)</span><pre class="code" id="ormCode"></pre></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="pane"><span class="pl">SQL généré</span><pre class="code sql" id="ormSql"></pre></div>
+    </div>
+    <div class="dbv">
+      <div class="tw">
+        <div class="th"><b>Table vins</b><span class="sp"></span>
+          <button type="button" class="btn btn-o btn-sm" id="mCreate">➕ Ajouter un vin</button>
+          <button type="button" class="btn btn-o btn-sm" id="mUpdate" disabled>✏️ Prix + 1 €</button>
+          <button type="button" class="btn btn-o btn-sm" id="mDelete" disabled>🗑️ Supprimer</button>
+        </div>
+        <div class="tscroll"><table class="dt" id="tVins"></table></div>
+      </div>
+      <div class="tw small">
+        <div class="th"><b>Table producteurs</b></div>
+        <div class="tscroll"><table class="dt" id="tProd"></table></div>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="oN">🔗</b><span id="oT">Choisissez un filtre et cliquez sur « Exécuter ». Cliquez sur une ligne de la table pour la modifier.</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Le piège des « N + 1 » requêtes</h2>
+  <p class="muted intro">On veut afficher chaque producteur avec ses vins. Écrit naïvement, le code envoie une requête pour la liste, puis <b>une requête par producteur</b>. Invisible avec 4 producteurs, catastrophique avec 500.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" data-n1="naive">🐢 Version naïve</button>
+      <button type="button" class="btn btn-o btn-sm" data-n1="include">🚀 Version avec include</button>
+      <span class="sp"></span>
+      <label class="rng">Producteurs <input type="range" id="nProd" min="4" max="500" step="1" value="50"><output id="nProdV">50</output></label>
+    </div>
+    <div class="n1">
+      <pre class="code" id="n1Code"></pre>
+      <div class="qlog">
+        <div class="ql-h"><span>Journal des requêtes</span><span class="sp"></span><b id="qCount">0</b> requêtes · <b id="qMs">0</b> ms</div>
+        <div class="ql" id="qLog" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>⏱️</b><span id="n1T">Lancez la version naïve, puis la version avec include. Chaque aller-retour vers la base coûte quelques millisecondes.</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Faire évoluer la base : les migrations</h2>
+  <p class="muted intro">Le client veut noter ses vins. On ajoute un champ au modèle dans le code ; l'ORM génère un script de <b>migration</b>, versionné avec Git comme le reste. Chaque développeur et chaque serveur l'applique dans le même ordre.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="migNext">▶ Appliquer la migration suivante</button>
+      <button type="button" class="btn btn-o btn-sm" id="migReset">↺ Revenir au début</button>
+      <span class="sp"></span><span class="chip" id="migV">Version 1</span>
+    </div>
+    <div class="mig">
+      <div class="pane"><span class="pl">Modèle dans le code</span><pre class="code" id="migModel"></pre></div>
+      <div class="pane"><span class="pl">Fichier de migration généré</span><pre class="code sql" id="migSql"></pre></div>
+      <div class="pane light"><span class="pl">Structure de la table vins</span><div id="migCols" class="cols"></div><ol class="hist" id="migHist"></ol></div>
+    </div>
+    <div class="caption" aria-live="polite"><b>🧬</b><span id="migT">La base est en version 1. Appliquez les migrations une par une.</span></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Pour écrire le SQL vous-même et comprendre ce que l'ORM génère, direction la démo <a href="base-de-donnees.html">Base de données</a>. Les requêtes paramétrées (<span class="mono">?</span>) protègent aussi des <a href="securite.html">injections SQL</a>.</div>
+</section>
+
+</body>
+</html>

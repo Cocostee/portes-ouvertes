@@ -20,9 +20,14 @@
   <script defer src="../assets/js/core/po.js"></script>
   <script defer src="../assets/js/core/enhance.js"></script>
   <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
   <script defer src="../assets/js/components/header.js"></script>
   <script defer src="../assets/js/components/mega-menu.js"></script>
   <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
   <script defer src="../assets/js/components/speed-control.js"></script>
   <script defer src="../assets/js/components/terminal.js"></script>
   <script defer src="../assets/js/components/flow.js"></script>
@@ -32,8 +37,8 @@
 </head>
 <body data-page="agile" data-root="..">
 
-<section class="hero"><div class="wrap"><span class="bignum">07</span>
-  <span class="kicker"><i></i>Démo 07 · Bac+2 · Gestion de projet</span>
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
   <h1 class="t"><span>Agilité</span> : livrer petit, livrer souvent</h1>
   <p class="lead">Plutôt que de tout prévoir pendant des mois puis tout livrer d'un coup, une équipe agile avance par <b>sprints</b> de deux semaines : à la fin de chacun, le client voit une version qui marche et peut changer d'avis. La méthode la plus utilisée s'appelle <b>Scrum</b>.</p>
 </div></section>

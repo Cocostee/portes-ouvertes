@@ -1,6 +1,6 @@
 {
   "name": "portes-ouvertes-cesi-rouen",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "private": true,
   "description": "Démos interactives des portes ouvertes du CESI Rouen : du Bac+1 au Bac+5, en HTML, CSS et JavaScript sans build.",
   "license": "UNLICENSED",

@@ -1,5 +1,5 @@
 /**
- * Page : Démo 13 · CI/CD
+ * Page : CI/CD
  * Tests, sécurité et déploiement automatiques
  */
 (function () {

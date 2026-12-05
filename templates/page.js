@@ -1,5 +1,5 @@
 /**
- * Page : Démo __NN__ · __TITRE__
+ * Page : __TITRE__
  * __DESCRIPTION__
  */
 (function () {

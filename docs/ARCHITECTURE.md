@@ -61,7 +61,13 @@ Les bibliothèques tierces propres à une page (sql.js, Leaflet) restent chargé
 
 ### 2.4 Registre (`data/pages.js`)
 
-`PO.PAGES` est un tableau gelé qui décrit chaque page : `id`, `href` (depuis la racine), `label`, `n` (numéro), `lv` (niveau), `i` (icône), `d` (description). C'est la **source unique de vérité** du parcours : l'en-tête, le méga-menu, les boutons précédent / suivant, le pied de page et `tools/check.mjs` le lisent. Réordonner le parcours se fait uniquement dans ce fichier.
+`PO.PAGES` est un tableau gelé qui décrit chaque page : `id`, `href` (depuis la racine), `label`, `title` (titre long, facultatif), `lv` (niveau), `theme` (thème du référentiel), `i` (icône), `d` (description courte), `tags` et `pitch` (texte de la carte d'accueil). Le numéro `n` n'est **jamais écrit à la main** : il est calculé d'après la position dans le tableau. `PO.DEMOS` ne garde que les pages qui ont un niveau.
+
+C'est la **source unique de vérité** du parcours : l'en-tête, le méga-menu, les boutons précédent / suivant, le pied de page, l'en-tête de chaque démo (numéro géant, « Démo NN · niveau · thème »), la grille de l'accueil et `tools/check.mjs` le lisent. Insérer ou réordonner une démo se fait uniquement dans ce fichier : tous les numéros suivent.
+
+### 2.4 bis Mode présentation (`data/presentation.js`)
+
+`PO.presentation` garde l'état du mode présentation (actif ou non, démos choisies) dans `localStorage`, avec repli en mémoire si le stockage est indisponible. `PO.navigation(id)` en tient compte : quand le mode est actif et que la page fait partie de la sélection, le parcours se limite à l'accueil et aux démos choisies, et l'en-tête affiche la position dans la sélection (« 03 / 9 »). Les numéros des démos (héros, cartes) restent ceux du registre.
 
 ### 2.5 Composants
 
@@ -70,6 +76,10 @@ Les bibliothèques tierces propres à une page (sql.js, Leaflet) restent chargé
 | Header | `PO.ui.Header.render({ current, prev, next, total })` → `HTMLElement` | Logo, fil du parcours, flèches précédent / suivant. |
 | MegaMenu | `PO.ui.MegaMenu.mount(header, pages, activeId)` | Panneau de toutes les démos avec leur niveau ; `aria-expanded` synchronisé, fermeture par Échap, focus sur la page courante. |
 | Footer | `PO.ui.Footer.render({ next })` → `HTMLElement` | Pied de page et lien vers la démo suivante. |
+| PageHero | `PO.ui.PageHero.hydrate(page, root)` | Remplit les emplacements `data-slot` du héros : `num` (numéro géant), `meta` (« Démo NN · niveau · thème »), `count` (nombre de démos). |
+| DemoCard | `PO.ui.DemoCard.render(page, visual)` → `HTMLElement` | Carte d'une démo sur l'accueil : visuel, numéro, niveau, étiquettes, accroche. |
+| DemoFilters | `PO.ui.DemoFilters.mount(el, { pages, onChange })` | Filtres par niveau et par thème avec compteurs ; la page décide quoi masquer. |
+| PresentationPanel | `PO.ui.PresentationPanel.mount(el)` | Interrupteur du mode présentation et choix des modules. |
 | SpeedControl | `PO.speedControl(el)` | Sélecteur de vitesse synchronisé sur toute la page. |
 | Terminal | `await PO.type(out, lines, opt)` | Saisie animée de lignes de terminal. |
 | Flow | `new PO.Flow(svg, def)` | Schémas de flux animés (nœuds, liaisons, paquets). |
@@ -128,4 +138,3 @@ Aucune démo ne dépend d'un serveur applicatif : les « API », bases de donné
 
 - **Tests de bout en bout** avec Playwright (ouverture de chaque page en `file://`, absence d'erreur console, captures de référence).
 - **Version hors ligne complète** : embarquer les polices, sql.js et Leaflet dans `assets/vendor/`.
-- **Génération des cartes de l'accueil** depuis le registre, si le nombre de démos augmente fortement.

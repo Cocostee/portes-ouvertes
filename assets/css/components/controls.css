@@ -9,7 +9,9 @@
 .toolbar .sp{flex:1}
 .caption{display:flex;gap:12px;align-items:center;background:var(--k);color:#fff;padding:12px 16px;min-height:54px;font-weight:500}
 @media (max-width:700px){.caption{flex-wrap:wrap}.caption>span{flex:1 1 220px}}
-.caption b{flex:none;background:var(--y);color:#000;border-radius:50px;padding:2px 11px;font-size:12px;font-weight:800}
+.caption>b{flex:none;background:var(--y);color:#000;border-radius:50px;padding:2px 11px;font-size:12px;font-weight:800}
+/* Mise en valeur dans le texte de la légende (et non pastille) */
+.caption>span b{color:var(--y);font-weight:700}
 .progress{height:4px;background:var(--line);position:relative;overflow:hidden}
 .progress i{position:absolute;left:0;top:0;bottom:0;background:var(--y);width:0;transition:width .4s}
 @media (max-width:700px){.toolbar{flex-wrap:wrap}}

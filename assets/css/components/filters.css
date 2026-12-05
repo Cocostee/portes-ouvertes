@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Filtres de démos et mode présentation (accueil)
+   Composants : PO.ui.DemoFilters, PO.ui.PresentationPanel
+   ========================================================================== */
+.showbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:20px 24px;margin:28px 0 32px;border:2px solid var(--k);background:#fff}
+.showbar.on{background:var(--k);color:#fff}
+.showbar .txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 260px}
+.showbar .txt b{font:400 20px/1.1 var(--fd);text-transform:uppercase;letter-spacing:.02em}
+.showbar .txt small{font-size:13px;color:var(--mut)}
+.showbar.on .txt small{color:#c9ccd3}
+.showbar .acts{display:flex;flex-wrap:wrap;gap:8px}
+.showbar.on .btn-o{background:transparent;color:#fff;border-color:#fff}
+
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:700 12px var(--fb);text-transform:uppercase;letter-spacing:.05em}
+.switch input{appearance:none;width:44px;height:24px;border-radius:999px;background:var(--line2);position:relative;cursor:pointer;transition:background .2s;margin:0;flex:none}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.switch input:checked{background:var(--y)}
+.switch input:checked::after{transform:translateX(20px);background:var(--k)}
+.switch input:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+
+.pick{border:2px solid var(--k);border-top:0;margin:-32px 0 32px;padding:20px 24px;background:var(--soft)}
+.pick[hidden]{display:none}
+.pick .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.pick label{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#fff;border:1px solid var(--line);font-size:13.5px;cursor:pointer}
+.pick label:has(input:checked){border-color:var(--k);box-shadow:inset 4px 0 0 var(--y)}
+.pick label .mn{font:400 16px/1 var(--fd);color:var(--mut)}
+.pick label .lv{margin-left:auto;font:700 10px var(--fb);color:var(--mut);text-transform:uppercase}
+.pick .pfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.pick .pfoot span{font-size:13px;color:var(--mut);margin-right:auto}
+
+.filters{display:flex;flex-direction:column;gap:14px;margin:0 0 36px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.frow>.lb{font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);width:84px;flex:none}
+.fchip{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:8px 16px;font:600 13px var(--fb);cursor:pointer;color:var(--k);transition:background .15s,border-color .15s}
+.fchip:hover{border-color:var(--k)}
+.fchip[aria-pressed="true"]{background:var(--k);border-color:var(--k);color:#fff}
+.fchip .c{opacity:.55;font-weight:500;margin-left:6px}
+.fchip:disabled{opacity:.4;cursor:default}
+.fchip:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+.fsum{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mut);margin-top:6px}
+.fsum b{color:var(--k)}
+.fsum button{border:0;background:none;color:var(--info);font:600 13px var(--fb);cursor:pointer;text-decoration:underline;padding:0}
+.demos .demo[hidden]{display:none}
+.noresult{grid-column:1/-1;padding:30px;text-align:center;border:2px dashed var(--line2);color:var(--mut)}
+@media (max-width:560px){.frow>.lb{width:100%}.showbar{padding:16px;margin:20px 0 24px}.pick{margin:-24px 0 24px;padding:16px}.frow{gap:8px}}
+.frow .fl{display:flex;flex-wrap:wrap;gap:10px;flex:1;min-width:0}
+.showbar [hidden]{display:none!important}

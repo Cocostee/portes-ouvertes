@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoSQL & cache · Portes ouvertes CESI</title>
+  <meta name="description" content="Document, clé-valeur, graphe et cache Redis. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/nosql.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/nosql.js"></script>
+</head>
+<body data-page="nosql" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t"><span>NoSQL</span> : une base pour chaque besoin</h1>
+  <p class="lead">Le SQL range tout en tableaux reliés entre eux. Mais un panier, un réseau d'amis ou un catalogue aux fiches toutes différentes ne rentrent pas toujours bien dans des tableaux. Les bases NoSQL proposent d'autres façons de ranger : des <b>documents</b>, des <b>clés</b>, des <b>graphes</b>.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Les mêmes données, quatre façons de ranger</h2>
+  <p class="muted intro">Une cliente, ses commandes et les vins achetés. Choisissez un modèle, regardez comment les données sont rangées, puis lancez la même question : « Quelles commandes a passées Léa ? ».</p>
+  <div class="card">
+    <div class="tabs" id="models" role="tablist" aria-label="Modèle de données"></div>
+    <div class="nq">
+      <div class="nqData"><span class="pl" id="dataLbl"></span><div class="dataview" id="dataView"></div></div>
+      <div class="nqQuery">
+        <span class="pl" id="engLbl"></span>
+        <pre class="code" id="query"></pre>
+        <div class="bar2"><button type="button" class="btn btn-y btn-sm" id="runQ">▶ Exécuter</button><span class="sp"></span><span class="reads" id="reads" aria-live="polite"></span></div>
+        <pre class="code res" id="qres" aria-live="polite"></pre>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>🗂️</b><span id="modelT"></span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Quel modèle pour quel besoin ?</h2>
+  <p class="muted intro">Un architecte ne choisit pas « la meilleure base » : il choisit la bonne pour chaque usage. Pour chacun de ces besoins de la cave, quel modèle prendriez-vous ?</p>
+  <div class="card">
+    <div class="quiz" id="quiz"></div>
+    <div class="caption" aria-live="polite"><b id="quizScore">0 / 6</b><span id="quizT">Cliquez sur le modèle qui convient le mieux.</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Le cache : la mémoire express</h2>
+  <p class="muted intro">La page d'un vin est consultée des milliers de fois. Aller chercher les mêmes infos dans la base à chaque fois, c'est lent. Un cache clé-valeur en mémoire (Redis) garde la réponse quelques secondes. Ouvrez la page plusieurs fois.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" id="cGet">Ouvrir la page du vin</button>
+      <button type="button" class="btn btn-o btn-sm" id="cBurst">50 visiteurs d'un coup</button>
+      <label class="chip"><input type="checkbox" id="cOn" checked> cache activé</label>
+      <span class="sp"></span>
+      <span class="lb">Durée de vie (TTL)</span><span class="ttl" id="ttl">—</span>
+    </div>
+    <div class="cache">
+      <div class="cstage" id="cstage">
+        <div class="cnode" id="cApp"><b>🌐 Site</b><small>page « Château Marc »</small></div>
+        <div class="cnode redis" id="cRedis"><b>⚡ Redis</b><small id="cKey">vide</small></div>
+        <div class="cnode" id="cDb"><b>🗄️ PostgreSQL</b><small>requête : 120 ms</small></div>
+      </div>
+      <div class="cstats">
+        <div class="met"><span>Temps de la dernière visite</span><b id="cLast">—</b></div>
+        <div class="met"><span>Taux de réussite du cache</span><b id="cRatio">—</b></div>
+        <div class="met"><span>Requêtes envoyées à la base</span><b id="cDbN">0</b></div>
+        <div class="hist" id="cHist" aria-label="Historique des temps de réponse"></div>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>⚡</b><span id="cacheT">Première visite : le cache est vide, il faudra passer par la base.</span></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Quand les données deviennent vraiment énormes, une seule machine ne suffit plus : direction le <a href="big-data.html">Big Data</a>. Et pour revoir les bases du SQL : <a href="base-de-donnees.html">Base de données</a>.</div>
+</section>
+
+</body>
+</html>

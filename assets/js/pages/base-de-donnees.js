@@ -1,5 +1,5 @@
 /**
- * Page : Démo 05 · Base de données
+ * Page : Base de données
  * Merise et requêtes SQL à exécuter
  */
 (function () {

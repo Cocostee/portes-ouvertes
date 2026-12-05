@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Page : Démo 08 · Architectures
+   Page : Architectures
    Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
    ========================================================================== */
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px}

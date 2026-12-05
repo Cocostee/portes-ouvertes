@@ -20,9 +20,14 @@
   <script defer src="../assets/js/core/po.js"></script>
   <script defer src="../assets/js/core/enhance.js"></script>
   <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
   <script defer src="../assets/js/components/header.js"></script>
   <script defer src="../assets/js/components/mega-menu.js"></script>
   <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
   <script defer src="../assets/js/components/speed-control.js"></script>
   <script defer src="../assets/js/components/terminal.js"></script>
   <script defer src="../assets/js/components/flow.js"></script>
@@ -32,8 +37,8 @@
 </head>
 <body data-page="cloud" data-root="..">
 
-<section class="hero"><div class="wrap"><span class="bignum">12</span>
-  <span class="kicker"><i></i>Démo 12 · Bac+4 · Cloud</span>
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
   <h1 class="t"><span>Le cloud</span> et ses géants</h1>
   <p class="lead">Le cloud, c'est louer la puissance des datacenters d'AWS, Microsoft Azure, Google Cloud ou OVHcloud au lieu d'acheter ses propres serveurs. On paie à la minute, on grandit en un clic et on peut être présent partout dans le monde.</p>
 </div></section>

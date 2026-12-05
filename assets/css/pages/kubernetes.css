@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Page : Démo 14 · Kubernetes
+   Page : Kubernetes
    Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
    ========================================================================== */
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}

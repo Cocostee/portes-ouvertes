@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tests & contrôle · Portes ouvertes CESI</title>
+  <meta name="description" content="Lancer de vrais tests, injecter des bugs, TDD, couverture et pyramide des tests. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/tests.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/tests.js"></script>
+</head>
+<body data-page="tests" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t"><span>Tests</span> : le filet de sécurité du développeur</h1>
+  <p class="lead">Un test automatisé, c'est un petit programme qui vérifie qu'un autre programme fait bien ce qu'on attend. On le lance des centaines de fois par jour, en une seconde. Ici, les tests tournent <b>pour de vrai</b> dans votre navigateur.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Lancez les tests, puis cassez le code</h2>
+  <p class="muted intro">Voici la fonction qui calcule le prix final d'une commande, et ses 6 tests. Lancez-les, puis injectez un bug : les tests le repèrent-ils ?</p>
+  <div class="card">
+    <div class="bar2">
+      <span class="lb">Injecter un bug</span>
+      <div class="mutants" id="mutants" role="group" aria-label="Bugs à injecter"></div>
+      <span class="sp"></span>
+      <span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div>
+    </div>
+    <div class="runner">
+      <div class="rpane"><span class="pl" id="srcLabel">prix.js</span><pre class="code" id="srcCode"></pre></div>
+      <div class="rpane tests">
+        <div class="rhead"><span class="pl">prix.test.js</span><span class="sp"></span><button type="button" class="btn btn-y btn-sm" id="runAll">▶ Lancer les tests</button></div>
+        <ul class="tlist" id="tlist"></ul>
+        <div class="tsum" id="tsum" aria-live="polite">Pas encore lancés.</div>
+        <button type="button" class="btn btn-o btn-sm addt" id="addTest" hidden>＋ Ajouter le test manquant</button>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b>🧪</b><span id="runT">Cliquez sur « Lancer les tests ».</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> TDD : rouge, vert, on améliore</h2>
+  <p class="muted intro">En TDD (Test-Driven Development), on écrit le test <b>avant</b> le code. Il échoue (rouge), on écrit le minimum pour qu'il passe (vert), puis on améliore le code (refactor). Avancez pas à pas pour coder une vérification de code postal.</p>
+  <div class="card">
+    <div class="bar2">
+      <div class="cycle" id="cycle" aria-hidden="true"><span data-ph="red">Rouge</span><i>→</i><span data-ph="green">Vert</span><i>→</i><span data-ph="refactor">Refactor</span></div>
+      <span class="sp"></span>
+      <button type="button" class="btn btn-o btn-sm" id="tddPrev">← Étape précédente</button>
+      <button type="button" class="btn btn-y btn-sm" id="tddNext">Étape suivante →</button>
+    </div>
+    <div class="runner">
+      <div class="rpane"><span class="pl">codePostal.test.js</span><pre class="code" id="tddTests"></pre></div>
+      <div class="rpane"><span class="pl">codePostal.js</span><pre class="code" id="tddCode"></pre><ul class="tlist small" id="tddRes"></ul></div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="tddN">1</b><span id="tddT"></span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> La couverture : quelles lignes sont testées ?</h2>
+  <p class="muted intro">Cochez les tests à exécuter. Les lignes vertes ont été exécutées, les rouges jamais. Une ligne jamais exécutée par un test, c'est une ligne dont personne ne sait si elle marche.</p>
+  <div class="card">
+    <div class="cov">
+      <div class="covTests">
+        <h3 class="s">Tests exécutés</h3>
+        <ul id="covList"></ul>
+        <div class="covM">
+          <div class="met"><span>Lignes couvertes</span><b id="covL">0 %</b><div class="gauge"><i id="covLg"></i></div></div>
+          <div class="met"><span>Branches couvertes</span><b id="covB">0 %</b><div class="gauge"><i id="covBg"></i></div></div>
+        </div>
+      </div>
+      <pre class="code" id="covCode"></pre>
+    </div>
+    <div class="caption" aria-live="polite"><b>📊</b><span id="covT"></span></div>
+  </div>
+
+  <h2 class="s"><span>4.</span> La pyramide des tests</h2>
+  <p class="muted intro">Tous les tests ne se valent pas : certains sont rapides et précis, d'autres lents mais proches de ce que vit l'utilisateur. Cliquez sur un étage.</p>
+  <div class="card pyr">
+    <div class="pyramid" id="pyramid" role="group" aria-label="Étages de la pyramide des tests">
+      <button type="button" data-l="e2e" style="--w:38%">Bout en bout</button>
+      <button type="button" data-l="int" style="--w:66%">Intégration</button>
+      <button type="button" data-l="unit" style="--w:94%">Unitaires</button>
+      <div class="pyrAxis" aria-hidden="true"><span>▲ plus lents, plus chers</span><span>▼ plus rapides, plus nombreux</span></div>
+    </div>
+    <div class="pyrInfo" id="pyrInfo" aria-live="polite"></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Les tests tournent aussi automatiquement à chaque modification envoyée sur Git : c'est l'<a href="cicd.html">intégration continue</a>. Et pour écrire du code facile à tester, revoyez le <a href="clean-code.html">clean code</a>.</div>
+</section>
+
+</body>
+</html>

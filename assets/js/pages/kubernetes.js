@@ -1,5 +1,5 @@
 /**
- * Page : Démo 14 · Kubernetes
+ * Page : Kubernetes
  * Un cluster qui se répare tout seul
  */
 (function () {

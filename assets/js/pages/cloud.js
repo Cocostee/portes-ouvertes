@@ -1,5 +1,5 @@
 /**
- * Page : Démo 12 · Cloud
+ * Page : Cloud
  * IaaS, PaaS, SaaS et les géants du marché
  */
 (function () {

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Systèmes &amp; réseaux · Portes ouvertes CESI</title>
+  <meta name="description" content="Processeur, mémoire, adresses IP, DNS et paquets. Démo interactive des portes ouvertes du CESI Rouen.">
+  <meta name="theme-color" content="#FBE216">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Styles : design system puis styles de la page -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages/systemes-reseaux.css">
+
+  <!-- Scripts : noyau, registre, composants, application, puis la page (tous en defer, dans cet ordre) -->
+  <script defer src="../assets/js/core/po.js"></script>
+  <script defer src="../assets/js/core/enhance.js"></script>
+  <script defer src="../assets/js/data/pages.js"></script>
+  <script defer src="../assets/js/data/presentation.js"></script>
+  <script defer src="../assets/js/components/header.js"></script>
+  <script defer src="../assets/js/components/mega-menu.js"></script>
+  <script defer src="../assets/js/components/footer.js"></script>
+  <script defer src="../assets/js/components/page-hero.js"></script>
+  <script defer src="../assets/js/components/demo-card.js"></script>
+  <script defer src="../assets/js/components/demo-filters.js"></script>
+  <script defer src="../assets/js/components/presentation-panel.js"></script>
+  <script defer src="../assets/js/components/speed-control.js"></script>
+  <script defer src="../assets/js/components/terminal.js"></script>
+  <script defer src="../assets/js/components/flow.js"></script>
+  <script defer src="../assets/js/components/packets.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/pages/systemes-reseaux.js"></script>
+</head>
+<body data-page="reseau" data-root="..">
+
+<section class="hero"><div class="wrap"><span class="bignum" data-slot="num"></span>
+  <span class="kicker"><i></i><span data-slot="meta"></span></span>
+  <h1 class="t"><span>Systèmes &amp; réseaux</span> : sous le capot</h1>
+  <p class="lead">Un développeur doit savoir ce qui se passe <b>dans la machine</b> quand son programme tourne, et <b>sur le réseau</b> quand il parle à un serveur. Processeur, mémoire, adresses IP, DNS, paquets : voici les rouages, en direct.</p>
+</div></section>
+
+<section class="wrap">
+  <h2 class="s"><span>1.</span> Dans l'ordinateur</h2>
+  <p class="muted intro">Lancez des applications. Le système d'exploitation les copie du disque vers la mémoire vive, puis le processeur exécute leurs instructions. Que se passe-t-il quand la mémoire est pleine ?</p>
+  <div class="card">
+    <div class="bar2" id="apps"><span class="sp"></span><span class="muted" style="font-size:12px">Vitesse</span><div class="speed" data-speed></div></div>
+    <div class="pc">
+      <div class="machine" id="machine">
+        <div class="os">Système d'exploitation <small>Windows · macOS · Linux</small></div>
+        <div class="hw disk" id="hwDisk"><span class="ic">💾</span><b>Disque SSD</b><small>512 Go · garde tout, même éteint</small><div class="swap" id="swap" hidden>⚠️ Swap : <span id="swapV">0</span> Go</div></div>
+        <div class="hw ram" id="hwRam"><span class="ic">🧠</span><b>Mémoire vive (RAM)</b><small><span id="ramV">0</span> / 8 Go · rapide, mais s'efface à l'extinction</small><div class="ramBar" id="ramBar"></div></div>
+        <div class="hw cpu" id="hwCpu"><span class="ic">⚙️</span><b>Processeur</b><small>4 cœurs · des milliards d'opérations par seconde</small><div class="cores" id="cores"><i></i><i></i><i></i><i></i></div></div>
+        <div class="hw screen" id="hwScreen"><span class="ic">🖥️</span><b>Écran</b><div class="win" id="wins"></div></div>
+      </div>
+      <div class="tasks">
+        <h3 class="s">Gestionnaire des tâches</h3>
+        <table class="tm" id="tm"><thead><tr><th>Processus</th><th>Mémoire</th><th></th></tr></thead><tbody></tbody></table>
+        <div class="lat">
+          <h3 class="s">Combien de temps pour lire une donnée ?</h3>
+          <div class="latr"><span>Cache du processeur</span><i style="--w:2%"></i><em>~1 ns</em></div>
+          <div class="latr"><span>Mémoire vive</span><i style="--w:8%"></i><em>~100 ns</em></div>
+          <div class="latr"><span>Disque SSD</span><i style="--w:45%"></i><em>~100 µs</em></div>
+          <div class="latr"><span>Disque dur</span><i style="--w:100%"></i><em>~10 ms</em></div>
+          <p class="muted small">Ordres de grandeur. Le SSD est environ 1 000 fois plus lent que la RAM : d'où le ralentissement quand l'ordinateur doit « swapper ».</p>
+        </div>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="pcN">💡</b><span id="pcT">Cliquez sur une application pour la lancer.</span></div>
+  </div>
+
+  <h2 class="s"><span>2.</span> Le réseau de la maison</h2>
+  <p class="muted intro">Chaque appareil a une <b>adresse IP</b>, comme une adresse postale. Les appareils de la maison se parlent directement ; pour sortir sur Internet, tout passe par la box, qui remplace l'adresse privée par l'adresse publique.</p>
+  <div class="card">
+    <div class="bar2">
+      <button type="button" class="btn btn-y btn-sm" data-send="print">🖨️ Imprimer un document</button>
+      <button type="button" class="btn btn-o btn-sm" data-send="web">🌍 Ouvrir un site web</button>
+      <button type="button" class="btn btn-o btn-sm" data-send="phone">📱 Envoyer une photo au téléphone</button>
+    </div>
+    <div class="lan">
+      <div class="lanStage" id="lan">
+        <div class="zone home"><span class="zl">Réseau privé · 192.168.1.0/24</span></div>
+        <div class="zone net"><span class="zl">Internet</span></div>
+        <div class="dev" id="dPc"><span class="ic">💻</span><b>Ordinateur</b><code>192.168.1.20</code></div>
+        <div class="dev" id="dPhone"><span class="ic">📱</span><b>Téléphone</b><code>192.168.1.21</code></div>
+        <div class="dev" id="dPrint"><span class="ic">🖨️</span><b>Imprimante</b><code>192.168.1.30</code></div>
+        <div class="dev box" id="dBox"><span class="ic">📦</span><b>Box</b><code>192.168.1.1</code><code class="pub">203.0.113.42</code></div>
+        <div class="dev" id="dSrv"><span class="ic">🗄️</span><b>Serveur web</b><code>198.51.100.7</code></div>
+      </div>
+      <div class="hdr">
+        <h3 class="s">En-tête du paquet</h3>
+        <dl id="hdr">
+          <dt>IP source</dt><dd id="hSrc">—</dd>
+          <dt>IP destination</dt><dd id="hDst">—</dd>
+          <dt>Port</dt><dd id="hPort">—</dd>
+          <dt>Contenu</dt><dd id="hData">—</dd>
+        </dl>
+        <p class="muted small">Adresses d'exemple. Les adresses en 192.168.x.x sont privées : on les retrouve dans toutes les maisons, elles ne sortent jamais sur Internet.</p>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="lanN">📦</b><span id="lanT">Choisissez une action.</span></div>
+  </div>
+
+  <h2 class="s"><span>3.</span> Le DNS, l'annuaire d'Internet</h2>
+  <p class="muted intro">Les ordinateurs ne connaissent que des adresses IP. Quand vous tapez un nom de site, une chaîne de serveurs retrouve l'adresse correspondante. Essayez deux fois le même site : la deuxième fois, c'est instantané.</p>
+  <div class="card">
+    <div class="bar2">
+      <span class="dnsIn"><span class="mono">https://</span><input id="dom" list="doms" value="cesi.fr" aria-label="Nom de domaine" spellcheck="false" autocomplete="off"></span>
+      <datalist id="doms"><option value="cesi.fr"><option value="wikipedia.org"><option value="rouen.fr"><option value="site-qui-nexiste-pas.fr"></datalist>
+      <button type="button" class="btn btn-y btn-sm" id="dnsGo">🔎 Résoudre</button>
+      <button type="button" class="btn btn-o btn-sm" id="dnsFlush">🧹 Vider les caches</button>
+      <span class="sp"></span><span class="chip k" id="dnsMs">0 ms</span>
+    </div>
+    <div class="dns">
+      <div class="dnsStage" id="dns">
+        <div class="dn" id="nBr"><span class="ic">🌐</span><b>Navigateur</b><small>cache : <span id="cBr">vide</span></small></div>
+        <div class="dn" id="nRes"><span class="ic">🏢</span><b>Résolveur</b><small>chez le fournisseur d'accès · cache : <span id="cRes">vide</span></small></div>
+        <div class="dn" id="nRoot"><span class="ic">🌳</span><b>Serveur racine</b><small>« . »</small></div>
+        <div class="dn" id="nTld"><span class="ic">🏷️</span><b>Serveur <span id="tld">.fr</span></b><small>extension du domaine</small></div>
+        <div class="dn" id="nAuth"><span class="ic">📇</span><b>Serveur de <span id="auth">cesi.fr</span></b><small>connaît la réponse</small></div>
+      </div>
+      <ol class="steps" id="dnsSteps"></ol>
+    </div>
+    <div class="caption" aria-live="polite"><b id="dnsN">🔎</b><span id="dnsT">Choisissez un nom de domaine et cliquez sur « Résoudre ».</span></div>
+  </div>
+
+  <h2 class="s"><span>4.</span> Un message, plein de paquets</h2>
+  <p class="muted intro">Sur Internet, un message est découpé en petits <b>paquets</b> numérotés. Ils peuvent prendre des chemins différents et arriver dans le désordre. Le protocole <b>TCP</b> les remet en ordre et redemande ceux qui se perdent.</p>
+  <div class="card">
+    <div class="bar2">
+      <input class="msg" id="msg" value="Bienvenue au CESI de Rouen !" maxlength="48" aria-label="Message à envoyer">
+      <button type="button" class="btn btn-y btn-sm" id="pkGo">📨 Envoyer</button>
+      <label class="chip"><input type="checkbox" id="pkLoss" checked> Réseau instable (paquets perdus)</label>
+    </div>
+    <div class="tcp">
+      <div class="side"><b>Expéditeur</b><div class="chunks" id="tx"></div></div>
+      <div class="cloud" id="cloud"><span class="cl">☁️ Internet : routeurs et chemins multiples</span><span class="route r1"></span><span class="route r2"></span><span class="route r3"></span></div>
+      <div class="side"><b>Destinataire</b><div class="chunks" id="rx"></div><div class="final" id="final"></div></div>
+    </div>
+    <div class="caption" aria-live="polite"><b id="pkN">📨</b><span id="pkT">Écrivez un message et envoyez-le.</span></div>
+  </div>
+
+  <div class="note info" style="margin-top:22px">🧭 <b>Et ensuite ?</b> Pour voir tout ça appliqué à un vrai site (serveur, pare-feu, HTTPS), direction la démo <a href="mise-en-ligne.html">Mise en ligne</a>.</div>
+</section>
+
+</body>
+</html>

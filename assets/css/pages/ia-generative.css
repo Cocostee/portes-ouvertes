@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Page : IA générative
+   Styles propres à cette page. Les composants communs sont dans assets/css/main.css.
+   ========================================================================== */
+.small{font-size:12.5px;margin:0 0 8px}
+
+/* 1. génération */
+.temp{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--fb)}
+.temp input{accent-color:var(--k);width:140px}
+.temp output{font:700 13px var(--fm);min-width:28px}
+.gen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media (max-width:900px){.gen{grid-template-columns:1fr}}
+.sent{padding:26px 22px;display:flex;flex-wrap:wrap;gap:10px 8px;align-content:flex-start;min-height:200px;background:var(--soft)}
+.sent .w{display:inline-flex;flex-direction:column;align-items:center;font:600 24px var(--fb);background:#fff;border:1px solid var(--line2);padding:6px 12px;animation:pop .3s}
+.sent .w small{font:600 10.5px var(--fm);color:var(--mut)}
+.sent .w.st{background:var(--k);color:#fff;border-color:var(--k)}
+.sent .w.rare{background:var(--ko2);border-color:var(--ko)}
+.sent .w.cur{color:var(--mut2);border-style:dashed;animation:blink 1.2s infinite}
+@keyframes pop{from{transform:translateY(8px);opacity:0}}
+.probs{padding:16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
+@media (max-width:900px){.probs{border-left:0;border-top:1px solid var(--line)}}
+.pb{all:unset;cursor:pointer;display:grid;grid-template-columns:110px 1fr 48px;gap:10px;align-items:center;padding:6px 8px;border:1px solid var(--line);background:#fff;transition:transform .15s}
+.pb:hover{transform:translateX(4px);border-color:var(--k)}
+.pb:focus-visible{outline:3px solid var(--info)}
+.pb .t{font:700 14px var(--fb)}
+.pb .bar{height:12px;background:var(--soft)}
+.pb .bar i{display:block;height:100%;background:var(--y);border-right:2px solid var(--k);transition:width .3s}
+.pb .v{font:700 12px var(--fm);text-align:right}
+
+/* 2. prompt */
+.pr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
+@media (max-width:900px){.pr{grid-template-columns:1fr}}
+.ing{padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ig{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
+.ig:has(input:checked){border-color:var(--k);background:var(--y3)}
+.ig input{accent-color:var(--k);width:17px;height:17px;margin:2px 0 0;flex:none}
+.ig b{display:block;font-size:14px}
+.ig small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.chat{padding:16px;border-left:1px solid var(--line);background:var(--soft);display:flex;flex-direction:column;gap:12px;min-width:0}
+@media (max-width:900px){.chat{border-left:0;border-top:1px solid var(--line)}}
+.msg{display:flex;flex-direction:column;gap:4px;max-width:100%}
+.msg .who{font:700 10.5px var(--fb);text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.msg.user{align-self:flex-end;max-width:90%}
+.msg.user>div{background:var(--k);color:#fff;padding:10px 14px;border-radius:14px 14px 2px 14px;font-size:14px}
+.msg.bot .code{min-height:150px;white-space:pre-wrap;font-size:12.5px;border-radius:2px 14px 14px 14px}
+.meter{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font:600 13px var(--fb)}
+.meter i{height:12px;background:#fff;border:1px solid var(--line2)}
+.meter b{display:block;height:100%;transition:width .4s,background .4s}
+.meter b.lo{background:var(--ko)}.meter b.mid{background:var(--warn)}.meter b.hi{background:var(--ok)}
+.meter em{font:700 13px var(--fm);font-style:normal}
+
+/* 3. bugs */
+.bug{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media (max-width:900px){.bug{grid-template-columns:1fr}}
+.bugL{padding:16px;min-width:0}
+.ask{margin:0 0 10px;font-size:14px;background:var(--lav2);padding:10px 12px;border-left:4px solid var(--lav)}
+.code.lines{padding:6px 0;white-space:pre}
+.code.lines .ln{all:unset;box-sizing:border-box;display:block;width:100%;padding:2px 14px;cursor:pointer;white-space:pre;font:12.5px/1.7 var(--fm);color:#d8dde6}
+.code.lines .ln:hover{background:rgba(255,255,255,.07)}
+.code.lines .ln:focus-visible{outline:2px solid var(--y);outline-offset:-2px}
+.code.lines .ln.bad{background:rgba(224,57,62,.28);box-shadow:inset 4px 0 0 var(--ko)}
+.code.lines .ln.no{animation:nope .45s}
+.code.lines .no{color:#4d5566;margin-right:14px;user-select:none}
+@keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bugR{padding:16px;border-left:1px solid var(--line);min-width:0}
+@media (max-width:900px){.bugR{border-left:0;border-top:1px solid var(--line)}}
+.bugR h3.s{margin:0 0 6px}
+.bugR h3.s+p{margin-top:0}
+.bugR .code{white-space:pre-wrap;margin-bottom:10px}
+
+/* 4. réflexes */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:960px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.rules{grid-template-columns:1fr}}
+.rules .ic{font-size:30px}
+.rules h3.s{margin:8px 0 6px}
+.rules p{margin:0;color:var(--mut);font-size:14px}
